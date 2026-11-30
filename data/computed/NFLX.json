@@ -1,0 +1,36 @@
+{
+ "ticker": "NFLX",
+ "fetchedAt": "2026-11-28T00:17:07.837Z",
+ "computed": {
+  "roic": 28.26,
+  "cashConversion": 71.44,
+  "marginRange": 11.68,
+  "marketCap": 250.2,
+  "revenueTtm": 49.73,
+  "operatingMargin": 31.3,
+  "netMargin": 29.69,
+  "fcfMargin": 22.87,
+  "growthTtm": 14.65,
+  "growthForecast": 11.12,
+  "growthCagr": 11.06,
+  "topProductShare": null,
+  "netDebtEbitda": 0.18,
+  "worstGrowth": 6.46,
+  "peVsAvg": 0.44,
+  "evEbitdaVsAvg": 0.58,
+  "fcfYield": 4.55
+ },
+ "extra": {
+  "price": 60.93,
+  "pe": 17.609826589595375,
+  "peAvg": 40.19238187012038,
+  "evEbitda": 7.00767582875314,
+  "evAvg": 12.058657544173908,
+  "epsTtm": 3.46,
+  "fiscalYearEnd": "2025-12-31",
+  "latestQuarter": "2026-09-30",
+  "targetConsensus": 86.43,
+  "targetHigh": 141,
+  "targetLow": 57
+ }
+}

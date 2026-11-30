@@ -1,0 +1,58 @@
+Comparison for meta: hand-made page against the generated page
+
+Section                 same  wording  NUMBER  TEXT+NUM  MISSING
+bottomLine                29        0       0         0        0
+cashAndReturns            77        0       0         0        0
+closing                   33        0       0         0        0
+competitors               83        0       0         0        0
+financialHighlights       85        0       0         0        0
+hero                      26        0       0         0        0
+moatEcosystem            116        0       0         0        0
+profitHistory             54        0       0         0        0
+scoreReasons              46        0       0         0        0
+signalsToWatch            32        0       0         0        0
+sourcesMethod            309        0       0         0        0
+spotlight                 53        0       0         0        0
+strengthsRisks           125        0       0         0        0
+summary                   13        0       0         0        0
+valuation                 88        0       0         0        0
+whatChanged               99        0       0         0        0
+whereMoneyComes           73        0       0         0        0
+
+No differences that need a decision.
+
+Check with your eyes (generated values):
+  - Scope Score and label                          7.7 (Strong)
+  -   Quality: grade and 0-10 score                C  5.51
+  -   Scale: grade and 0-10 score                  A+  9.14
+  -   Profitability: grade and 0-10 score          A  8.98
+  -   Revenue growth: grade and 0-10 score         A+  9.78
+  -   Risk: grade and 0-10 score                   C  5.65
+  -   Valuation: grade and 0-10 score              C+  6.63
+  - Hero: Market cap                               $1.53T  (As of Nov 23, 2026)
+  - Hero: Revenue, last 12 months                  $241.6B  (+27.5% vs a year earlier)
+  - Hero: P/E ratio                                20.4×  (vs 22.5× 5-year average. Includes a tax benefit and a legal charge)
+  - Hero: Free cash flow, last 12 months           $28.6B  (11.9% of sales, down from 22.9% in FY25)
+  - Share price and date                           597.6  Nov 23, 2026
+  - Fair value (base) and range                    560  [160, 560, 1242]
+  - Growth the price needs / actual                23.6% / 4.2% (FY21 to FY25)
+  - P/E now / 5-year average / without one-time    P/E: 20.4; P/E without the ta: 20.1  avg 22.5
+  - Field row: Cash flow (DCF)                     160 - 1242, Base 560
+  - Field row: Own P/E history                     408 - 806, 5-yr avg 660
+  - Field row: Analyst targets                     595 - 1000, Average 835
+  - Signal: Revenue growth                         year ago 23.8, last quarter 26.1, weak < 22, strong >= 27
+  - Signal: Operating margin                       year ago 41.3, last quarter 20.1, weak < 29, strong >= 35
+  - Latest quarter: Revenue                        $64.6B  +26.1% vs a year ago
+  - Latest quarter: Operating income               $13.0B  −36.8% vs a year ago
+  - Latest quarter: Net income                     $9.9B  +264.0% vs a year ago
+  - Latest quarter: Free cash flow                 −$1.2B  −$12.3B vs a year ago
+  - Region: United States & Canada                 44.8% of sales, 28.91B, 32.9% growth
+  - Region: Europe                                 22.4% of sales, 14.46B, 18% growth
+  - Region: Asia-Pacific                           18.4% of sales, 11.89B, 15.8% growth
+  - Region: Rest of World                          14.5% of sales, 9.34B, 34.4% growth
+  - Product: Advertising                           97.6%, 63.06B, 25.9% growth
+  - Product: Other revenue                         1.7%, 1.1B, 59% growth
+  - Product: Reality Labs                          0.7%, 0.44B, -5.7% growth
+
+A NUMBER or TEXT+NUM line is not automatically a bug: either the hand-made page or the generator can be the one that is wrong.
+Open the filing or data/raw for each one and decide. Do not average them.

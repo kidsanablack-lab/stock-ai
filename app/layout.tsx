@@ -26,6 +26,9 @@ export const metadata: Metadata = {
   title: "Scope — Understand Companies",
   description:
     "Understand what a company does, how it makes money, and what drives its business.",
+    verification: {
+    google: "6MxZ21qLaC7uOCDBsQ_vXnmRJ0IsWDz8aebH5zBzUq4",
+  },
   openGraph: {
     title: "Scope — Understand Companies",
     description:

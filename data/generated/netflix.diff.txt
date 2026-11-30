@@ -1,0 +1,65 @@
+Comparison for netflix: hand-made page against the generated page
+
+Section                 same  wording  NUMBER  TEXT+NUM  MISSING
+bottomLine                29        0       0         0        0
+cashAndReturns            77        0       0         0        0
+closing                   33        0       0         0        0
+competitors               95        0       0         0        0
+financialHighlights       85        0       0         0        0
+hero                      26        0       0         0        0
+moatEcosystem            116        0       0         0        0
+profitHistory             54        0       0         0        0
+scoreReasons              46        0       0         0        0
+signalsToWatch            43        0       0         0        0
+sourcesMethod            325        0       0         1        0
+spotlight                 74        0       2         0        0
+strengthsRisks           135        0       0         0        0
+summary                   15        0       0         0        0
+valuation                 88        0       0         0        0
+whatChanged              103        0       0         0        0
+whereMoneyComes           71        0       0         0        0
+
+TEXT+NUM sourcesMethod.scoringNote
+           hand-made: "If an input is missing, its weight is spread over the other inputs in that category, never set to zero. If ..."
+           generated: "If an input is missing, its weight is spread over the other inputs in that category, never set to zero. If ..."
+NUMBER   spotlight.chart.rows[1].values[1]   hand-made: 18.8   generated: 13.4
+NUMBER   spotlight.chart.rows[1].values[5]   hand-made: 28.2   generated: 33.6
+
+Check with your eyes (generated values):
+  - Scope Score and label                          7.6 (Strong)
+  -   Quality: grade and 0-10 score                C  5.1
+  -   Scale: grade and 0-10 score                  C  5.56
+  -   Profitability: grade and 0-10 score          A+  10
+  -   Revenue growth: grade and 0-10 score         A  8.55
+  -   Risk: grade and 0-10 score                   C  5.84
+  -   Valuation: grade and 0-10 score              A+  9.08
+  - Hero: Market cap                               $250.2B  (As of Nov 27, 2026)
+  - Hero: Revenue, last 12 months                  $49.7B  (+14.7% vs a year earlier)
+  - Hero: P/E ratio                                17.6×  (vs 40.2× 5-year average. Includes a $2.8B one-time fee)
+  - Hero: Free cash flow, last 12 months           $11.4B  (22.9% of sales, including the Warner Bros. fee)
+  - Share price and date                           60.93  Nov 27, 2026
+  - Fair value (base) and range                    74  [35, 74, 116]
+  - Growth the price needs / actual                8.2% / 16.9% (FY23 to FY25)
+  - P/E now / 5-year average / without one-time    P/E: 17.6; P/E without the te: 20.8  avg 40.2
+  - Field row: Cash flow (DCF)                     35 - 116, Base 74
+  - Field row: Own P/E history                     86 - 152, 5-yr avg 118
+  - Field row: Analyst targets                     57 - 141, Average 86
+  - Signal: Revenue growth                         year ago 17.6, last quarter 11.8, weak < 11, strong >= 12.5
+  - Signal: Operating margin                       year ago 24.5, last quarter 34.6, weak < 25, strong >= 27
+  - Signal: Free cash flow                         year ago 1.9, last quarter 2.9, weak < 2, strong >= 3
+  - Latest quarter: Revenue                        $12.9B  +11.8% vs a year ago
+  - Latest quarter: Operating income               $4.5B  +37.3% vs a year ago
+  - Latest quarter: Net income                     $3.7B  +43.9% vs a year ago
+  - Latest quarter: Free cash flow                 $2.9B  +8.4% vs a year ago
+  - Region: United States & Canada                 43.7% of sales, 5.63B, 11% growth
+  - Region: Europe, Middle East & Africa           31.9% of sales, 4.11B, 11% growth
+  - Region: Latin America                          12.4% of sales, 1.6B, 16.9% growth
+  - Region: Asia-Pacific                           11.9% of sales, 1.54B, 12.3% growth
+  - Product: Subscriptions and other               94.7%, 48.4B, 10.8% growth
+  - Product: Advertising                           5.3%, 2.7B, 80% growth
+  - Spotlight row: Q3 2025 reported                34.8, 18.8, 6.8, 7.4, 4, 28.2
+  - Spotlight row: Q3 2025 adjusted                34.8, 13.4, 6.8, 7.4, 4, 33.6
+  - Spotlight row: Q3 2026                         32.9, 14.3, 6.5, 8, 3.6, 34.6
+
+A NUMBER or TEXT+NUM line is not automatically a bug: either the hand-made page or the generator can be the one that is wrong.
+Open the filing or data/raw for each one and decide. Do not average them.

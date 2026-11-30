@@ -7,6 +7,12 @@ import SectionNote from "./SectionNote";
 // Layout: each block is a stack of white cards, and every card has a blue header band with its key number.
 // Company-neutral: the company name and the fiscal years come from `data`. Without a name, "the company" is used.
 // Handles zero payouts, negative free cash flow, negative net cash and a rising share count.
+//
+// Net cash chart (look only, same data and maths): the drawing follows the values.
+//   every year positive: bars stand up from the base. Older years are light blue, the latest year is the primary blue.
+//   every year negative: a $0 line on top, years above it, bars hang down from it. Older years are light red, the latest is red.
+//   mixed: a $0 line in the middle, positive bars up (blue) and negative bars down (red), years along the bottom.
+// There is no background behind the chart. Net debt is written as a plain amount ("net debt of $5.4B"), not as a double negative.
 // Server Component.
 
 // The data types live in lib/company-next/types.ts. They are re-exported here so older imports keep working.
@@ -18,6 +24,12 @@ const int0 = (v: number) => `${sgn(Math.round(v))}${Math.abs(Math.round(v))}`;
 const f1 = (v: number) => v.toFixed(1);
 const sum = (a: number[]) => a.reduce((s, v) => s + v, 0);
 const safeDiv = (a: number, b: number) => (b ? a / b : 0);
+
+// Net cash chart: bar colors, and sizes in px. Older years are lighter, the latest year is the full color.
+const NET_UP_PAST = "bg-[#BFDBFE]";
+const NET_DOWN_PAST = "bg-[#F3C4BF]";
+const NET_LABEL = 22; // height of a value label
+const NET_YEAR = 26; // height of a row of year labels
 
 function Heading({ children }: { children: ReactNode }) {
   return (
@@ -156,12 +168,47 @@ export default function CashAndReturns({ data }: { data: CashAndReturnsData }) {
 
   // Net cash (negative means net debt)
   const net = cushion.cash.map((c, i) => c - cushion.debt[i]);
-  const maxNet = Math.max(1, ...net);
   const netDelta = net[last] - net[0];
-  const netPill =
-    net[0] > 0
+  const gap = Math.abs(Math.round(netDelta));
+  const hasNeg = net.some((v) => v < 0);
+  const hasPos = net.some((v) => v > 0);
+  const allPos = !hasNeg; // every year net cash (or zero)
+  const allNeg = hasNeg && !hasPos; // every year net debt
+  const maxPos = Math.max(0, ...net);
+  const maxNeg = Math.max(0, ...net.map((v) => -v));
+  const span = maxPos + maxNeg || 1;
+  // Height available for the bars themselves (labels and years are added around them).
+  const barArea = allPos ? 130 : 150;
+  const posH = (barArea * maxPos) / span;
+  const negH = (barArea * maxNeg) / span;
+  const yearsOnTop = allNeg; // with only hanging bars the years sit above the $0 line
+  const topOffset = yearsOnTop ? NET_YEAR : 0;
+  const posSection = maxPos > 0 ? posH + NET_LABEL : 0;
+  const negSection = maxNeg > 0 ? negH + NET_LABEL : 0;
+  const zeroY = topOffset + posSection; // where the $0 line sits inside the chart
+
+  const netAxisTitle = allPos
+    ? "Net cash ($B)"
+    : allNeg
+      ? "Net debt ($B), shorter is better"
+      : "Net cash (up) or net debt (down), $B";
+  const netCaption = allNeg
+    ? "Bars hang down from $0: the shorter the bar, the less net debt."
+    : !allPos
+      ? "Above the $0 line is net cash, below it is net debt."
+      : null;
+  const netPill = allPos
+    ? net[0] > 0
       ? `${netDelta >= 0 ? "▲ +" : "▼ −"}${Math.abs(Math.round((net[last] / net[0] - 1) * 100))}% since ${years[0]}`
-      : `${netDelta >= 0 ? "▲ +" : "▼ −"}$${Math.abs(Math.round(netDelta))}B since ${years[0]}`;
+      : `${netDelta >= 0 ? "▲ +" : "▼ −"}$${gap}B since ${years[0]}`
+    : allNeg
+      ? netDelta >= 0
+        ? `▲ Net debt down $${gap}B since ${years[0]}`
+        : `▼ Net debt up $${gap}B since ${years[0]}`
+      : netDelta >= 0
+        ? `▲ $${gap}B better since ${years[0]}`
+        : `▼ $${gap}B worse since ${years[0]}`;
+
   const de = cushion.debt.map((d, i) => safeDiv(d, cushion.equity[i]));
   const currentRatio = safeDiv(cushion.currentAssets, cushion.currentLiabilities);
 
@@ -411,13 +458,13 @@ export default function CashAndReturns({ data }: { data: CashAndReturnsData }) {
           <Panel>
             <BandCard
               label={net[last] >= 0 ? `Net cash in ${years[last]}` : `Net debt in ${years[last]}`}
-              big={`${net[last] >= 0 ? "+" : "−"}$${f1(Math.abs(net[last]))}B`}
+              big={net[last] >= 0 ? `+$${f1(net[last])}B` : `$${f1(Math.abs(net[last]))}B`}
               sub={`cash $${f1(cushion.cash[last])}B minus debt $${f1(cushion.debt[last])}B`}
             >
               <div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-10">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-[14px] text-ink-muted">Net cash ($B), a minus sign means net debt</span>
+                    <span className="text-[14px] text-ink-muted">{netAxisTitle}</span>
                     <span
                       className={`rounded-full px-2.5 py-0.5 text-[13px] font-semibold tabular-nums ${
                         netDelta < 0 ? "bg-danger-soft text-danger" : "bg-success-soft text-success"
@@ -426,40 +473,80 @@ export default function CashAndReturns({ data }: { data: CashAndReturnsData }) {
                       {netPill}
                     </span>
                   </div>
+
+                  {/* The bars follow the values: up from the base, down from a $0 line, or both around a $0 line. */}
                   <div
-                    className="mt-4 flex items-end gap-2.5"
+                    className="relative mt-4 flex gap-2.5"
                     role="img"
-                    aria-label={`Net cash: ${net.map((v, i) => `${years[i]} ${usd0(v)}B`).join(", ")}`}
+                    aria-label={`${netAxisTitle}: ${net.map((v, i) => `${years[i]} ${usd0(v)}B`).join(", ")}`}
                   >
                     {net.map((v, i) => {
                       const isLast = i === net.length - 1;
+                      const barH = Math.max(3, (Math.abs(v) / span) * barArea);
+                      const barColor =
+                        v < 0 ? (isLast ? "bg-danger" : NET_DOWN_PAST) : isLast ? "bg-primary" : NET_UP_PAST;
+                      const valueText = (
+                        <span
+                          className={`flex items-center justify-center tabular-nums ${isLast ? "font-semibold text-ink" : ""}`}
+                          style={{ height: NET_LABEL }}
+                        >
+                          {v >= 0 ? "+" : "−"}
+                          {Math.abs(Math.round(v))}
+                        </span>
+                      );
+                      const yearText = (
+                        <span
+                          className={`flex items-center justify-center tabular-nums ${isLast ? "font-semibold text-ink" : ""}`}
+                          style={{ height: NET_YEAR }}
+                        >
+                          {years[i]}
+                        </span>
+                      );
                       return (
                         <div
                           key={years[i]}
-                          className="flex min-w-0 flex-1 flex-col items-center gap-1 text-[13px] text-ink-muted"
+                          className="flex min-w-0 flex-1 flex-col items-stretch text-[13px] text-ink-muted"
                         >
-                          <span className={`tabular-nums ${isLast ? "font-semibold text-ink" : ""}`}>
-                            {v >= 0 ? "+" : "−"}
-                            {Math.abs(Math.round(v))}
-                          </span>
-                          <div className="flex h-[130px] w-full items-end">
-                            <div
-                              className={`w-full rounded-t-lg ${v < 0 ? "bg-danger" : isLast ? "bg-primary" : "bg-ink/10"}`}
-                              style={{ height: `${Math.max(3, (Math.max(v, 0) / maxNet) * 100)}%` }}
-                            />
-                          </div>
-                          <span className="mt-0.5 tabular-nums">{years[i]}</span>
+                          {yearsOnTop && yearText}
+                          {maxPos > 0 && (
+                            <div className="flex flex-col items-center justify-end" style={{ height: posSection }}>
+                              {v >= 0 && (
+                                <>
+                                  {valueText}
+                                  {v > 0 && <div className={`w-full rounded-t-lg ${barColor}`} style={{ height: barH }} />}
+                                </>
+                              )}
+                            </div>
+                          )}
+                          {maxNeg > 0 && (
+                            <div className="flex flex-col items-center justify-start" style={{ height: negSection }}>
+                              {v < 0 && (
+                                <>
+                                  <div className={`w-full rounded-b-lg ${barColor}`} style={{ height: barH }} />
+                                  {valueText}
+                                </>
+                              )}
+                            </div>
+                          )}
+                          {!yearsOnTop && yearText}
                         </div>
                       );
                     })}
+                    {hasNeg && (
+                      <div
+                        className="pointer-events-none absolute inset-x-0 border-t-2 border-ink"
+                        style={{ top: zeroY - 1 }}
+                        aria-hidden="true"
+                      />
+                    )}
                   </div>
+                  {netCaption && <p className="mt-2 text-[12.5px] text-ink-muted">{netCaption}</p>}
                 </div>
 
                 <div className="min-w-0 lg:pt-8">
                   <p className="text-[clamp(17px,1.8vw,20px)] leading-snug text-ink">
                     Cash and securities ${f1(cushion.cash[last])}B minus debt ${f1(cushion.debt[last])}B leaves{" "}
-                    {net[last] >= 0 ? "net cash" : "net debt"} of {net[last] >= 0 ? "+" : "−"}$
-                    {f1(Math.abs(net[last]))}B.
+                    {net[last] >= 0 ? `net cash of +$${f1(net[last])}B.` : `net debt of $${f1(Math.abs(net[last]))}B.`}
                   </p>
                   <p className="mt-3 text-[14px] leading-relaxed text-ink-muted">{cushion.howToRead}</p>
                 </div>

@@ -7,6 +7,8 @@
 // Look only: the data types, props and sorting are unchanged. `labels` stays in the data but is not shown.
 // The `icon` field (a Tabler icon class such as "ti-shield-check") is shown for strengths only; risks show the level instead.
 // Names are shown exactly as written in the data (for example "AI spending risk" keeps its capital letters).
+// Every row, including the first one, has a thin line on top. The first row used to have none, so its coloured block
+// ran straight into the blue header band with no line between them (`first:border-t-0` was removed).
 // Server Component. No client JS needed.
 import type { ReactNode } from "react";
 import type { Evidence, StrengthsRisksData } from "@/lib/company-next/types";
@@ -65,7 +67,7 @@ function InfoRow({
   level?: 1 | 2 | 3; // only risks have a level
 }) {
   return (
-    <li className="grid border-t border-border first:border-t-0 md:grid-cols-[150px_minmax(0,1fr)_300px]">
+    <li className="grid border-t border-border md:grid-cols-[150px_minmax(0,1fr)_300px]">
       {/* Left block: icon for strengths; level word and three bars for risks */}
       <div
         className={`flex items-center gap-4 px-5 py-4 md:flex-col md:justify-center md:gap-2.5 md:px-4 md:py-6 ${block}`}

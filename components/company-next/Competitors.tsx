@@ -12,6 +12,23 @@
 // Part 3 keeps its old layout; only the Growth rank box is now light blue.
 // The three rival groups in "What each rival does" show an icon in front of the title.
 // Styling is Tailwind utilities with Scope tokens, like the old file, so there is no separate CSS file.
+//
+// Latest changes (layout only):
+// 1. "What each rival does" splits the card by how many groups the company has. Three groups: three equal columns.
+//    Two groups: two equal halves. One group: one full-width column. The empty third column is gone.
+// 2. In Part 3, the "Each dot is a company..." note is no longer inside the left card. It sits under both cards,
+//    full width, so the two cards end level and the left card has no leftover gap.
+// 3. Orbit map: the ring names are gone from the rings. The pill style now shows how close a rival is
+//    (direct = solid blue, indirect = thick blue outline, future = thin grey outline), and a legend under the blue
+//    header names the three styles. The rings are plain light-blue steps with a thin outline.
+// 4. Market share card: the blue part is now only the header (rank). The two number cards, the bars and the note
+//    sit in a white body. Each bar row has the name and the number on one line and the bar under it, so long names
+//    such as "Google (Alphabet)" are no longer cut off.
+// 5. Market share bar colours: all blue, but every row now has its own shade so the rows can be told apart.
+//    The company of the page is the darkest blue. Its rivals go from a medium blue (the biggest rival) to a light blue
+//    (the smallest rival), spread evenly over however many rivals there are, so the colours still work with 2 or with
+//    10 rivals. "Others" is always grey, because it is a group and not a company. The colours are computed in
+//    code (inline style), so Tailwind does not need to know them.
 
 import type {
   CompetitorCompany,
@@ -65,26 +82,101 @@ const GROUPS: { kind: CompetitorCompany["kind"]; title: string; sub: string; ico
   { kind: "future", title: "Possible future entrants", sub: "Not yet comparable", icon: "ti-hourglass" },
 ];
 
-// Rings for the orbit diagram. size = ring width as % of the diagram. radius = distance of the names from the centre, as % of the diagram width.
-// tint = how much primary blue is mixed into white for the ring fill.
-const RINGS: { kind: CompetitorCompany["kind"]; label: string; size: number; radius: number; tint: number }[] = [
-  { kind: "future", label: "Possible future entrants", size: 100, radius: 45, tint: 4 },
-  { kind: "indirect", label: "Indirect rivals", size: 76, radius: 38, tint: 8 },
-  { kind: "direct", label: "Direct rivals", size: 52, radius: 26, tint: 14 },
+// Column classes for the "What each rival does" card, by number of groups shown. Written out in full so Tailwind generates them.
+const GROUP_COLS: Record<number, string> = {
+  1: "lg:grid-cols-1",
+  2: "lg:grid-cols-2",
+  3: "lg:grid-cols-3",
+};
+
+// Colours of the market share bars (RGB triplets so we can blend between them).
+// SELF is the company of the page: always the darkest blue.
+// NEAR to FAR is the range for its rivals: the biggest rival gets NEAR, the smallest gets FAR, the rest are spread evenly
+// in between. FAR is kept dark enough to stay visible on the grey bar track.
+// OTHERS is grey on purpose: it is a group of many small companies, not one rival.
+const SHARE_SELF = "#1E3A8A";
+const SHARE_NEAR: [number, number, number] = [79, 125, 232]; // #4F7DE8
+const SHARE_FAR: [number, number, number] = [169, 194, 245]; // #A9C2F5
+const SHARE_OTHERS = "#CBD5E1";
+
+function blend(a: [number, number, number], b: [number, number, number], t: number) {
+  return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(", ")})`;
+}
+
+// Rings for the orbit diagram. Each ring is an orbit: the names sit ON the ring line, like planets on an orbit.
+// radius = distance of the names from the centre, as % of the diagram width. size is always radius x 2, so a ring
+// line and its names are at the same distance. (Before, the names sat on the line by accident and also ran into the
+// next ring, because a name is wider than the space between two rings.)
+// tint = how much primary blue is mixed into white for the ring fill. edge = the same for the ring outline.
+// label is only used in the legend now, not written on the rings.
+const RINGS: {
+  kind: CompetitorCompany["kind"];
+  label: string;
+  size: number;
+  radius: number;
+  tint: number;
+  edge: number;
+}[] = [
+  { kind: "future", label: "Possible future entrants", size: 94, radius: 47, tint: 4, edge: 16 },
+  { kind: "indirect", label: "Indirect rivals", size: 72, radius: 36, tint: 9, edge: 24 },
+  { kind: "direct", label: "Direct rivals", size: 48, radius: 24, tint: 16, edge: 34 },
 ];
 
-// Angles in degrees (0 = right, 90 = down) for each company on its ring.
-const ANGLES: Partial<Record<CompetitorCompany["kind"], Record<number, number[]>>> = {
-  direct: { 1: [160], 2: [160, 25], 3: [160, 280, 40] },
-  indirect: { 1: [200], 2: [200, 340], 3: [200, 340, 90] },
-  future: { 1: [125], 2: [125, 55] },
+// Pill style per group. The style itself tells how close the rival is. The legend uses the same classes.
+const PILL: Partial<Record<CompetitorCompany["kind"], string>> = {
+  direct: "border border-primary bg-primary text-white",
+  indirect: "border-[3px] border-primary bg-white text-ink",
+  future: "border border-ink-muted/50 bg-white text-ink-muted",
 };
-const START: Record<string, number> = { direct: 160, indirect: 200, future: 125 };
 
-function angleFor(kind: CompetitorCompany["kind"], i: number, n: number) {
-  const preset = ANGLES[kind]?.[n];
-  if (preset) return preset[i];
-  return (START[kind] ?? 0) + (i * 360) / n;
+// Where each name goes on its ring. Angles are in degrees (0 = right, 90 = down). Names are placed one by one,
+// inner ring first, and each one takes the angle on its ring where it stays furthest from the names already placed
+// and from the centre circle. A long name such as "TikTok (ByteDance)" therefore ends up near the top or bottom of
+// its ring, where there is room, instead of sharing an angle with a name on the next ring.
+// START is the angle tried first when several angles are equally good (for example the first name on a ring).
+const START: Record<string, number> = { direct: 160, indirect: 200, future: 125 };
+const PILL_REF = 460; // diagram width in px used to estimate how wide a name is, as a share of the diagram
+const CENTER_R = 11; // radius of the centre circle, as % of the diagram width (the circle is 22% wide)
+const EDGE = 49; // names must stay inside this distance from the centre, in % of the diagram width
+
+type Box = { x: number; y: number; w: number; h: number };
+
+// Space between two boxes (negative when they overlap).
+function boxGap(a: Box, b: Box) {
+  const dx = Math.abs(a.x - b.x) - (a.w + b.w) / 2;
+  const dy = Math.abs(a.y - b.y) - (a.h + b.h) / 2;
+  return dx < 0 && dy < 0 ? Math.max(dx, dy) : Math.hypot(Math.max(0, dx), Math.max(0, dy));
+}
+
+function placeOrbit(companies: CompetitorCompany[]) {
+  const spots = new Map<string, { left: number; top: number }>();
+  const placed: Box[] = [];
+  for (const r of [...RINGS].reverse()) {
+    for (const c of companies.filter((x) => x.kind === r.kind)) {
+      // Rough size of the name: about 8px a letter plus padding and border, 40px high.
+      const w = ((c.name.length * 8 + 40) / PILL_REF) * 100;
+      const h = (40 / PILL_REF) * 100;
+      let best = { score: -Infinity, x: 0, y: 0 };
+      for (let deg = 0; deg < 360; deg += 5) {
+        const rad = (deg * Math.PI) / 180;
+        const box: Box = { x: r.radius * Math.cos(rad), y: r.radius * Math.sin(rad), w, h };
+        // Distance to the centre circle and to every name placed so far. Beyond 10% apart is "far enough".
+        const toCentre =
+          Math.hypot(Math.max(0, Math.abs(box.x) - w / 2), Math.max(0, Math.abs(box.y) - h / 2)) - CENTER_R;
+        let score = Math.min(toCentre, 10);
+        for (const p of placed) score = Math.min(score, boxGap(box, p), 10);
+        // Leaving the diagram is much worse than being close to a neighbour.
+        score -= 5 * Math.max(0, Math.abs(box.x) + w / 2 - EDGE, Math.abs(box.y) + h / 2 - EDGE);
+        // Tiny pull towards the start angle, so equal choices are stable.
+        const away = Math.abs(deg - (START[r.kind] ?? 0));
+        score -= 0.001 * Math.min(away, 360 - away);
+        if (score > best.score) best = { score, x: box.x, y: box.y };
+      }
+      placed.push({ x: best.x, y: best.y, w, h });
+      spots.set(c.id, { left: 50 + best.x, top: 50 + best.y });
+    }
+  }
+  return spots;
 }
 
 const CARD = "rounded-3xl border border-border bg-white";
@@ -237,10 +329,17 @@ function Scatter({ rows }: { rows: { name: string; x: number; y: number; self: b
 }
 
 export default function Competitors({ data }: { data: CompetitorsData }) {
+  const orbit = placeOrbit(data.companies);
   const self = data.companies.find((c) => c.kind === "self") ?? data.companies[0];
   const plotted = data.companies.filter((c) => c.metrics && Object.keys(c.metrics).length > 0);
   const peers = self ? plotted.filter((c) => c.id !== self.id) : [];
   const hasCompare = !!self?.metrics && peers.length > 0;
+
+  // The rival groups that have at least one company. The card splits into this many equal columns (1, 2 or 3).
+  const visibleGroups = GROUPS.map((g) => ({ g, list: data.companies.filter((c) => c.kind === g.kind) })).filter(
+    (x) => x.list.length > 0,
+  );
+  const groupCols = GROUP_COLS[visibleGroups.length] ?? GROUP_COLS[3];
 
   // Market share card. `shares` is optional: without it the card is hidden and the orbit map takes the full width.
   const shares = data.shares;
@@ -268,6 +367,17 @@ export default function Competitors({ data }: { data: CompetitorsData }) {
   // "Held by the N named ..." only means something when an "Others" row shows the rest of the market.
   // Without one, the named players add up to 100% by definition, so the card is left out.
   const hasOthers = shares ? shares.items.some((i) => i.muted) : false;
+
+  // Bar colour per row. The company itself is the darkest blue, "Others" is grey, and the named rivals are spread
+  // from a medium blue (biggest) to a light blue (smallest), however many there are. `named` is already sorted by value.
+  const shareRivals = named.filter((i) => !i.self);
+  const shareColor = (it: { self?: boolean; muted?: boolean }) => {
+    if (it.self) return SHARE_SELF;
+    if (it.muted) return SHARE_OTHERS;
+    const idx = shareRivals.findIndex((r) => r === it);
+    const t = shareRivals.length > 1 && idx >= 0 ? idx / (shareRivals.length - 1) : 0;
+    return blend(SHARE_NEAR, SHARE_FAR, t);
+  };
 
   // Per-measure ranks, using only the companies that have a value for that measure.
   const compare = hasCompare
@@ -364,39 +474,47 @@ export default function Competitors({ data }: { data: CompetitorsData }) {
                   Closer to {self.name} means a closer fight for the same customers.
                 </div>
               </div>
-              <div className="px-4 pb-8 pt-8 sm:px-6">
+              {/* Legend: the three pill styles, named once instead of writing the names on the rings. */}
+              <ul className="flex flex-wrap items-center gap-x-7 gap-y-2.5 px-5 pt-6 sm:px-7">
+                {[...RINGS]
+                  .reverse()
+                  .filter((r) => data.companies.some((c) => c.kind === r.kind))
+                  .map((r) => (
+                    <li key={r.kind} className="flex items-center gap-2.5 text-sm font-semibold text-ink">
+                      <span aria-hidden="true" className={`h-5 w-10 shrink-0 rounded-full ${PILL[r.kind] ?? ""}`} />
+                      {r.label}
+                    </li>
+                  ))}
+              </ul>
+              <div className="px-4 pb-8 pt-6 sm:px-6">
                 <div className="relative mx-auto aspect-square w-full max-w-[540px]">
                   {RINGS.map((r) => (
                     <div
                       key={r.kind}
-                      className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-border"
+                      className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border"
                       style={{
                         width: `${r.size}%`,
                         height: `${r.size}%`,
                         background: `color-mix(in srgb, var(--color-primary) ${r.tint}%, #ffffff)`,
+                        borderColor: `color-mix(in srgb, var(--color-primary) ${r.edge}%, #ffffff)`,
                       }}
-                    >
-                      <span className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold text-ink-muted">
-                        {r.label}
-                      </span>
-                    </div>
+                    />
                   ))}
 
-                  <div className="absolute left-1/2 top-1/2 grid aspect-square w-[20%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-primary">
-                    <span className="font-serif text-[clamp(15px,2.6vw,22px)] font-semibold text-white">{self.name}</span>
+                  <div className="absolute left-1/2 top-1/2 grid aspect-square w-[22%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[#16286B] p-1.5 text-center">
+                    <span className="font-serif text-[clamp(12px,2.3vw,16px)] font-semibold leading-tight text-white">{self.name}</span>
                   </div>
 
                   {RINGS.map((r) => {
                     const list = data.companies.filter((c) => c.kind === r.kind);
-                    return list.map((c, i) => {
-                      const a = (angleFor(r.kind, i, list.length) * Math.PI) / 180;
-                      const left = 50 + r.radius * Math.cos(a);
-                      const top = 50 + r.radius * Math.sin(a);
+                    return list.map((c) => {
+                      const spot = orbit.get(c.id);
+                      if (!spot) return null;
                       return (
                         <span
                           key={c.id}
-                          className="absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border border-border bg-white px-3 py-1.5 text-xs font-semibold text-ink sm:px-4 sm:text-sm"
-                          style={{ left: `${left}%`, top: `${top}%` }}
+                          className={`absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold sm:px-4 sm:text-sm ${PILL[r.kind] ?? ""}`}
+                          style={{ left: `${spot.left}%`, top: `${spot.top}%` }}
                         >
                           {c.name}
                         </span>
@@ -409,37 +527,44 @@ export default function Competitors({ data }: { data: CompetitorsData }) {
 
             {/* Right: result card with the market share ranking. Hidden when the data has no shares. */}
             {shares && (
-              <div className="flex flex-col gap-6 rounded-panel bg-primary p-6 text-white sm:p-7">
-                {mineShare && shareRank > 0 && (
-                  <div>
-                    <div className="text-base font-medium text-white">{self.name} ranks</div>
-                    <div className="mt-2 flex flex-wrap items-baseline gap-x-3 font-serif">
-                      <span className="text-[clamp(56px,7vw,76px)] font-semibold leading-none tracking-[-0.03em]">
-                        {ordinal(shareRank)}
-                      </span>
-                      <span className="font-sans text-base font-medium">
-                        of the {named.length} {noun} named
-                      </span>
+              <div className="flex flex-col overflow-hidden rounded-panel border border-border bg-white">
+                {/* Blue header: only the rank. Without a rank, the chart title takes its place. */}
+                <div className="bg-primary px-6 py-6 text-white sm:px-7 sm:py-7">
+                  {mineShare && shareRank > 0 ? (
+                    <div>
+                      <div className="text-base font-medium text-white">{self.name} ranks</div>
+                      <div className="mt-2 flex flex-wrap items-baseline gap-x-3 font-serif">
+                        <span className="text-[clamp(56px,7vw,76px)] font-semibold leading-none tracking-[-0.03em]">
+                          {ordinal(shareRank)}
+                        </span>
+                        <span className="font-sans text-base font-medium">
+                          of the {named.length} {noun} named
+                        </span>
+                      </div>
                     </div>
-                  </div>
-                )}
+                  ) : (
+                    <div className={HEAD_TITLE}>{shares.title}</div>
+                  )}
+                </div>
 
+                {/* White body: number cards, bars, note. */}
+                <div className="flex flex-1 flex-col gap-6 p-6 sm:p-7">
                 {mineShare && (
                   <div className={`grid gap-2.5 ${hasOthers ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
-                    <div className="rounded-2xl bg-white px-4 py-3.5 text-ink">
+                    <div className="rounded-2xl bg-primary-soft px-4 py-3.5 text-ink">
                       <div className="font-serif text-2xl font-semibold leading-tight">{mineShare.value.toFixed(1)}%</div>
-                      <div className="mt-1.5 text-[13px] leading-snug text-ink-muted">
+                      <div className="mt-1.5 text-[13px] leading-snug text-ink">
                         {self.name}’s {measure}
                       </div>
                     </div>
-                    <div className="rounded-2xl bg-white px-4 py-3.5 text-ink">
+                    <div className="rounded-2xl bg-primary-soft px-4 py-3.5 text-ink">
                       <div className="font-serif text-2xl font-semibold leading-tight">{shareGap.toFixed(1)} pts</div>
-                      <div className="mt-1.5 text-[13px] leading-snug text-ink-muted">{shareGapLabel}</div>
+                      <div className="mt-1.5 text-[13px] leading-snug text-ink">{shareGapLabel}</div>
                     </div>
                     {hasOthers && (
-                      <div className="rounded-2xl bg-white px-4 py-3.5 text-ink">
+                      <div className="rounded-2xl bg-primary-soft px-4 py-3.5 text-ink">
                         <div className="font-serif text-2xl font-semibold leading-tight">{namedTotal.toFixed(1)}%</div>
-                        <div className="mt-1.5 text-[13px] leading-snug text-ink-muted">
+                        <div className="mt-1.5 text-[13px] leading-snug text-ink">
                           held by the {named.length} named {noun}
                         </div>
                       </div>
@@ -448,40 +573,55 @@ export default function Competitors({ data }: { data: CompetitorsData }) {
                 )}
 
                 <div>
-                  <h4 className="text-[17px] font-semibold leading-snug text-white">{shares.title}</h4>
-                  <ul className="mt-4 grid gap-3.5">
-                    {shares.items.map((it) => (
-                      <li key={it.name} className="grid grid-cols-[4.75rem_minmax(0,1fr)_4rem] items-center gap-3">
-                        <span className="truncate text-[15px] font-medium text-white">{it.name}</span>
-                        <div className="h-3.5 overflow-hidden rounded-full bg-primary-ink">
-                          <div
-                            className={`h-full rounded-full ${it.self ? "bg-white" : it.muted ? "bg-primary-soft" : "bg-chart-4"}`}
-                            style={{ width: `${(it.value / shareMax) * 100}%` }}
-                          />
-                        </div>
-                        <span className="text-right font-serif text-xl font-semibold leading-none tabular-nums text-white">
-                          {it.value.toFixed(1)}%
-                        </span>
-                      </li>
-                    ))}
+                  {mineShare && shareRank > 0 && (
+                    <h4 className="text-[17px] font-semibold leading-snug text-ink">{shares.title}</h4>
+                  )}
+                  <ul className={`grid gap-5 ${mineShare && shareRank > 0 ? "mt-5" : ""}`}>
+                    {shares.items.map((it) => {
+                      const tone = shareColor(it);
+                      return (
+                        <li key={it.name} className="grid gap-2">
+                          <div className="flex items-baseline justify-between gap-3">
+                            <span
+                              className={`flex items-center gap-2.5 text-[15px] text-ink ${it.self ? "font-semibold" : "font-medium"}`}
+                            >
+                              <i
+                                aria-hidden="true"
+                                className="size-3 shrink-0 rounded-[4px]"
+                                style={{ backgroundColor: tone }}
+                              />
+                              {it.name}
+                            </span>
+                            <span className="font-serif text-xl font-semibold leading-none tabular-nums text-ink">
+                              {it.value.toFixed(1)}%
+                            </span>
+                          </div>
+                          <div className="h-3.5 overflow-hidden rounded-full bg-border">
+                            <div
+                              className="h-full rounded-full"
+                              style={{ width: `${(it.value / shareMax) * 100}%`, backgroundColor: tone }}
+                            />
+                          </div>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
 
-                <p className="text-sm leading-relaxed text-white">{shares.note}</p>
+                <p className="border-t border-border pt-5 text-sm leading-relaxed text-ink-muted">{shares.note}</p>
+                </div>
               </div>
             )}
           </div>
 
-          {/* Below: what each rival does, one column per group */}
-          <div className={`${CARD} mt-5 overflow-hidden`}>
-            <div className={HEAD}>
-              <div className={HEAD_TITLE}>What each rival does</div>
-            </div>
-            <div className="grid divide-y divide-border lg:grid-cols-3 lg:divide-x lg:divide-y-0">
-              {GROUPS.map((g) => {
-                const list = data.companies.filter((c) => c.kind === g.kind);
-                if (!list.length) return null;
-                return (
+          {/* Below: what each rival does. One equal column per group that has companies (1, 2 or 3). */}
+          {visibleGroups.length > 0 && (
+            <div className={`${CARD} mt-5 overflow-hidden`}>
+              <div className={HEAD}>
+                <div className={HEAD_TITLE}>What each rival does</div>
+              </div>
+              <div className={`grid divide-y divide-border lg:divide-x lg:divide-y-0 ${groupCols}`}>
+                {visibleGroups.map(({ g, list }) => (
                   <div key={g.kind} className="p-6 sm:p-7">
                     <div className="flex items-center gap-4">
                       <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-primary-soft text-2xl text-primary">
@@ -507,10 +647,10 @@ export default function Competitors({ data }: { data: CompetitorsData }) {
                       ))}
                     </ul>
                   </div>
-                );
-              })}
+                ))}
+              </div>
             </div>
-          </div>
+          )}
         </div>
 
         {/* Part 2: financial comparison as one scoreboard table */}
@@ -637,10 +777,6 @@ export default function Competitors({ data }: { data: CompetitorsData }) {
                     </div>
                   </div>
                 </div>
-
-                <SectionNote className="mt-6">
-                  {data.valuationHowToRead}
-                </SectionNote>
               </div>
 
               <div className={`${CARD} p-4 sm:p-6`}>
@@ -653,6 +789,11 @@ export default function Competitors({ data }: { data: CompetitorsData }) {
                 </p>
               </div>
             </div>
+
+            {/* The "how to read" note now sits under both cards, full width, so the two cards end level. */}
+            <SectionNote className="mt-6">
+              {data.valuationHowToRead}
+            </SectionNote>
           </div>
         )}
 

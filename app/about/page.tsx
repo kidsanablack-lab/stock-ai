@@ -1,243 +1,197 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
-import ScopeScore from "@/components/ui/ScopeScore";
 import SectionHeading from "@/components/ui/SectionHeading";
-import FaqList from "@/components/about/FaqList";
 
-type ScoreFactor = {
-  key: string;
-  label: string;
-  weightPct: number;
-  dot: string;
-  description: string;
+export const metadata: Metadata = {
+  title: "About — Scope",
+  description:
+    "Why Scope exists: one place to understand what a company does, explained in pictures and plain English.",
+  openGraph: {
+    title: "About — Scope",
+    description:
+      "Why Scope exists: one place to understand what a company does, explained in pictures and plain English.",
+    type: "website",
+  },
 };
 
-// One blue ramp, dark to light (chart tokens).
-const SCORE_FACTORS: ScoreFactor[] = [
-  {
-    key: "business",
-    label: "Business Quality",
-    weightPct: 30,
-    dot: "bg-chart-1",
-    description: "Market position, brand strength, and pricing power.",
-  },
-  {
-    key: "growth",
-    label: "Growth",
-    weightPct: 25,
-    dot: "bg-chart-2",
-    description: "Revenue and earnings trajectory, and how sustainable it looks.",
-  },
-  {
-    key: "financial",
-    label: "Financial Health",
-    weightPct: 25,
-    dot: "bg-chart-3",
-    description: "Balance sheet strength, cash flow, and debt levels.",
-  },
-  {
-    key: "risk",
-    label: "Risk",
-    weightPct: 20,
-    dot: "bg-chart-4",
-    description: "Regulatory, competitive, and market threats to the business.",
-  },
+// The problems that started Scope, and what Scope does about each.
+const BEFORE: string[] = [
+  "Ten browser tabs to answer one question about one company.",
+  "Waiting for a creator to cover the company I care about, and sometimes they never do.",
+  "Pages that are mostly numbers and walls of text.",
 ];
 
-type DataSource = {
+const WITH_SCOPE: string[] = [
+  "One page per company with the whole picture.",
+  "30 companies you can open any time, no waiting for a video.",
+  "Shapes, charts and short plain-English explanations.",
+];
+
+type Principle = {
   key: string;
   icon: string;
-  label: string;
+  title: string;
   description: string;
 };
 
-const DATA_SOURCES: DataSource[] = [
+const PRINCIPLES: Principle[] = [
   {
-    key: "sec",
-    icon: "ti-file-certificate",
-    label: "SEC filings",
-    description: "10-Ks, 10-Qs, and other public disclosures.",
+    key: "see",
+    icon: "ti-chart-pie",
+    title: "See it, don't just read it",
+    description:
+      "Revenue splits, business models and the 7 Powers are drawn out, so you get the idea before you read a single paragraph.",
   },
   {
-    key: "earnings",
-    icon: "ti-microphone-2",
-    label: "Earnings reports & calls",
-    description: "Quarterly results and management commentary.",
+    key: "plain",
+    icon: "ti-message-2",
+    title: "Plain English first",
+    description:
+      "Every profile opens with a 30-second summary. Jargon is explained, not assumed.",
   },
   {
-    key: "market",
-    icon: "ti-chart-candle",
-    label: "Market data",
-    description: "Prices, volume, and valuation multiples.",
-  },
-];
-
-const DISCLAIMERS: string[] = [
-  "The Scope Score is not investment advice or a recommendation to buy or sell.",
-  "It doesn't predict short-term stock price movements.",
-  "It's Scope's own opinion of a business, not a guarantee of future performance.",
-  "It doesn't replace advice from a licensed financial professional.",
-];
-
-const FAQ_ITEMS = [
-  {
-    question: 'Is a high Scope Score a "buy" recommendation?',
-    answer:
-      "No. It's Scope's summary of how strong we think the underlying business is — not a signal about where the stock price is headed. A great business can still be an expensive stock.",
+    key: "side",
+    icon: "ti-columns-3",
+    title: "Compare in one place",
+    description:
+      "Put two companies side by side and see how they differ in scale, growth and profitability.",
   },
   {
-    question: "How often is the score updated?",
-    answer:
-      "Quarterly for most companies, or right after they report earnings — whichever comes first.",
-  },
-  {
-    question: "Can the score change over time?",
-    answer:
-      "Yes. As a company's financials, growth, and risk profile evolve, its score is recalculated to reflect that.",
-  },
-  {
-    question: "Do humans review the AI's output?",
-    answer:
-      "Scope's scoring methodology is designed and reviewed by our team. The underlying calculations are automated, but the framework itself is human-defined and periodically audited.",
+    key: "honest",
+    icon: "ti-scale",
+    title: "Honest about limits",
+    description:
+      "Scope is for learning. We say where the numbers come from and what the score can't tell you.",
   },
 ];
-
-const BAR_LABEL = `Score weights: ${SCORE_FACTORS.map(
-  (factor) => `${factor.label} ${factor.weightPct}%`,
-).join(", ")}`;
 
 export default function AboutPage() {
   return (
     <>
-      {/* Header + Scope Score breakdown */}
+      {/* Why Scope exists */}
       <section className="pb-16 pt-10 lg:pb-[72px]">
         <Container>
           <SectionHeading
             as="h1"
-            title="How Scope works"
-            description="The Scope Score, the data behind it, and — just as important — what it isn't."
+            title="Why I built Scope"
+            description="I wanted one place that answers a simple question: what does this company actually do?"
           />
 
-          <div
-            id="ai-score"
-            className="scroll-mt-24 rounded-[24px] border border-border bg-white p-6 shadow-card sm:p-8"
-          >
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-              <h2 className="font-serif text-[26px] font-normal leading-tight text-ink">
-                The Scope Score
-              </h2>
-              <ScopeScore score={9.1} label="Example score" />
+          <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+            <div className="max-w-[620px] space-y-5 text-[17px] leading-relaxed text-ink-muted">
+              <p>
+                It started with curiosity. I'd hear about a company and want to
+                know what it does and how it makes money. The answer was never
+                in one place. I'd open a filing, then a news site, then a stock
+                page, then a video, and still piece it together myself.
+              </p>
+              <p>
+                Creators help, but they can only cover so many companies, and
+                the one I was curious about often wasn't one of them. I didn't
+                want to wait for someone else to get to it.
+              </p>
+              <p>
+                I also wanted it to be easy to understand. Too much of this
+                information is just numbers and blocks of text. So Scope turns
+                it into pictures, short explanations and side-by-side
+                comparisons, so anyone can get the idea in minutes.
+              </p>
             </div>
 
-            <p className="mt-3 max-w-[620px] text-[17px] leading-relaxed text-ink-muted">
-              A single 0–10 number blending four weighted factors, recalculated
-              every time a company reports.
-            </p>
-
-            <div
-              role="img"
-              aria-label={BAR_LABEL}
-              className="mt-7 flex h-2.5 gap-0.5 overflow-hidden rounded-full"
-            >
-              {SCORE_FACTORS.map((factor) => (
-                <div
-                  key={factor.key}
-                  className={factor.dot}
-                  style={{ flex: factor.weightPct }}
-                />
-              ))}
-            </div>
-
-            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {SCORE_FACTORS.map((factor) => (
-                <div key={factor.key} className="border-t border-border pt-4">
-                  <h3 className="flex items-center gap-2 text-[15px] font-semibold text-ink">
-                    <span
-                      className={`h-2.5 w-2.5 shrink-0 rounded-full ${factor.dot}`}
-                      aria-hidden="true"
-                    />
-                    {factor.label}
-                  </h3>
-                  <p className="mt-2 font-serif text-[32px] font-medium leading-none tabular-nums text-ink">
-                    {factor.weightPct}%
-                  </p>
-                  <p className="mt-3 text-[14.5px] leading-relaxed text-ink-muted">
-                    {factor.description}
-                  </p>
-                </div>
-              ))}
+            <div className="grid gap-4 self-start">
+              <div className="rounded-[24px] border border-border bg-white p-6 shadow-card">
+                <h2 className="text-[15px] font-semibold text-ink">
+                  Before Scope
+                </h2>
+                <ul className="mt-3 space-y-3">
+                  {BEFORE.map((text) => (
+                    <li key={text} className="flex items-start gap-3">
+                      <i
+                        className="ti ti-x mt-0.5 shrink-0 text-lg text-danger"
+                        aria-hidden="true"
+                      />
+                      <span className="text-[15px] leading-relaxed text-ink-muted">
+                        {text}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="rounded-[24px] border border-border bg-primary-soft p-6">
+                <h2 className="text-[15px] font-semibold text-primary-ink">
+                  With Scope
+                </h2>
+                <ul className="mt-3 space-y-3">
+                  {WITH_SCOPE.map((text) => (
+                    <li key={text} className="flex items-start gap-3">
+                      <i
+                        className="ti ti-check mt-0.5 shrink-0 text-lg text-success"
+                        aria-hidden="true"
+                      />
+                      <span className="text-[15px] leading-relaxed text-ink">
+                        {text}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         </Container>
       </section>
 
-      {/* Data sources */}
-      <section id="data" className="scroll-mt-24 bg-surface py-16 lg:py-[72px]">
-        <Container>
-          <SectionHeading
-            title="Where the data comes from"
-            description="Refreshed quarterly, or sooner when a company reports earnings."
-          />
-
-          <ul className="grid gap-6 md:grid-cols-3 md:gap-8">
-            {DATA_SOURCES.map((source) => (
-              <li
-                key={source.key}
-                className="flex items-start gap-4 border-t border-border pt-5"
-              >
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary-ink">
-                  <i className={`ti ${source.icon} text-xl`} aria-hidden="true" />
-                </span>
-                <div>
-                  <h3 className="text-[17px] font-semibold text-ink">
-                    {source.label}
-                  </h3>
-                  <p className="mt-1 text-[15px] leading-relaxed text-ink-muted">
-                    {source.description}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
-
-      {/* What Scope doesn't do */}
-      <section className="py-16 lg:py-[72px]">
-        <Container>
-          <SectionHeading title="What Scope doesn't do" />
-
-          <ul className="max-w-[760px] border-t border-border">
-            {DISCLAIMERS.map((text) => (
-              <li
-                key={text}
-                className="flex items-start gap-3 border-b border-border px-1 py-4"
-              >
-                <i
-                  className="ti ti-point mt-0.5 shrink-0 text-lg text-ink-muted"
-                  aria-hidden="true"
-                />
-                <span className="text-[16px] leading-relaxed text-ink">
-                  {text}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
-
-      {/* FAQ */}
+      {/* Principles */}
       <section className="bg-surface py-16 lg:py-[72px]">
         <Container>
-          <SectionHeading title="Frequently asked questions" />
-          <div className="max-w-[760px]">
-            <FaqList items={FAQ_ITEMS} defaultOpen={1} />
+          <SectionHeading
+            title="What Scope is built around"
+            description="Four ideas that shape every page."
+          />
+          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {PRINCIPLES.map((item) => (
+              <li key={item.key} className="border-t border-border pt-5">
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-primary-soft text-primary-ink">
+                  <i className={`ti ${item.icon} text-xl`} aria-hidden="true" />
+                </span>
+                <h3 className="mt-4 text-[17px] font-semibold text-ink">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-ink-muted">
+                  {item.description}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      {/* Pointer to the methodology */}
+      <section className="py-16 lg:py-[72px]">
+        <Container>
+          <div className="flex flex-col items-start gap-4 rounded-[24px] border border-border bg-white p-6 shadow-card sm:flex-row sm:items-center sm:justify-between sm:p-8">
+            <div className="max-w-[560px]">
+              <h2 className="font-serif text-[24px] font-normal leading-tight text-ink">
+                Want to know where the numbers come from?
+              </h2>
+              <p className="mt-2 text-[15px] leading-relaxed text-ink-muted">
+                See how the Scope Score is built, which sources we use, and
+                what Scope can't tell you.
+              </p>
+            </div>
+            <Link
+              href="/methodology"
+              className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl border border-border px-[22px] text-[15px] font-semibold text-ink transition-colors hover:border-primary hover:text-primary"
+            >
+              Read the methodology
+              <i className="ti ti-arrow-right" aria-hidden="true" />
+            </Link>
           </div>
         </Container>
       </section>
 
       {/* Closing */}
-      <section className="py-16 lg:py-[72px]">
+      <section className="pb-16 lg:pb-[72px]">
         <Container>
           <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
             <p className="font-serif text-[26px] font-normal leading-tight text-ink">

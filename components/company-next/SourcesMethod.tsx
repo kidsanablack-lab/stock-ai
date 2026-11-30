@@ -11,6 +11,8 @@ import SectionNote from "./SectionNote";
 // Layout: Trace a number and Data sources are blue-band cards. Formulas is one table card. Scope Score, Fair value and
 // Freshness are one card each, with the score categories as rows. `labels` stays in the data but is not shown.
 // The timeline can hold any number of dates: the card title and the column count follow `data.timeline`.
+// The "Reference points" card splits into as many equal columns as `data.methods` has items (1, 2 or 3), so a company
+// with two methods (for example Alphabet) gets two halves, not two columns and an empty third one.
 // Server Component. No client JS needed.
 
 // The data types live in lib/company-next/types.ts. They are re-exported here so older imports keep working.
@@ -60,6 +62,13 @@ const TIMELINE_COLS: Record<number, string> = {
   2: "sm:grid-cols-2",
   3: "sm:grid-cols-3",
   4: "sm:grid-cols-2 lg:grid-cols-4",
+};
+
+// Same idea for the "Reference points" card: one column per method, at most 3 across.
+const METHOD_COLS: Record<number, string> = {
+  1: "",
+  2: "md:grid-cols-2",
+  3: "md:grid-cols-3",
 };
 
 function StatusPill({ status }: { status: DataStatus }) {
@@ -185,6 +194,9 @@ export default function SourcesMethod({ data }: { data: SourcesMethodData }) {
   // The card title counts the dates in the data, so it stays correct if a company has 2 or 4 dates.
   const timelineTitle = `${count} ${count === 1 ? "date" : "dates"}${toScale ? ", drawn to scale" : ""}`;
   const timelineCols = TIMELINE_COLS[Math.min(Math.max(count, 1), 4)];
+
+  // One equal column per method (1, 2 or 3). More than 3 methods wrap onto new rows of 3.
+  const methodCols = METHOD_COLS[Math.min(Math.max(data.methods.length, 1), 3)];
 
   return (
     <section id="sources" className="scroll-mt-24 bg-white py-10 sm:py-12">
@@ -471,10 +483,10 @@ export default function SourcesMethod({ data }: { data: SourcesMethodData }) {
           <Note>{data.scoringNote}</Note>
         </Block>
 
-        {/* Valuation: one card, one column per reference point */}
+        {/* Valuation: one card, one equal column per reference point (1, 2 or 3) */}
         <Block id="fair-value" title={data.valuationTitle} intro={data.valuationIntro}>
           <BandCard title="Reference points">
-            <ul className="grid md:grid-cols-3 md:divide-x md:divide-border">
+            <ul className={`grid md:divide-x md:divide-border ${methodCols}`}>
               {data.methods.map((m) => (
                 <li key={m.name} className="flex flex-col border-t border-border px-5 py-5 first:border-t-0 sm:px-7 md:border-t-0">
                   <div className="font-serif text-[22px] font-medium leading-tight text-ink">{m.name}</div>

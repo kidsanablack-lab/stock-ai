@@ -101,3 +101,23 @@ export const metaScore: { raw: RawInputs; display: DisplayValues } = {
     peVsAvg: { value: "0.91×" }, evEbitdaVsAvg: { value: "0.99×" }, fcfYield: { value: "1.9%" },
   },
 };
+
+// Netflix. Numbers come from data/computed/NFLX.json (fetched Nov 28, 2026).
+// topProductShare is entered by hand: Netflix reports one business, so this is subscriptions and other as a share of the
+// 2026 forecast: ($51.1B revenue − about $2.7B of ads) / $51.1B = 94.7%.
+// Four inputs include the $2.8B Warner Bros. termination fee received in Q1 2026 (booked below operating income):
+// net margin (29.7%), free cash flow margin (22.9%), free cash flow yield (4.55%) and the P/E against its average (0.44×).
+// Net debt uses the Dec 31, 2025 balance sheet; by Sep 30, 2026 net debt was about $6.9B.
+export const netflixScore: { raw: RawInputs; display: DisplayValues } = {
+  raw: { roic: 28.26, cashConversion: 71.44, marginRange: 11.68, marketCap: 250.2, revenueTtm: 49.73, operatingMargin: 31.3, netMargin: 29.69, fcfMargin: 22.87, growthTtm: 14.65, growthForecast: 11.12, growthCagr: 11.06, topProductShare: 94.7, netDebtEbitda: 0.18, worstGrowth: 6.46, peVsAvg: 0.44, evEbitdaVsAvg: 0.58, fcfYield: 4.55 },
+  display: {
+    roic: { value: "28.3%" }, cashConversion: { value: "71.4%" }, marginRange: { value: "11.7 points" },
+    marketCap: { value: "$250.2B" }, revenueTtm: { value: "$49.7B" },
+    operatingMargin: { value: "31.3%" }, netMargin: { value: "29.7%" }, fcfMargin: { value: "22.9%" },
+    growthTtm: { value: "+14.7%", name: "Revenue growth, last 12 months" },
+    growthForecast: { value: "+11.1% a year" },
+    growthCagr: { value: "+11.1% a year", name: "Revenue growth a year, FY21 to FY25" },
+    topProductShare: { value: "94.7% (Subscriptions)" }, netDebtEbitda: { value: "0.18" }, worstGrowth: { value: "+6.5%" },
+    peVsAvg: { value: "0.44×" }, evEbitdaVsAvg: { value: "0.58×" }, fcfYield: { value: "4.6%" },
+  },
+};

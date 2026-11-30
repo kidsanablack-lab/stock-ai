@@ -101,25 +101,28 @@
   margin: 14px 0 0;
 }
 
-/* ---------- Hero: light panel, number first ----------
-   One calm tint (primary-soft mixed with white), no gradient. The white
-   example card sits on it, so the default blue focus ring is visible on both. */
+/* ---------- Hero: text left, example card right ----------
+   No panel behind it: the page stays white and the blue band on the card is
+   the one strong colour. No gradients. */
 .vl-hero {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  background: color-mix(in srgb, var(--color-primary-soft) 55%, var(--color-bg));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
   color: var(--color-ink);
-  border-radius: var(--radius-panel);
-  padding: 40px 20px 32px;
+  padding: 24px 0 8px;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 960px) {
   .vl-hero {
-    border-radius: var(--radius-panel-lg);
-    padding: 72px 48px 56px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 56px;
+    padding: 40px 0 16px;
   }
+}
+
+.vl-hero-main {
+  min-width: 0;
 }
 
 /* Kept for any other page that still uses it. The hero no longer does. */
@@ -144,34 +147,42 @@
   letter-spacing: var(--tracking-title);
   color: var(--color-ink);
   margin: 0;
-  max-width: 880px;
+  max-width: 640px;
 }
 
 .vl-hero h1 em {
   font-style: italic;
-  color: var(--color-primary);
+  color: var(--color-primary-ink);
+}
+
+/* Hairline under the headline. */
+.vl-hero h1::after {
+  content: "";
+  display: block;
+  width: min(440px, 100%);
+  margin-top: 28px;
+  border-top: 1px solid var(--color-border);
 }
 
 .vl-hero-lead {
   font-size: var(--text-lead);
   line-height: var(--text-lead--line-height);
-  color: var(--color-ink);
-  margin: 24px 0 0;
-  max-width: 660px;
+  color: var(--color-ink-muted);
+  margin: 28px 0 0;
+  max-width: 520px;
 }
 
 .vl-hero-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 12px;
   margin: 32px 0 0;
 }
 
 .vl-hero-actions .vl-btn {
   min-height: 52px;
-  padding: 14px 24px;
-  border-radius: 14px;
+  padding: 14px 26px;
+  border-radius: 999px;
 }
 
 .vl-btn-solid {
@@ -199,7 +210,7 @@
   line-height: var(--text-small--line-height);
   color: var(--color-ink-muted);
   margin: 28px 0 0;
-  max-width: 620px;
+  max-width: 500px;
 }
 
 /* ---------- Buttons ---------- */
@@ -2023,31 +2034,34 @@
 }
 
 /* =====================================================================
-   Hero example card (static, hypothetical numbers). Wide, number first.
+   Hero example card (static, hypothetical numbers): solid blue band on top,
+   white range bar below.
    ===================================================================== */
 
 .vl-hero-card {
-  width: 100%;
-  max-width: 900px;
-  box-sizing: border-box;
-  margin-top: 40px;
+  min-width: 0;
+  overflow: hidden;
   background: var(--color-bg);
   color: var(--color-ink);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-panel);
-  padding: 24px;
+  border-radius: var(--radius-panel-lg);
   text-align: left;
-}
-
-@media (min-width: 640px) {
-  .vl-hero-card {
-    margin-top: 56px;
-    padding: 36px;
-  }
 }
 
 .vl-hero-card p {
   margin: 0;
+}
+
+.vl-hero-card-band {
+  padding: 28px 24px 32px;
+  background: var(--color-primary);
+  color: var(--color-bg);
+}
+
+@media (min-width: 640px) {
+  .vl-hero-card-band {
+    padding: 36px 36px 40px;
+  }
 }
 
 .vl-hero-card-head {
@@ -2059,29 +2073,21 @@
 }
 
 .vl-hero-card-name {
-  font-size: var(--text-small);
-  color: var(--color-ink-muted);
+  font-size: var(--text-note);
+  color: var(--color-bg);
 }
 
-.vl-hero-fig {
-  margin: 28px 0 0;
-}
-
-.vl-hero-card-body {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 32px 56px;
-}
-
-.vl-hero-card-main {
-  flex: 1 1 260px;
-  min-width: 0;
+/* Solid outline (not dashed) on the blue band. */
+.vl-hero-card .vl-chip {
+  background: transparent;
+  color: var(--color-bg);
+  border: 1px solid var(--color-bg);
 }
 
 .vl-hero-card .vl-hero-card-label {
+  margin-top: 28px;
   font-size: var(--text-note);
-  color: var(--color-ink-muted);
+  color: var(--color-bg);
 }
 
 .vl-hero-card .vl-hero-card-value {
@@ -2091,27 +2097,49 @@
   line-height: var(--text-num-xl--line-height);
   font-weight: 600;
   letter-spacing: var(--tracking-title);
-  color: var(--color-ink);
+  color: var(--color-bg);
+  overflow-wrap: anywhere;
 }
 
 .vl-hero-card .vl-hero-card-delta {
-  margin-top: 14px;
-  font-size: var(--text-small);
-  line-height: var(--text-small--line-height);
-  color: var(--color-ink-muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 18px;
+  font-size: var(--text-note);
+  line-height: var(--text-note--line-height);
+  color: var(--color-bg);
 }
 
-/* Change pill. Neutral until a metric declares its polarity. */
+/* Change pill. Neutral until a metric declares its polarity; on the blue band
+   it is a white pill. Green text is the meaning colour for "above the price". */
 .vl-delta {
   display: inline-flex;
-  font-size: var(--text-caption);
+  font-size: var(--text-note);
   font-weight: 600;
   border: 1px solid var(--vl-line);
   background: var(--color-bg);
   color: var(--color-ink-muted);
   border-radius: 999px;
-  padding: 2px 8px;
+  padding: 4px 12px;
   white-space: nowrap;
+}
+
+.vl-hero-card .vl-delta {
+  border-color: var(--color-bg);
+  color: var(--color-success);
+}
+
+.vl-hero-fig {
+  margin: 0;
+  padding: 24px 24px 28px;
+}
+
+@media (min-width: 640px) {
+  .vl-hero-fig {
+    padding: 28px 36px 32px;
+  }
 }
 
 .vl-hero-fig figcaption {
@@ -2125,13 +2153,12 @@
 
 /* Range bar with labels. Positions are inline percentages (see the .tsx). */
 .vl-range-wrap {
-  flex: 1.3 1 320px;
   min-width: 0;
 }
 
 .vl-range-top {
   position: relative;
-  height: 20px;
+  height: 32px;
 }
 
 .vl-range-tag {
@@ -2141,7 +2168,10 @@
   white-space: nowrap;
   font-size: var(--text-caption);
   font-weight: 500;
-  color: var(--color-ink-muted);
+  color: var(--color-ink);
+  background: color-mix(in srgb, var(--color-primary-soft) 45%, var(--color-bg));
+  border-radius: 999px;
+  padding: 3px 10px;
 }
 
 .vl-range {
@@ -2164,32 +2194,32 @@
   top: 7px;
   height: 14px;
   border-radius: 999px;
-  background: var(--color-chart-1);
+  background: var(--color-primary);
 }
 
 .vl-range-price {
   position: absolute;
-  top: -4px;
+  top: -8px;
   bottom: -4px;
   border-left: 2px dashed var(--color-ink);
 }
 
 .vl-range-base {
   position: absolute;
-  top: 5px;
-  width: 18px;
-  height: 18px;
-  margin-left: -9px;
+  top: 4px;
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
   box-sizing: border-box;
   border-radius: 999px;
   background: var(--color-bg);
-  border: 3px solid var(--color-ink);
+  border: 4px solid var(--color-primary-ink);
 }
 
 .vl-range-scale {
   position: relative;
-  height: 44px;
-  margin-top: 10px;
+  height: 52px;
+  margin-top: 14px;
 }
 
 .vl-range-tick {
@@ -2198,17 +2228,23 @@
   transform: translateX(-50%);
   text-align: center;
   white-space: nowrap;
-  font-size: var(--text-caption);
-  line-height: var(--text-caption--line-height);
+  font-size: var(--text-note);
+  line-height: var(--text-note--line-height);
   color: var(--color-ink-muted);
 }
 
 .vl-range-num {
   display: block;
-  font-size: var(--text-note);
+  font-family: var(--vl-serif, var(--font-serif));
+  font-size: var(--text-h4);
+  line-height: 1.2;
   font-weight: 600;
   color: var(--color-ink);
   font-variant-numeric: tabular-nums;
+}
+
+.vl-range-tick-base .vl-range-num {
+  color: var(--color-primary-ink);
 }
 
 /* Hypothetical-example labels inside the workspace */

@@ -26,7 +26,7 @@ import { dcfCases, impliedGrowthPct, type DcfCase } from "../company-data/dcf";
 import { money } from "../company-data/format";
 import { peAtYearEnd } from "../company-data/peHistory";
 import { cashAndReturnsNumbers, financialHighlightsMetrics, heroFacts, profitHistoryNumbers, roicText } from "../company-data/sections";
-import { closingShared, formulas, formulasNote, scoreHowToRead, scoringIntro, valuationNote } from "@/shared/methodology";
+import { closingShared, formulas, formulasNote, scoreHowToRead, scoringIntro,  } from "@/shared/methodology";
 import { peerCaveat, peerCompany } from "@/shared/peers";
 
 // Scope Score: numbers come from lib/scope-score (inputs.ts + config.ts).

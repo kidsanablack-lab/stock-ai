@@ -11,6 +11,9 @@ import SectionNote from "./SectionNote";
 // Look only: the data type, props and every calculation are unchanged.
 // Tracks (the pale bar behind a range or a value) use bg-primary-soft. The old bg-surface is not a token in
 // design-tokens.css, so Tailwind did not generate it and the tracks were invisible.
+//
+// P/E chart: the "5-year average 59.7×" label that used to sit on the dashed line is gone. It covered the tallest
+// bar, and the same number is already in the blue header and in the text under the chart. The dashed line stays.
 
 // The data types live in lib/company-next/types.ts. They are re-exported here so older imports keep working.
 export type { ValuationData, ValuationFieldRow, ValuationMultiple } from "@/lib/company-next/types";
@@ -145,38 +148,50 @@ export default function Valuation({ data }: { data: ValuationData }) {
             </div>
           </div>
         ) : (
-          <div className="mt-8 grid gap-6 rounded-[28px] border border-border bg-white p-5 sm:p-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-10">
-            <div>
-              <div className="text-sm text-ink-muted">Share price</div>
-              <div className="mt-2 font-serif text-[clamp(52px,7vw,72px)] font-medium leading-none tracking-tight tabular-nums text-ink">
-                {usd(data.price)}
+          // No fair value: the explanation on the left, the price in a blue card on the right,
+          // and the supporting numbers in a light-blue band underneath. Look only; same data as before.
+          <div className="mt-8">
+            <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-10">
+              <div className="min-w-0">
+                {data.noFair && (
+                  <>
+                    <h3 className="font-serif text-[22px] font-medium leading-tight tracking-[-0.01em] text-ink sm:text-[26px]">
+                      {data.noFair.title}
+                    </h3>
+                    <p className="mt-3 max-w-[760px] text-[15px] leading-relaxed text-ink-muted sm:text-[17px]">
+                      {data.noFair.text}
+                    </p>
+                  </>
+                )}
               </div>
-              <p className="mt-3 text-[15px] text-ink-muted">As of {data.priceDate}</p>
-              <div className="mt-5 inline-block rounded-full bg-primary-soft px-3 py-1 text-[13px] font-semibold text-primary-ink">
-                No fair value shown
+
+              <div className="rounded-[28px] bg-primary p-6 text-white max-lg:order-first sm:p-7">
+                <div className="text-sm text-white/85">Share price</div>
+                <div className="mt-1 font-serif text-[clamp(52px,7vw,72px)] font-medium leading-none tracking-tight tabular-nums">
+                  {usd(data.price)}
+                </div>
+                <p className="mt-3 text-[15px] text-white/85">As of {data.priceDate}</p>
+                <div className="mt-5 inline-block rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-[var(--cat-2)]">
+                  No fair value shown
+                </div>
               </div>
             </div>
-            <div className="min-w-0">
-              {data.noFair && (
-                <>
-                  <h3 className="font-serif text-[clamp(20px,2.4vw,26px)] font-normal leading-[1.2] tracking-[-0.02em] text-ink">
-                    {data.noFair.title}
-                  </h3>
-                  <p className="mt-3 text-[15px] leading-relaxed text-ink">{data.noFair.text}</p>
-                  {data.noFair.points.length > 0 && (
-                    <div className="mt-5 grid gap-3 sm:grid-cols-3">
-                      {data.noFair.points.map((p) => (
-                        <div key={p.label} className="rounded-2xl border border-border bg-white p-4">
-                          <div className="text-[13px] text-ink-muted">{p.label}</div>
-                          <div className="mt-1 font-serif text-[26px] font-medium leading-none tabular-nums text-ink">{p.value}</div>
-                          <div className="mt-2 text-[13px] leading-snug text-ink-muted">{p.note}</div>
-                        </div>
-                      ))}
+
+            {data.noFair && data.noFair.points.length > 0 && (
+              <div className="mt-6 rounded-[28px] bg-primary-soft/35 p-4 sm:p-6">
+                <div className="grid gap-4 sm:grid-cols-3">
+                  {data.noFair.points.map((p) => (
+                    <div key={p.label} className="rounded-3xl border border-border bg-white p-5">
+                      <div className="text-sm text-ink-muted">{p.label}</div>
+                      <div className="mt-1.5 font-serif text-[clamp(28px,3.4vw,36px)] font-medium leading-[1.1] tabular-nums text-ink">
+                        {p.value}
+                      </div>
+                      <div className="mt-2 text-sm leading-snug text-ink-muted">{p.note}</div>
                     </div>
-                  )}
-                </>
-              )}
-            </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         )}
 
@@ -392,19 +407,12 @@ export default function Valuation({ data }: { data: ValuationData }) {
                           </div>
                         );
                       })}
+                      {/* Dashed average line only. No label on the chart: the number is in the header and the text below. */}
                       {hasAvg && (
-                        <>
-                          <div
-                            className="pointer-events-none absolute inset-x-0 border-t-2 border-dashed border-ink"
-                            style={{ bottom: `${(peAvg / peMax) * 100}%` }}
-                          />
-                          <div
-                            className="pointer-events-none absolute left-0 -translate-y-full bg-white pb-0.5 pr-1.5 text-xs font-semibold tabular-nums text-ink"
-                            style={{ bottom: `${(peAvg / peMax) * 100}%` }}
-                          >
-                            {avgPeriod}average {peAvg.toFixed(1)}×
-                          </div>
-                        </>
+                        <div
+                          className="pointer-events-none absolute inset-x-0 border-t-2 border-dashed border-ink"
+                          style={{ bottom: `${(peAvg / peMax) * 100}%` }}
+                        />
                       )}
                     </div>
                     <div className="mt-2 flex gap-1.5">

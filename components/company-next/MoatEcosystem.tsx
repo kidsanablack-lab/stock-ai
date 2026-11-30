@@ -10,6 +10,8 @@ import SectionNote from "./SectionNote";
 // Look only: the data types, props, scoring and sorting are unchanged. `labels` stays in the data but is not shown.
 // Company-neutral: the company name in "Gives ..." and "Gets from ..." comes from `data.reliance.companyName`.
 // The number of moat sources is not fixed: the card title counts `data.sources`.
+// Every row, including the first one, has a thin line on top. The first row used to have none, so its coloured block
+// ran straight into the blue header band with no line between them (`first:border-t-0` was removed in both lists).
 // Server Component. No client JS needed.
 
 // The data types live in lib/company-next/types.ts. They are re-exported here so older imports keep working.
@@ -167,7 +169,7 @@ export default function MoatEcosystem({ data }: { data: MoatEcosystemData }) {
                     return (
                       <li
                         key={s.name}
-                        className="grid border-t border-border first:border-t-0 md:grid-cols-[150px_minmax(0,1fr)_300px]"
+                        className="grid border-t border-border md:grid-cols-[150px_minmax(0,1fr)_300px]"
                       >
                         <div
                           className={`flex items-center gap-3 px-5 py-4 text-white md:flex-col md:justify-center md:gap-1.5 md:px-3 md:py-5 md:text-center ${RATING_HEAD[rating]}`}
@@ -278,7 +280,7 @@ export default function MoatEcosystem({ data }: { data: MoatEcosystemData }) {
                   return (
                     <li
                       key={r.group}
-                      className="grid border-t border-border first:border-t-0 md:grid-cols-[150px_minmax(0,1.1fr)_minmax(0,1fr)]"
+                      className="grid border-t border-border md:grid-cols-[150px_minmax(0,1.1fr)_minmax(0,1fr)]"
                     >
                       <div
                         className={`flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-4 md:flex-col md:justify-center md:gap-2 md:px-3 md:py-5 md:text-center ${s.block}`}

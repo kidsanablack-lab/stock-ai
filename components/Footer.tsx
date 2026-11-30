@@ -21,8 +21,8 @@ const LINK_COLUMNS: { title: string; links: FooterLink[] }[] = [
     title: "Company",
     links: [
       { label: "About Scope", href: "/about" },
-      { label: "How AI Score works", href: "/about#ai-score" },
-      { label: "Data sources", href: "/about#data" },
+      { label: "Methodology", href: "/methodology" },
+      { label: "How AI Score works", href: "/how-ai-score-works" },
     ],
   },
 ];

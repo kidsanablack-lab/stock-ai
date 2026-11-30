@@ -1,0 +1,36 @@
+{
+ "ticker": "V",
+ "fetchedAt": "2026-11-29T23:43:27.018Z",
+ "computed": {
+  "roic": 38.79,
+  "cashConversion": 104.57,
+  "marginRange": 5.69,
+  "marketCap": 801.47,
+  "revenueTtm": 45.9,
+  "operatingMargin": 61.24,
+  "netMargin": 51.2,
+  "fcfMargin": 48.05,
+  "growthTtm": 14.76,
+  "growthForecast": 11.11,
+  "growthCagr": 11.87,
+  "topProductShare": null,
+  "netDebtEbitda": 0.26,
+  "worstGrowth": 10.02,
+  "peVsAvg": 1.21,
+  "evEbitdaVsAvg": 1.23,
+  "fcfYield": 2.75
+ },
+ "extra": {
+  "price": 429.56,
+  "pe": 34.923577235772356,
+  "peAvg": 28.767810641654727,
+  "evEbitda": 26.77211512302662,
+  "evAvg": 21.824121298509958,
+  "epsTtm": 12.3,
+  "fiscalYearEnd": "2026-09-30",
+  "latestQuarter": "2026-09-30",
+  "targetConsensus": 446.35,
+  "targetHigh": 480,
+  "targetLow": 405
+ }
+}

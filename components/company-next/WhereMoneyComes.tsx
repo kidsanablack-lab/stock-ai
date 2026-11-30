@@ -10,6 +10,15 @@ import type {
 // Where the company makes its money: by product line, by profit, and by region.
 // Company-neutral: group names, the kind of profit and the period labels all come from `data`.
 // If a label is not given, a neutral word is used (never a company's own wording).
+//
+// Latest changes (look only, no data or logic changes):
+// 1. Region treemap: each tile is a size container (`containerType: "inline-size"` in a style prop). Padding, corner radius,
+//    text sizes and the growth pill are sized with `cqw` (1% of the tile's own width) inside `clamp()`, so a narrow tile
+//    (for example "Other Americas") shrinks its content to fit. This is plain CSS in style props. It does not use Tailwind
+//    container-query classes (`@container`, `@[100px]:`), which did not take effect in this project.
+//    The growth pill is at the bottom of every tile. In a narrow tile the arrow wraps above the number.
+// 2. Tracks (the pale bar behind a bar) exist only on the "What each group keeps from $100 of sales" bars (bg-primary-soft).
+//    The history bars and the phone region list have no track. The old `bg-surface` is not a token in design-tokens.css.
 
 // The data types live in lib/company-next/types.ts. They are re-exported here so older imports keep working.
 export type { WhereMoneyComesData, WhereMoneyProduct, WhereMoneyRegion } from "@/lib/company-next/types";
@@ -64,6 +73,10 @@ const pct = (v: number) => `${Math.round(v * 10) / 10}%`;
 const fmtYoy = (v: number) =>
   v === 0 ? "0%" : `${v > 0 ? "▲ +" : "▼ −"}${Math.abs(v).toFixed(1)}%`;
 
+// The same growth text in two parts, so a narrow tile can stack the arrow above the number.
+const yoyArrow = (v: number) => (v === 0 ? "" : v > 0 ? "▲" : "▼");
+const yoyText = (v: number) => (v === 0 ? "0%" : `${v > 0 ? "+" : "−"}${Math.abs(v).toFixed(1)}%`);
+
 const money = (v: number) => `$${v.toFixed(1)}B`;
 
 const clamp = (v: number) => Math.min(100, Math.max(0, v));
@@ -83,7 +96,7 @@ function Yoy({ v }: { v: number }) {
   );
 }
 
-// With `fill`, the chart stretches to the bottom of its card, so the bars get taller.
+// With `fill`, the chart stretches to the bottom of its card, so the bars get taller. No track behind the bars.
 function HistoryBars({
   items,
   title,
@@ -114,7 +127,7 @@ function HistoryBars({
                 {pct(item.share)}
               </span>
               {fill ? (
-                <div className="relative min-h-[96px] w-full flex-1 overflow-hidden rounded-t-md bg-surface">
+                <div className="relative min-h-[96px] w-full flex-1 overflow-hidden rounded-t-md">
                   <div
                     className={`absolute inset-x-0 bottom-0 rounded-t-md transition-all duration-300 ${
                       last ? highlight : PAST_BAR
@@ -124,7 +137,7 @@ function HistoryBars({
                   />
                 </div>
               ) : (
-                <div className="flex h-16 w-full items-end overflow-hidden rounded-t-md bg-surface">
+                <div className="flex h-16 w-full items-end overflow-hidden rounded-t-md">
                   <div
                     className={`w-full rounded-t-md transition-all duration-300 ${
                       last ? highlight : PAST_BAR
@@ -238,9 +251,7 @@ function RevenueDonut({
               onFocus={() => setActive(i)}
               onBlur={() => setActive(null)}
               onClick={() => setActive(active === i ? null : i)}
-              className={`grid cursor-pointer grid-cols-[12px_1fr_56px_76px_88px] items-center gap-x-3 gap-y-0.5 rounded-lg border-b border-border px-2 py-2.5 text-sm outline-none transition-colors hover:bg-surface focus-visible:bg-surface ${
-                active === i ? "bg-surface" : ""
-              }`}
+              className="grid cursor-pointer grid-cols-[12px_1fr_56px_76px_88px] items-center gap-x-3 gap-y-0.5 rounded-lg border-b border-border px-2 py-2.5 text-sm outline-none transition-colors"
             >
               <span
                 className="h-3 w-3 rounded"
@@ -335,6 +346,7 @@ function MiniDonut({
   );
 }
 
+// The only bars with a track (the pale bar behind the filled bar).
 function MarginRow({
   label,
   margin,
@@ -352,7 +364,7 @@ function MarginRow({
         <span className="text-ink">{label}</span>
         <b className="tabular-nums text-ink">${n.toFixed(2)}</b>
       </div>
-      <div className="h-2.5 overflow-hidden rounded-full bg-surface">
+      <div className="h-2.5 overflow-hidden rounded-full bg-primary-soft">
         <div
           className={`h-full rounded-full transition-all duration-300 ${color}`}
           style={{ width: `${clamp(n)}%` }}
@@ -432,9 +444,13 @@ function RegionTreemap({
         const shrinking = region.yoy < 0;
         // Red if the region shrank. If it grew, a darker green means faster growth.
         const tone = shrinking ? null : upTone(region.yoy);
-        const big = region.share >= 12;
+        const arrow = yoyArrow(region.yoy);
 
         return (
+          // The outer box is a size container, so `cqw` below means 1% of THIS tile's width.
+          // Padding, corner radius and every text size use clamp(min, cqw, max). The max is the normal size
+          // (name and amount 14px, growth pill 12px with 10px side padding), reached once the tile is about 150px wide.
+          // A narrower tile scales down to the minimum. No Tailwind container-query classes are needed.
           <div
             key={region.name}
             className="absolute p-[3px]"
@@ -443,31 +459,50 @@ function RegionTreemap({
               top: `${rect.y}%`,
               width: `${rect.w}%`,
               height: `${rect.h}%`,
+              containerType: "inline-size",
             }}
           >
             <div
-              className={`flex h-full w-full flex-col overflow-hidden rounded-2xl ${
+              className={`flex h-full w-full min-w-0 flex-col overflow-hidden ${
                 shrinking ? "bg-danger text-white" : ""
-              } ${big ? "p-4 sm:p-5" : "p-3 sm:p-4"}`}
-              style={tone ? { background: tone.bg, color: tone.fg } : undefined}
+              }`}
+              style={{
+                ...(tone ? { background: tone.bg, color: tone.fg } : {}),
+                padding: "clamp(8px, 10cqw, 20px)",
+                borderRadius: "clamp(10px, 8cqw, 16px)",
+              }}
               title={`${region.name}: ${pct(region.share)} of sales${periodLabel ? ` in ${periodLabel}` : ""}, ${money(region.value)}`}
             >
-              <span className="text-sm font-semibold leading-tight">{region.name}</span>
               <span
-                className={`font-serif font-semibold leading-none tracking-tight tabular-nums ${
-                  big ? "mt-2 text-[clamp(30px,4vw,44px)]" : "mt-1 text-[clamp(20px,2.4vw,26px)]"
-                }`}
+                className="break-words font-semibold leading-tight"
+                style={{ fontSize: "clamp(11px, 9cqw, 14px)" }}
+              >
+                {region.name}
+              </span>
+              {/* The big number is 20% of the tile width, kept between 20px and 44px, so "5.6%" fits a narrow tile */}
+              <span
+                className="mt-1.5 font-serif font-semibold leading-none tracking-tight tabular-nums"
+                style={{ fontSize: "clamp(20px, 20cqw, 44px)" }}
               >
                 {pct(region.share)}
               </span>
-              <span className="mt-1 text-sm tabular-nums">{money(region.value)}</span>
-              <span
-                className={`inline-flex w-fit rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold tabular-nums ${
-                  shrinking ? "text-danger" : "text-success"
-                } ${big ? "mt-auto" : "mt-2"}`}
-              >
-                {fmtYoy(region.yoy)}
+              <span className="mt-1.5 tabular-nums" style={{ fontSize: "clamp(11px, 9cqw, 14px)" }}>
+                {money(region.value)}
               </span>
+
+              {/* Growth pill, at the bottom of every tile. If the arrow and the number do not fit on one line,
+                  the arrow wraps above the number. The pill never grows wider than the tile. */}
+              <div className="mt-auto pt-2">
+                <span
+                  className={`inline-flex w-fit max-w-full flex-wrap items-center justify-center gap-x-1 rounded-[14px] bg-white font-semibold tabular-nums ${
+                    shrinking ? "text-danger" : "text-success"
+                  }`}
+                  style={{ fontSize: "clamp(10px, 8cqw, 12px)", lineHeight: 1.3, padding: "2px clamp(6px, 6cqw, 10px)" }}
+                >
+                  {arrow && <span aria-hidden="true">{arrow}</span>}
+                  <span>{yoyText(region.yoy)}</span>
+                </span>
+              </div>
             </div>
           </div>
         );
@@ -644,7 +679,7 @@ export default function WhereMoneyComes({
                         </div>
                       </div>
                       <div
-                        className="mt-2 h-2 overflow-hidden rounded-full bg-surface"
+                        className="mt-2 h-2 overflow-hidden rounded-full"
                         role="img"
                         aria-label={`${region.name}: ${pct(region.share)} of revenue`}
                       >
@@ -671,7 +706,7 @@ export default function WhereMoneyComes({
               }`}
               aria-label={`${regions.focus.name} spotlight`}
             >
-              <span className="inline-flex w-fit rounded-full border border-border bg-surface px-2.5 py-0.5 text-xs font-semibold text-ink-muted">
+              <span className="inline-flex w-fit rounded-full border border-border bg-primary-soft px-2.5 py-0.5 text-xs font-semibold text-ink-muted">
                 Region to watch
               </span>
               <h4 className="mt-2 font-serif text-lg tracking-tight text-ink">
