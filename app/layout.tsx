@@ -1,3 +1,4 @@
+import { GoogleAnalytics } from "@next/third-parties/google";
 import Navbar from "@/components/Navbar";
 import { getAllCompanyProfiles } from "@/lib/company-data";
 import { createCompanySearchItems } from "@/lib/company-search";
@@ -64,6 +65,9 @@ export default async function RootLayout({
         <div className="flex-1">{children}</div>
 
         <Footer />
+        {process.env.NODE_ENV === "production" && (
+          <GoogleAnalytics gaId="G-RM6KHGWMQ1" />
+        )}
       </body>
     </html>
   );
