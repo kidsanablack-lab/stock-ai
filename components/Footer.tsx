@@ -23,6 +23,7 @@ const LINK_COLUMNS: { title: string; links: FooterLink[] }[] = [
       { label: "About Scope", href: "/about" },
       { label: "Methodology", href: "/methodology" },
       { label: "How AI Score works", href: "/how-ai-score-works" },
+      { label: "Privacy Policy", href: "/privacy" },
     ],
   },
 ];

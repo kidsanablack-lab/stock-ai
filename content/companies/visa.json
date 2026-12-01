@@ -125,7 +125,7 @@
         "verdict": {
           "if": "q.yoy.4 - q.yoy.3",
           "then": "Sales growth picked up to {{q.yoy.4|1}}% from {{q.yoy.3|1}}% a quarter earlier.",
-          "else": "Sales growth eased to {{q.yoy.4|1}}% from {{q.yoy.3|1}}% a quarter earlier, still above 13% in every quarter of FY26."
+          "else": "Sales growth eased to {{q.yoy.4|1}}% from {{q.yoy.3|1}}% a quarter earlier."
         },
         "watch": "Next is the December quarter (Q1 FY27). Visa guides net revenue growth in the low double digits, just under 1 point below Q4’s adjusted growth. A year ago the quarter was $10.9B."
       },
@@ -314,7 +314,7 @@
         { "icon": "ti-world", "name": "Network scale", "finding": "Visa connects banks, sellers and cardholders across more than 200 countries and territories, and the more of them join the more useful it becomes.", "evidence": [{ "value": "$17T", "label": "total payments and cash volume in FY25, on nearly 5 billion payment credentials" }, { "value": "200M+", "label": "seller locations that accept Visa worldwide, according to Visa’s Q4 FY26 call" }], "why": "Every new seller makes cards more useful and every new card makes acceptance more valuable, which is hard for a new network to copy." },
         { "icon": "ti-chart-bar", "name": "Profitability", "finding": "Visa keeps most of each sales dollar as operating profit, because it moves data and money rather than lending.", "evidence": [{ "value": "{{opMarginLtm|pct1}}", "label": "operating margin in the last 12 months, after litigation and severance charges" }, { "value": "{{fcfMarginRep|pct1}}", "label": "of sales kept as free cash flow" }], "why": "A very high margin leaves cash for services, acquisitions, dividends and buybacks." },
         { "icon": "ti-layers-intersect", "name": "Services on top of payments", "finding": "Value-added services and commercial and money movement now add growth beyond card volume.", "evidence": [{ "value": "+30%", "label": "growth in value-added services revenue in FY26, to about $14B (constant dollars)" }, { "value": "+19%", "label": "growth in commercial and money movement revenue in FY26" }], "why": "Together they are more than 40% of net revenue, so growth depends less on card spending alone." },
-        { "icon": "ti-rocket", "name": "Growth that sped up", "finding": "FY26 was Visa’s fastest growth in over 15 years, apart from the recovery after the pandemic and acquisitions.", "evidence": [{ "value": "+15%", "label": "net revenue growth in FY26, to $45.9B" }, { "value": "+9%", "label": "growth in payments volume in FY26 (constant dollars)" }], "why": "Volume, cross-border travel and spending, and new services grew together." },
+        { "icon": "ti-rocket", "name": "Growth that sped up", "finding": "Net revenue growth sped up in FY26, from {{a.revG.2|0}}% in FY25 to {{a.revG.3|0}}%.", "evidence": [{ "value": "+{{a.revG.3|0}}%", "label": "net revenue growth in FY26, to {{revLtm|money}}" }, { "value": "+9%", "label": "growth in payments volume in FY26 (constant dollars)" }], "why": "Payments volume, cross-border volume and value-added services all grew." },
         { "icon": "ti-coin", "name": "Cash returned to shareholders", "finding": "Visa returns more than its free cash flow, and just raised its dividend.", "evidence": [{ "value": "${{n.RETURNED_FY26}}B", "label": "of buybacks and dividends in FY26, as Visa reports it" }, { "value": "+16%", "label": "increase in the quarterly dividend, to $0.78 a share" }], "why": "Steady payouts reflect confidence in cash generation, though they also lower the cash cushion." }
       ],
       "risks": [
@@ -363,8 +363,8 @@
       "source": "Sources: Visa FY26 Form 10-K (business, competition and risk factors); Visa Q4 FY26 earnings call. Scores, weights and reliance ratings are Scope’s own judgement, not measured figures."
     },
     "competitors": {
-      "title": "Visa is the biggest card network by volume, and earns a very high margin, but Mastercard follows the same model",
-      "lead": "Who Visa competes with, how it compares with Mastercard on the same basis, and how the big card networks split payments volume.",
+      "title": "Visa is the biggest card network by volume and earns a very high margin, and its rivals follow the same model or try to go around it",
+      "lead": "Who Visa competes with, how Visa’s own results look on the same basis as the other company pages, and how the big card networks split payments volume.",
       "overviewIntro": "Rivals split by how they compete for Visa’s clients, sellers and payment volume.",
       "shares": {
         "title": "Payments volume of the big card networks, calendar 2025, share of the combined total",
@@ -381,20 +381,20 @@
       },
       "companies": [
         { "peer": "V", "id": "v", "kind": "self", "desc": "The largest card network by payments volume, with services for commercial payments, money movement and fraud prevention" },
-        { "peer": "MA", "id": "ma", "kind": "direct", "desc": "The second largest card network, with a similar model of fees on volume and services" },
+        { "id": "ma", "name": "Mastercard", "ticker": "MA", "kind": "direct", "desc": "The second largest card network, with a similar model of fees on volume and services", "chartNote": "Not in the charts: its figures are not available in Scope’s current data plan yet." },
         { "id": "axp", "name": "American Express", "ticker": "AXP", "kind": "direct", "desc": "A closed-loop network that also issues cards and lends, so its economics differ from Visa’s", "chartNote": "Not in the charts: it is also a lender and issuer, so its figures are not comparable with a network." },
         { "id": "unionpay", "name": "UnionPay", "ticker": "Private", "kind": "direct", "desc": "China’s dominant domestic card network", "chartNote": "Not in the charts: it is not a listed company with comparable US-reported figures." },
         { "id": "rtp", "name": "Real-time payment networks", "ticker": "Public systems", "kind": "indirect", "desc": "FedNow in the US, PIX in Brazil and UPI in India move money between bank accounts without cards", "chartNote": "Not in the charts: these are government-sponsored systems, not companies." },
         { "id": "stable", "name": "Stablecoins and AI-agent payments", "ticker": "Various", "kind": "future", "desc": "Blockchain-based money and agent-initiated payments that could route around card networks, and that Visa is also building products for", "chartNote": "Not in the charts: no comparable company figures." }
       ],
-      "compareIntro": "One card per measure, one bar per company, best first. Blue is Visa and the grey bar is Mastercard.",
-      "caveatTickers": ["V", "MA"],
-      "caveatExtra": "Visa’s fiscal year ends in September and Mastercard’s in December, so the periods differ. Visa’s operating margin includes litigation provisions and severance costs.",
-      "source": "Sources: Visa and Mastercard numbers from their filings, loaded from the saved API data (Financial Modeling Prep). Growth compares with the same 12 months a year earlier. Payments volume shares are from the Nilson Report as shown in Visa’s FY26 10-K. American Express, UnionPay, real-time payment systems and stablecoins are described in words because comparable figures were not loaded."
+      "compareIntro": "One card per measure. Blue is Visa. Mastercard and the other rivals are not in the charts because comparable figures are not available in Scope’s data plan yet.",
+      "caveatTickers": ["V"],
+      "caveatExtra": "Visa’s operating margin includes litigation provisions and severance costs.",
+      "source": "Sources: Visa numbers from its filings, loaded from the saved API data (Financial Modeling Prep). Growth compares with the same 12 months a year earlier. Payments volume shares are from the Nilson Report as shown in Visa’s FY26 10-K. Mastercard, American Express, UnionPay, real-time payment systems and stablecoins are described in words because comparable figures were not loaded."
     },
     "sourcesMethod": {
       "sources": [
-        { "title": "SEC filings", "topic": "Reported financials", "text": "Annual (10-K) and quarterly (10-Q) reports and event reports (8-K) for Visa and Mastercard. The primary source for financial figures." },
+        { "title": "SEC filings", "topic": "Reported financials", "text": "Annual (10-K) and quarterly (10-Q) reports and event reports (8-K) for Visa. The primary source for financial figures." },
         { "title": "Company investor relations", "topic": "Outlook and guidance", "text": "Earnings releases, slides and call transcripts published by Visa. Management’s outlook and comments come from here." },
         { "title": "Market data providers", "topic": "Share price, market cap, estimates and price targets", "text": "Share price, market cap, fiscal-year-end multiples and analyst targets from Financial Modeling Prep. Prices are closing prices, and Scope shows the date." },
         { "title": "Industry data and news", "topic": "Industry and news context", "text": "The Nilson Report (as shown in Visa’s 10-K) for card network volumes, and press summaries of the earnings call and the 10-K. Where a figure comes only from a summary, Scope says so." }
@@ -406,7 +406,6 @@
         { "name": "Q3 FY26 earnings release", "date": "Jul 2026", "type": "8-K", "source": "SEC filings", "use": "Severance costs and litigation provision" },
         { "name": "Q1 FY26 earnings release", "date": "Jan 29, 2026", "type": "8-K", "source": "SEC filings", "use": "Year-ago quarter and the date of last year’s December-quarter report" },
         { "name": "Nilson Report (calendar 2025 volumes)", "date": "2026", "type": "Industry data", "source": "Industry data and news", "use": "Payments volume of the big card networks, as shown in Visa’s 10-K" },
-        { "name": "Mastercard financials", "date": "Nov 2026", "type": "Data feed", "source": "Market data providers", "use": "Rival financials on its own latest 12 months" },
         { "name": "Analyst price targets", "date": "Nov 2026", "type": "Estimates", "source": "Market data providers", "use": "Average price target and range" }
       ],
       "freshness": [
@@ -418,7 +417,7 @@
         { "dataset": "Earnings per share", "period": "FY26", "sourceDate": "Oct 27, 2026", "updated": "{{updated}}", "status": "Pending", "limit": "The data provider’s diluted EPS ($12.22) is below Visa’s reported $12.32, which uses an as-converted class A share count. Scope uses the provider’s figure for P/E." },
         { "dataset": "Revenue by region", "period": "FY25 (ended Sep 30, 2025)", "sourceDate": "Nov 2025", "updated": "{{updated}}", "status": "Pending", "limit": "The FY26 split by client location is in the FY26 10-K but was not loaded. FY25 figures come from secondary summaries and should be confirmed against the filing." },
         { "dataset": "Litigation accruals", "period": "Sep 30, 2026", "sourceDate": "Nov 5, 2026", "updated": "{{updated}}", "status": "Pending", "limit": "Accrued litigation of $0.99B comes from a secondary summary of the 10-K and should be confirmed." },
-        { "dataset": "Rival financials", "period": "Each company’s latest 12 months", "sourceDate": "Oct to Nov 2026", "updated": "Nov 2026", "status": "Verified", "limit": "Visa ends its fiscal year in September and Mastercard in December, so the dates differ. American Express, UnionPay and real-time payment systems are not in the charts." }
+        { "dataset": "Rival financials", "period": "Not applicable", "sourceDate": "Not applicable", "updated": "Not applicable", "status": "Unavailable", "limit": "Comparable figures for Mastercard, American Express and other rivals are not available in Scope’s current data plan, so the charts show Visa only and the rivals are described in words." }
       ],
       "source": "Sources: Visa and Mastercard filings and earnings materials and Financial Modeling Prep market data, as of {{updated}}. The score, fair value and ratings are Scope’s own methods, shown in full above."
     },
@@ -426,7 +425,7 @@
       "title": "A very profitable payments network at a full price, with steady growth and legal and regulatory costs that do not go away",
       "scoreSummary": "Visa’s best category is {{score.bestName}} and its weakest is {{score.worstName}}.",
       "items": [
-        { "icon": "ti-briefcase", "label": "The business", "verdict": "Strong", "tone": "positive", "text": "Sales up 15% in FY26, a {{opMarginLtm|pct1}} operating margin and a {{profit.roic}}% return on invested capital. The business is steady rather than fast: Visa guides low-double-digit growth for FY27.", "href": "#moat", "hrefLabel": "See the moat" },
+        { "icon": "ti-briefcase", "label": "The business", "verdict": "Strong", "tone": "positive", "text": "Sales up {{a.revG.3|0}}% in FY26, a {{opMarginLtm|pct1}} operating margin and a {{profit.roic}}% return on invested capital. The business is steady rather than fast: Visa guides low-double-digit growth for FY27.", "href": "#moat", "hrefLabel": "See the moat" },
         {
           "icon": "ti-tag",
           "label": "The price",
