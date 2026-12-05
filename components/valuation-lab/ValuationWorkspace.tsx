@@ -131,8 +131,7 @@ export default function ValuationWorkspace({
     setDetailed(false);
     setForm(preset ? preset.form : INITIAL_FORM);
     resetAnalysis();
-    // Scenarios still hold example rates, so compare with the company's own DCF.
-    if (preset) setMosChoice("main");
+    if (preset?.scenarios) setScenarioForms(preset.scenarios);
   };
 
   const loadExample = () => {
@@ -362,7 +361,7 @@ export default function ValuationWorkspace({
                 {company.quarterEnd}, balance sheet on {company.balanceDate}.
                 Amounts and shares are in billions.{" "}
                 {company.hasDcf
-                  ? "DCF assumptions are Scope's base case, not a forecast. Free cash flow (operating cash flow minus capital spending, adjusted for one-time items) is used as the starting FCFF. Scenarios below are still general examples, not this company's."
+                  ? "DCF assumptions are Scope's base case, not a forecast. Free cash flow (operating cash flow minus capital spending, adjusted for one-time items) is used as the starting FCFF. Scenarios use Scope's three cases for this company."
                   : "No DCF is filled in, because Scope shows no fair value for this company. See its company page for the reason."}
                 {isEdited && " You have changed some values."}
               </p>
@@ -647,7 +646,10 @@ export default function ValuationWorkspace({
           results={scenarios}
           currency={form.currency}
           onChange={setScenario}
-          onReset={() => setScenarioForms(ILLUSTRATIVE_SCENARIO_FORMS)}
+          companyName={company?.scenarios ? company.name : null}
+          onReset={() =>
+            setScenarioForms(company?.scenarios ?? ILLUSTRATIVE_SCENARIO_FORMS)
+          }
         />
       </div>
 

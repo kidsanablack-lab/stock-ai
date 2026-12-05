@@ -116,7 +116,9 @@ export default function ValuationSummary({
 
   const scenarioLine = (name: ScenarioName) => {
     const f = scenarioForms[name];
-    return `Growth ${pct(f.growth)} · discount ${pct(f.discountRate)} · terminal ${pct(f.terminalGrowth)}`;
+    const later =
+      f.growthLater === undefined ? "" : ` then ${pct(f.growthLater)}`;
+    return `Growth ${pct(f.growth)}${later} · discount ${pct(f.discountRate)} · terminal ${pct(f.terminalGrowth)}`;
   };
 
   const outputs: OutputRow[] = [

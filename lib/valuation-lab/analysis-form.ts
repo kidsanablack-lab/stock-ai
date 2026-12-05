@@ -19,9 +19,11 @@ import type {
 
 /* ---------- Scenarios ---------- */
 
-// Percent text, e.g. "8" means 8%. One growth rate is used for every year.
+// Percent text, e.g. "8" means 8%. "growth" is used for every year, unless
+// "growthLater" is set: then "growth" is years 1–5 and "growthLater" the rest.
 export interface ScenarioForm {
   growth: string;
+  growthLater?: string;
   discountRate: string;
   terminalGrowth: string;
 }
@@ -68,9 +70,13 @@ export function evaluateScenarioForms(
 
   const build = (f: ScenarioForm) => {
     const growth = readPercent(f.growth);
+    const later =
+      f.growthLater === undefined ? growth : readPercent(f.growthLater);
     return {
       growthRates:
-        count === null ? [] : Array.from({ length: count }, () => growth),
+        count === null
+          ? []
+          : Array.from({ length: count }, (_, i) => (i < 5 ? growth : later)),
       discountRate: readPercent(f.discountRate),
       terminalGrowthRate: readPercent(f.terminalGrowth),
     };

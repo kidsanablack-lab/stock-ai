@@ -32,6 +32,8 @@ const META: Record<ScenarioName, { title: string; blurb: string }> = {
 };
 
 interface Props {
+  /** Set when the cases come from this company's page. */
+  companyName: string | null;
   /** Shared DCF inputs that are still empty. */
   waiting: string[];
   forms: ScenarioFormSet;
@@ -87,12 +89,28 @@ function ScenarioCard({
       <div className="vl-ratio-body">
         <div className="vl-fields vl-fields-stack">
           <NumberField
-            label="Annual FCFF growth"
+            label={
+              form.growthLater === undefined
+                ? "Annual FCFF growth"
+                : "Growth, years 1–5"
+            }
             suffix="%"
             value={form.growth}
             onChange={(v) => onChange(name, "growth", v)}
-            hint="Used for every forecast year."
+            hint={
+              form.growthLater === undefined
+                ? "Used for every forecast year."
+                : undefined
+            }
           />
+          {form.growthLater !== undefined && (
+            <NumberField
+              label="Growth, years 6–10"
+              suffix="%"
+              value={form.growthLater}
+              onChange={(v) => onChange(name, "growthLater", v)}
+            />
+          )}
           <NumberField
             label="Discount rate"
             suffix="%"
@@ -138,6 +156,7 @@ function ScenarioCard({
 }
 
 export default function ScenarioSection({
+  companyName,
   waiting,
   forms,
   results,
@@ -148,11 +167,21 @@ export default function ScenarioSection({
   const money = (value: number | null) => formatCurrency(value, currency);
   const unavailable = "Unavailable";
 
+  const twoStage = forms.base.growthLater !== undefined;
   const rows: { label: string; cell: (name: ScenarioName) => string }[] = [
     {
-      label: "Annual FCFF growth",
+      label: twoStage ? "Growth, years 1–5" : "Annual FCFF growth",
       cell: (name) => formatPercent(readPercent(forms[name].growth)),
     },
+    ...(twoStage
+      ? [
+          {
+            label: "Growth, years 6–10",
+            cell: (name: ScenarioName) =>
+              formatPercent(readPercent(forms[name].growthLater ?? "")),
+          },
+        ]
+      : []),
     {
       label: "Discount rate",
       cell: (name) => formatPercent(readPercent(forms[name].discountRate)),
@@ -205,10 +234,16 @@ export default function ScenarioSection({
         <i className="ti ti-info-circle" aria-hidden="true" />
         <p>
           Scenarios show how value changes when assumptions change. They are{" "}
-          <strong>not predictions</strong>, and the starting values are
-          illustrative examples. Scenarios share the starting FCFF, cash, debt,
-          shares, and forecast period from the DCF inputs, and each uses one
-          growth rate for every year. Editing a scenario never changes the
+          <strong>not predictions</strong>, and the starting values are{" "}
+          {companyName
+            ? `Scope's three cases for ${companyName}`
+            : "illustrative examples"}
+          . Scenarios share the starting FCFF, cash, debt,
+          shares, and forecast period from the DCF inputs.{" "}
+          {twoStage
+            ? "Each has one growth rate for years 1–5 and one for later years."
+            : "Each uses one growth rate for every year."}{" "}
+          Editing a scenario never changes the
           main DCF.
         </p>
       </div>
@@ -264,7 +299,9 @@ export default function ScenarioSection({
           className="vl-btn vl-btn-outline vl-btn-small"
           onClick={onReset}
         >
-          Reset scenarios to the illustrative examples
+          {companyName
+            ? "Reset to Scope's three cases"
+            : "Reset scenarios to the illustrative examples"}
         </button>
       </div>
     </>

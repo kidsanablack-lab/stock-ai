@@ -6,6 +6,7 @@ import { resolveOneTime } from "../company-gen/oneTime";
 import { generatedSlugs, readContent } from "../company-gen/registry";
 import type { CompanyContent } from "../company-gen/schema";
 import { factsOf, rawOf } from "@/shared/peers";
+import type { ScenarioForm, ScenarioFormSet } from "./analysis-form";
 import { INITIAL_FORM, type FormState } from "./form";
 
 export interface CompanyPreset {
@@ -19,6 +20,8 @@ export interface CompanyPreset {
   /** Past free cash flow growth, as shown on the company page. */
   pastGrowth: { value: number; label: string } | null;
   form: FormState;
+  /** Bear, base and bull cases of the company page. null when there is no DCF. */
+  scenarios: ScenarioFormSet | null;
 }
 
 const text = (v: number, digits = 3) => String(+v.toFixed(digits));
@@ -70,9 +73,19 @@ function presetOf(slug: string): CompanyPreset | null {
     dilutedShares: text(shares),
   };
 
+  const percent = (v: number) => text(v * 100, 2);
+  const scenarioOf = (c: CompanyContent["dcf"]["cases"][number]): ScenarioForm => ({
+    growth: percent(c.g1),
+    growthLater: percent(c.g2),
+    discountRate: percent(c.r),
+    terminalGrowth: percent(c.gt),
+  });
+  const [bear, base, bull] = content.dcf?.cases ?? [];
+  const scenarios: ScenarioFormSet | null = hasDcf
+    ? { bear: scenarioOf(bear), base: scenarioOf(base), bull: scenarioOf(bull) }
+    : null;
+
   if (hasDcf) {
-    const base = content.dcf.cases[1];
-    const percent = (v: number) => text(v * 100, 2);
     form = {
       ...form,
       startingFcff: text(fcf - oneTime.ltm.fcfSigned),
@@ -86,7 +99,7 @@ function presetOf(slug: string): CompanyPreset | null {
   const implied = page.valuation.implied;
   const pastGrowth = implied ? { value: implied.actual, label: implied.actualLabel } : null;
 
-  return { slug, name: meta.shortName, priceDate: meta.priceDate, balanceDate, quarterEnd: facts.latestQuarter, hasDcf, pastGrowth, form };
+  return { slug, name: meta.shortName, priceDate: meta.priceDate, balanceDate, quarterEnd: facts.latestQuarter, hasDcf, pastGrowth, form, scenarios };
 }
 
 /** One broken company file is skipped (and logged), so it cannot stop the whole page. */
