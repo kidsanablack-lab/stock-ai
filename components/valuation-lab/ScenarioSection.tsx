@@ -12,7 +12,7 @@ import type {
 } from "@/lib/valuation-lab/analysis-form";
 import { readPercent } from "@/lib/valuation-lab/form";
 import { NumberField } from "./Fields";
-import { IssueList, StatusBadge } from "./ResultBits";
+import { IssueList, StatusBadge, Waiting } from "./ResultBits";
 
 const META: Record<ScenarioName, { title: string; blurb: string }> = {
   bear: {
@@ -32,6 +32,8 @@ const META: Record<ScenarioName, { title: string; blurb: string }> = {
 };
 
 interface Props {
+  /** Shared DCF inputs that are still empty. */
+  waiting: string[];
   forms: ScenarioFormSet;
   results: Record<ScenarioName, ScenarioResult>;
   currency: string;
@@ -136,6 +138,7 @@ function ScenarioCard({
 }
 
 export default function ScenarioSection({
+  waiting,
   forms,
   results,
   currency,
@@ -187,6 +190,14 @@ export default function ScenarioSection({
       },
     },
   ];
+
+  if (waiting.length > 0) {
+    return (
+      <div className="vl-panel">
+        <Waiting goal="the scenarios" needed={waiting} href="#dcf" />
+      </div>
+    );
+  }
 
   return (
     <>

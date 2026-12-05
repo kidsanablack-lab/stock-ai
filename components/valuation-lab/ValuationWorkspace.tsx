@@ -21,6 +21,7 @@ import {
   type SensitivitySettings,
   type ValuationSource,
 } from "@/lib/valuation-lab/analysis-form";
+import type { CompanyPreset } from "@/lib/valuation-lab/company-prefill";
 import {
   buildDcfInputs,
   EXAMPLE_FORM,
@@ -31,10 +32,13 @@ import {
 } from "@/lib/valuation-lab/form";
 import { parseNumericInput } from "@/lib/valuation-lab/numbers";
 import DcfSection from "./DcfSection";
+import DcfSimple, { fitsSimpleMode } from "./DcfSimple";
 import { Explain, ExplainGroup } from "./Explain";
 import { NumberField, PERIOD_OPTIONS, SelectField, TextField } from "./Fields";
 import MarginOfSafetySection from "./MarginOfSafetySection";
 import { PePanel, PsPanel } from "./RelativePanels";
+import { missingNames, onlyMissing } from "./ResultBits";
+import ReverseDcf from "./ReverseDcf";
 import ScenarioSection from "./ScenarioSection";
 import SensitivitySection, { type SelectedCell } from "./SensitivitySection";
 import ValuationSummary from "./ValuationSummary";
@@ -79,7 +83,11 @@ const NAV = [
   { href: "#learning", label: "Learn" },
 ];
 
-export default function ValuationWorkspace() {
+export default function ValuationWorkspace({
+  presets,
+}: {
+  presets: CompanyPreset[];
+}) {
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
 
   // Kept separate from the main DCF so exploring never changes it.
@@ -91,6 +99,17 @@ export default function ValuationWorkspace() {
   );
   const [selectedCell, setSelectedCell] = useState<SelectedCell | null>(null);
   const [mosChoice, setMosChoice] = useState<ValuationSource>("base");
+
+  const [companySlug, setCompanySlug] = useState("");
+  const company = presets.find((p) => p.slug === companySlug) ?? null;
+  const isEdited = company !== null && form !== company.form;
+
+  // Simple mode is the default once a company is picked.
+  const [detailed, setDetailed] = useState(false);
+  const showSimple =
+    company !== null &&
+    !detailed &&
+    (!company.hasDcf || fitsSimpleMode(form));
 
   // True only while the form is untouched example data (any edit makes a new
   // object). Used to label invented numbers as a hypothetical example.
@@ -106,12 +125,24 @@ export default function ValuationWorkspace() {
     setMosChoice("base");
   };
 
+  const loadCompany = (slug: string) => {
+    const preset = presets.find((p) => p.slug === slug);
+    setCompanySlug(preset ? slug : "");
+    setDetailed(false);
+    setForm(preset ? preset.form : INITIAL_FORM);
+    resetAnalysis();
+    // Scenarios still hold example rates, so compare with the company's own DCF.
+    if (preset) setMosChoice("main");
+  };
+
   const loadExample = () => {
+    setCompanySlug("");
     setForm(EXAMPLE_FORM);
     resetAnalysis();
   };
 
   const clearAll = () => {
+    setCompanySlug("");
     setForm(INITIAL_FORM);
     resetAnalysis();
   };
@@ -156,8 +187,17 @@ export default function ValuationWorkspace() {
       ),
     }));
 
-  const resetAssumptions = () =>
-    setForm((current) => ({ ...current, ...ILLUSTRATIVE_ASSUMPTIONS }));
+  // With a company picked, "reset" goes back to that company's base case.
+  const resetAssumptions = () => {
+    const source = company?.hasDcf ? company.form : ILLUSTRATIVE_ASSUMPTIONS;
+    setForm((current) => ({
+      ...current,
+      forecastYears: source.forecastYears,
+      growthRates: source.growthRates,
+      discountRate: source.discountRate,
+      terminalGrowth: source.terminalGrowth,
+    }));
+  };
 
   const setScenario = (
     name: ScenarioName,
@@ -197,6 +237,26 @@ export default function ValuationWorkspace() {
     base: scenarios.base.result,
     bull: scenarios.bull.result,
   };
+
+  // Before input, sections show one message instead of N/A tables.
+  const dcfWaiting =
+    dcf.status !== "ok" && onlyMissing(dcf.issues)
+      ? missingNames(dcf.issues)
+      : null;
+  const scenarioWaiting = (
+    [
+      ["Starting FCFF", form.startingFcff],
+      ["Cash and cash equivalents", form.cash],
+      ["Debt", form.debt],
+      ["Other claims", form.otherClaims],
+      ["Diluted shares outstanding", form.dilutedShares],
+    ] as const
+  )
+    .filter(([, value]) => value.trim() === "")
+    .map(([label]) => label);
+  // A picked company without a fair value: explain once, not three times.
+  const noDcf =
+    company !== null && !company.hasDcf && form.startingFcff.trim() === "";
 
   // Section titles state the result in one sentence. Each one falls back to a
   // plain title when its inputs are missing, so nothing ever shows a made-up
@@ -255,8 +315,8 @@ export default function ValuationWorkspace() {
       </h2>
 
       <p className="vl-section-lead">
-        Enter your own numbers. Each calculator shows a result as soon as its
-        own inputs are complete, so you do not need to fill in everything.
+        Pick a company to fill in the numbers, or enter your own. Every number
+        can be changed.
       </p>
 
       <nav aria-label="Valuation Lab sections" className="vl-jump">
@@ -272,12 +332,44 @@ export default function ValuationWorkspace() {
       <div className="vl-note vl-note-flat" role="note">
         <i className="ti ti-info-circle" aria-hidden="true" />
         <p>
-          All data on this page is entered by you. Scope does not check it,
-          and nothing here is live market data. Results are estimates that
-          depend on your assumptions. This is an educational tool, not
-          personalized investment advice.
+          Company numbers come from Scope&apos;s saved data and are not live.
+          Numbers you type or change are not checked by Scope. Results are
+          estimates that depend on assumptions. This is an educational tool,
+          not personalized investment advice.
         </p>
       </div>
+
+      {presets.length > 0 && (
+        <div className="vl-group vl-group-tint">
+          <div className="vl-fields">
+            <SelectField
+              label="Choose a company"
+              value={companySlug}
+              options={[
+                { value: "", label: "Enter my own numbers" },
+                ...presets.map((p) => ({ value: p.slug, label: p.name })),
+              ]}
+              onChange={loadCompany}
+              hint="Fills the fields below. Replaces what is there now."
+            />
+          </div>
+
+          {company && (
+            <div className="vl-note vl-note-flat" role="status">
+              <i className="ti ti-info-circle" aria-hidden="true" />
+              <p>
+                {company.name}: price on {company.priceDate}, last 12 months to{" "}
+                {company.quarterEnd}, balance sheet on {company.balanceDate}.
+                Amounts and shares are in billions.{" "}
+                {company.hasDcf
+                  ? "DCF assumptions are Scope's base case, not a forecast. Free cash flow (operating cash flow minus capital spending, adjusted for one-time items) is used as the starting FCFF. Scenarios below are still general examples, not this company's."
+                  : "No DCF is filled in, because Scope shows no fair value for this company. See its company page for the reason."}
+                {isEdited && " You have changed some values."}
+              </p>
+            </div>
+          )}
+        </div>
+      )}
 
       <div className="vl-toolbar">
         <button
@@ -334,7 +426,7 @@ export default function ValuationWorkspace() {
             label="Share price"
             value={form.sharePrice}
             onChange={(v) => update("sharePrice", v)}
-            hint="The price you enter. It is not fetched from a market."
+            hint="A saved closing price or your own. It is not live."
           />
           <TextField
             label="Share price date (optional)"
@@ -432,10 +524,29 @@ export default function ValuationWorkspace() {
       <div id="dcf" className="vl-anchor">
         <h2 className="vl-h2 vl-h2-sub">{dcfTitle}</h2>
         <p className="vl-section-lead">
-          A two-stage model of free cash flow to the firm. You choose the
-          growth, discount rate, and terminal growth, and the table shows
-          every step.
+          {showSimple
+            ? "A DCF estimates what the company's future cash is worth today."
+            : "A two-stage model of free cash flow to the firm. You choose the growth, discount rate, and terminal growth, and the table shows every step."}
         </p>
+
+        {company && (
+          <div className="vl-toolbar">
+            <button
+              type="button"
+              className="vl-btn vl-btn-outline"
+              onClick={() => setDetailed(showSimple)}
+              disabled={!showSimple && company.hasDcf && !fitsSimpleMode(form)}
+            >
+              {showSimple ? "Show detailed mode" : "Back to simple mode"}
+            </button>
+            {!showSimple && company.hasDcf && !fitsSimpleMode(form) && (
+              <span className="vl-hint">
+                Simple mode needs 10 years, with one growth rate for years 1–5
+                and one for years 6–10. Reset assumptions to go back.
+              </span>
+            )}
+          </div>
+        )}
 
         {isExample && (
           <p className="vl-section-chip">
@@ -443,7 +554,30 @@ export default function ValuationWorkspace() {
           </p>
         )}
 
+        {showSimple && company ? (
+          company.hasDcf ? (
+            <DcfSimple
+              form={form}
+              result={dcf}
+              onChange={update}
+              onReset={resetAssumptions}
+            />
+          ) : (
+            <div className="vl-note vl-note-flat" role="note">
+              <i className="ti ti-info-circle" aria-hidden="true" />
+              <p>
+                No DCF value is shown for {company.name}, because Scope shows
+                no fair value for this company.{" "}
+                <a href={`/company/${company.slug}`}>
+                  Read why on its company page
+                </a>
+                .
+              </p>
+            </div>
+          )
+        ) : (
         <DcfSection
+          companyName={company?.hasDcf ? company.name : null}
           form={form}
           result={dcf}
           onChange={update}
@@ -452,6 +586,15 @@ export default function ValuationWorkspace() {
           onFillGrowth={fillGrowth}
           onResetAssumptions={resetAssumptions}
         />
+        )}
+
+        {dcf.status === "ok" && (
+          <ReverseDcf
+            form={form}
+            past={company?.pastGrowth ?? null}
+            fromCompany={company !== null}
+          />
+        )}
 
         <div className="vl-panel vl-spaced">
           <ExplainGroup
@@ -469,6 +612,21 @@ export default function ValuationWorkspace() {
         </div>
       </div>
 
+      {noDcf && company ? (
+        <div id="scenarios" className="vl-anchor">
+          <span id="sensitivity" />
+          <span id="margin-of-safety" />
+          <h2 className="vl-h2 vl-h2-sub">
+            No scenarios, sensitivity or margin of safety for {company.name}
+          </h2>
+          <p className="vl-section-lead">
+            All three need a DCF value, and Scope shows no fair value for this
+            company.{" "}
+            <a href={`/company/${company.slug}`}>Read why on its company page</a>.
+          </p>
+        </div>
+      ) : (
+        <>
       {/* Scenarios */}
       <div id="scenarios" className="vl-anchor">
         <h2 className="vl-h2 vl-h2-sub">{scenarioTitle}</h2>
@@ -484,6 +642,7 @@ export default function ValuationWorkspace() {
         )}
 
         <ScenarioSection
+          waiting={scenarioWaiting}
           forms={scenarioForms}
           results={scenarios}
           currency={form.currency}
@@ -509,6 +668,7 @@ export default function ValuationWorkspace() {
         )}
 
         <SensitivitySection
+          waiting={dcfWaiting}
           currency={form.currency}
           settings={sensSettings}
           build={sensitivity}
@@ -538,12 +698,16 @@ export default function ValuationWorkspace() {
         </div>
       </div>
 
+        </>
+      )}
+
       {/* Summary */}
       <div id="summary" className="vl-anchor">
         <h2 className="vl-h2 vl-h2-sub">
           One place shows everything you entered and everything calculated
         </h2>
         <ValuationSummary
+          noDcf={noDcf}
           form={form}
           pe={pe}
           ps={ps}

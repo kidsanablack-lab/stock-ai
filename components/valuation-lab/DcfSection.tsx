@@ -9,7 +9,13 @@ import {
 } from "@/lib/valuation-lab";
 import type { FormState } from "@/lib/valuation-lab/form";
 import { NumberField, PERIOD_OPTIONS, SelectField } from "./Fields";
-import { IssueList, StatusBadge } from "./ResultBits";
+import {
+  IssueList,
+  missingNames,
+  onlyMissing,
+  StatusBadge,
+  Waiting,
+} from "./ResultBits";
 
 const YEAR_OPTIONS = Array.from(
   { length: FORECAST_YEARS_MAX - FORECAST_YEARS_MIN + 1 },
@@ -23,6 +29,8 @@ const YEAR_OPTIONS = Array.from(
 );
 
 interface Props {
+  /** Set when the assumptions started from this company's base case. */
+  companyName: string | null;
   form: FormState;
   result: DcfResult;
   onChange: <K extends keyof FormState>(key: K, value: FormState[K]) => void;
@@ -40,6 +48,25 @@ function DcfResults({
   result: DcfResult;
   currency: string;
 }) {
+  if (result.status !== "ok" && onlyMissing(result.issues)) {
+    return (
+      <div className="vl-ratio vl-dcf-results">
+        <div className="vl-ratio-band">
+          <header className="vl-panel-head">
+            <h3 className="vl-h3">DCF Results</h3>
+          </header>
+        </div>
+        <div className="vl-ratio-body">
+          <Waiting
+            goal="the DCF value"
+            needed={missingNames(result.issues)}
+            href="#dcf"
+          />
+        </div>
+      </div>
+    );
+  }
+
   if (result.status !== "ok") {
     return (
       <div
@@ -109,17 +136,17 @@ function DcfSuccessView({
     },
     {
       label: "Plus: cash and cash equivalents",
-      formula: "Entered by you",
+      formula: "From the inputs",
       value: money(result.inputs.cash),
     },
     {
       label: "Less: debt",
-      formula: "Entered by you",
+      formula: "From the inputs",
       value: money(result.inputs.debt),
     },
     {
       label: "Less: other claims",
-      formula: "Entered by you",
+      formula: "From the inputs",
       value: money(result.inputs.otherClaims),
     },
     {
@@ -129,7 +156,7 @@ function DcfSuccessView({
     },
     {
       label: "Diluted shares outstanding",
-      formula: "Entered by you",
+      formula: "From the inputs",
       value: formatNumber(result.inputs.dilutedShares),
     },
   ];
@@ -290,6 +317,7 @@ function DcfSuccessView({
 
 /* ---------------- Inputs + results ---------------- */
 export default function DcfSection({
+  companyName,
   form,
   result,
   onChange,
@@ -307,11 +335,19 @@ export default function DcfSection({
 
         <div className="vl-note vl-note-flat" role="note">
           <i className="ti ti-info-circle" aria-hidden="true" />
-          <p>
-            The growth, discount, and terminal rates start as{" "}
-            <strong>illustrative examples</strong>. They are not estimates for
-            any real company. Replace them with your own assumptions.
-          </p>
+          {companyName ? (
+            <p>
+              The growth, discount, and terminal rates start as{" "}
+              <strong>Scope&apos;s base case for {companyName}</strong>. They are
+              assumptions, not a forecast. Change them to match your own view.
+            </p>
+          ) : (
+            <p>
+              The growth, discount, and terminal rates start as{" "}
+              <strong>illustrative examples</strong>. They are not estimates for
+              any real company. Replace them with your own assumptions.
+            </p>
+          )}
         </div>
 
         <div className="vl-fields">
@@ -421,7 +457,9 @@ export default function DcfSection({
           className="vl-btn vl-btn-outline vl-btn-small"
           onClick={onResetAssumptions}
         >
-          Reset assumptions to the illustrative example
+          {companyName
+            ? "Reset to Scope's base case"
+            : "Reset assumptions to the illustrative example"}
         </button>
       </div>
 

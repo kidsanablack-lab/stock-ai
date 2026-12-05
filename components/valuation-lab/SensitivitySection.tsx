@@ -7,6 +7,7 @@ import type {
   SensitivitySettings,
 } from "@/lib/valuation-lab/analysis-form";
 import { NumberField, SelectField } from "./Fields";
+import { Waiting } from "./ResultBits";
 
 const SIZE_OPTIONS = [
   { value: "3", label: "3 × 3" },
@@ -20,6 +21,8 @@ export interface SelectedCell {
 }
 
 interface Props {
+  /** Set when the main DCF only needs more input. */
+  waiting: string[] | null;
   currency: string;
   settings: SensitivitySettings;
   build: SensitivityBuild;
@@ -29,6 +32,7 @@ interface Props {
 }
 
 export default function SensitivitySection({
+  waiting,
   currency,
   settings,
   build,
@@ -37,6 +41,14 @@ export default function SensitivitySection({
   onSelect,
 }: Props) {
   const money = (value: number | null) => formatCurrency(value, currency);
+
+  if (waiting) {
+    return (
+      <div className="vl-panel">
+        <Waiting goal="the sensitivity table" needed={waiting} href="#dcf" />
+      </div>
+    );
+  }
 
   return (
     <div className="vl-panel vl-sens-panel">

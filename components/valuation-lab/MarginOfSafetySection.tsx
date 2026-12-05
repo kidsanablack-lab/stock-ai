@@ -7,7 +7,13 @@ import {
 import type { ValuationSource } from "@/lib/valuation-lab/analysis-form";
 import { readNumber, type FormState } from "@/lib/valuation-lab/form";
 import { SelectField } from "./Fields";
-import { IssueList, StatusBadge } from "./ResultBits";
+import {
+  IssueList,
+  missingNames,
+  onlyMissing,
+  StatusBadge,
+  Waiting,
+} from "./ResultBits";
 
 const OPTIONS: { value: ValuationSource; label: string }[] = [
   { value: "base", label: "Base Case" },
@@ -34,14 +40,56 @@ export default function MarginOfSafetySection({
   const mos = marginOfSafetyFromDcf(selected, readNumber(form.sharePrice));
   const label = OPTIONS.find((o) => o.value === choice)?.label ?? choice;
 
+  const price = readNumber(form.sharePrice);
+  const dcfMissing = selected.status !== "ok" && onlyMissing(selected.issues);
+  const needed = [
+    ...(price === null ? ["Share price"] : []),
+    ...(selected.status !== "ok" && dcfMissing ? missingNames(selected.issues) : []),
+  ];
+  // Only wait when nothing is wrong; real errors are still shown below.
+  const waiting =
+    needed.length > 0 &&
+    !Number.isNaN(price) &&
+    (selected.status === "ok" || dcfMissing);
+
   let comparison: string | null = null;
   if (mos.status === "ok" && mos.absoluteDifference !== null) {
     comparison =
       mos.absoluteDifference > 0
-        ? "Under these assumptions, the estimated value per share is above the share price you entered."
+        ? "Under these assumptions, the estimated value per share is above the share price used."
         : mos.absoluteDifference < 0
-          ? "Under these assumptions, the estimated value per share is below the share price you entered."
-          : "Under these assumptions, the estimated value per share equals the share price you entered.";
+          ? "Under these assumptions, the estimated value per share is below the share price used."
+          : "Under these assumptions, the estimated value per share equals the share price used.";
+  }
+
+  const picker = (
+    <div className="vl-fields vl-fields-one">
+      <SelectField
+        label="Valuation to compare"
+        value={choice}
+        options={OPTIONS}
+        onChange={onChoice}
+        hint="The share price comes from Company and market above."
+      />
+    </div>
+  );
+
+  if (waiting) {
+    return (
+      <article className="vl-ratio vl-mos" aria-labelledby="vl-mos-title">
+        <div className="vl-ratio-band">
+          <header className="vl-panel-head">
+            <h3 id="vl-mos-title" className="vl-h3">
+              Margin of Safety
+            </h3>
+          </header>
+        </div>
+        <div className="vl-ratio-body">
+          {picker}
+          <Waiting goal="the margin of safety" needed={needed} />
+        </div>
+      </article>
+    );
   }
 
   return (
@@ -71,15 +119,7 @@ export default function MarginOfSafetySection({
 
       <div className="vl-ratio-body">
         <div className="vl-mos-grid">
-          <div className="vl-fields vl-fields-one">
-            <SelectField
-              label="Valuation to compare"
-              value={choice}
-              options={OPTIONS}
-              onChange={onChoice}
-              hint="The share price comes from Company and market above."
-            />
-          </div>
+          {picker}
 
           <dl className="vl-dl">
             <div>
@@ -87,7 +127,7 @@ export default function MarginOfSafetySection({
               <dd>{money(mos.estimatedValuePerShare)}</dd>
             </div>
             <div>
-              <dt>Share price you entered</dt>
+              <dt>Share price used</dt>
               <dd>{money(mos.sharePrice)}</dd>
             </div>
             <div>

@@ -8,7 +8,13 @@ import {
   type PsResult,
 } from "@/lib/valuation-lab";
 import { readNumber, type FormState } from "@/lib/valuation-lab/form";
-import { IssueList, StatusBadge } from "./ResultBits";
+import {
+  IssueList,
+  missingNames,
+  onlyMissing,
+  StatusBadge,
+  Waiting,
+} from "./ResultBits";
 
 // Shows what the user typed, and tells "not entered" apart from "invalid"
 // and from a real zero.
@@ -31,6 +37,23 @@ export function PePanel({
   result: PeResult;
 }) {
   const money = (value: number) => formatCurrency(value, form.currency);
+
+  if (result.status !== "ok" && onlyMissing(result.issues)) {
+    return (
+      <article className="vl-ratio vl-ratio-pe" aria-labelledby="vl-pe-title">
+        <div className="vl-ratio-band">
+          <header className="vl-panel-head">
+            <h3 id="vl-pe-title" className="vl-h3">
+              P/E Ratio
+            </h3>
+          </header>
+        </div>
+        <div className="vl-ratio-body">
+          <Waiting goal="the P/E" needed={missingNames(result.issues)} />
+        </div>
+      </article>
+    );
+  }
 
   return (
     <article className="vl-ratio vl-ratio-pe" aria-labelledby="vl-pe-title">
@@ -102,6 +125,23 @@ export function PsPanel({
 }) {
   const money = (value: number) => formatCurrency(value, form.currency);
   const measure = result.sharesMeasure === "diluted" ? "diluted" : "basic";
+
+  if (result.status !== "ok" && onlyMissing(result.issues)) {
+    return (
+      <article className="vl-ratio vl-ratio-ps" aria-labelledby="vl-ps-title">
+        <div className="vl-ratio-band">
+          <header className="vl-panel-head">
+            <h3 id="vl-ps-title" className="vl-h3">
+              P/S Ratio
+            </h3>
+          </header>
+        </div>
+        <div className="vl-ratio-body">
+          <Waiting goal="the P/S" needed={missingNames(result.issues)} />
+        </div>
+      </article>
+    );
+  }
 
   return (
     <article className="vl-ratio vl-ratio-ps" aria-labelledby="vl-ps-title">

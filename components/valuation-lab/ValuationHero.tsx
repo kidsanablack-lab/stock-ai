@@ -15,7 +15,7 @@ export default function ValuationHero() {
         </h1>
 
         <p className="vl-hero-lead">
-          Enter your own numbers and see how financial ratios and discounted
+          Pick a company or enter your own numbers, and see how financial ratios and discounted
           cash flow (DCF) turn assumptions into an estimated value. DCF
           estimates what a company&rsquo;s future cash could be worth today.
           Every step is shown, so you can check it.
@@ -33,8 +33,8 @@ export default function ValuationHero() {
         </div>
 
         <p className="vl-credit">
-          Educational tool, not investment advice. Every number is entered by
-          you and is not checked by Scope.
+          Educational tool, not investment advice. Company numbers are saved
+          data, not live. Numbers you change are not checked by Scope.
         </p>
       </div>
 

@@ -47,3 +47,35 @@ export function IssueList({ issues }: { issues: ValidationIssue[] }) {
     </ul>
   );
 }
+
+// True when nothing is wrong and some inputs are simply not filled in yet.
+export function onlyMissing(issues: ValidationIssue[]): boolean {
+  return issues.length > 0 && issues.every((issue) => issue.kind === "missing");
+}
+
+// "Share price is required." -> "Share price"
+export function missingNames(issues: ValidationIssue[]): string[] {
+  return [
+    ...new Set(
+      issues.map((issue) => issue.message.replace(/ (is|are) required\.$/, "")),
+    ),
+  ];
+}
+
+// One calm message instead of N/A values and warnings.
+export function Waiting({
+  goal,
+  needed,
+  href = "#inputs",
+}: {
+  goal: string;
+  needed: string[];
+  href?: string;
+}) {
+  return (
+    <p className="vl-text">
+      To see {goal}, pick a company or fill in: {needed.join(", ")}.{" "}
+      <a href={href}>Go to inputs</a>
+    </p>
+  );
+}

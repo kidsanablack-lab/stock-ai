@@ -28,7 +28,7 @@ import {
   matchesIllustrativeAssumptions,
   sensitivityRange,
 } from "@/lib/valuation-lab/summary";
-import { IssueList, StatusBadge } from "./ResultBits";
+import { IssueList, onlyMissing, StatusBadge, Waiting } from "./ResultBits";
 
 const SCENARIO_TITLES: Record<ScenarioName, string> = {
   bear: "Bear Case",
@@ -68,6 +68,8 @@ function Rows({ rows }: { rows: [string, string][] }) {
 }
 
 interface Props {
+  /** The picked company has no DCF value. */
+  noDcf: boolean;
   form: FormState;
   pe: PeResult;
   ps: PsResult;
@@ -87,6 +89,7 @@ interface OutputRow {
 }
 
 export default function ValuationSummary({
+  noDcf,
   form,
   pe,
   ps,
@@ -106,7 +109,9 @@ export default function ValuationSummary({
     mosResults[mosChoice],
     readNumber(form.sharePrice),
   );
-  const gaps = collectInputGaps(form);
+  const gaps = collectInputGaps(form).filter(
+    (gap) => !(noDcf && gap.label.includes("FCFF")),
+  );
   const range = sensitivityRange(sensitivity);
 
   const scenarioLine = (name: ScenarioName) => {
@@ -196,7 +201,7 @@ export default function ValuationSummary({
         mos.marginOfSafetyPercent === null
           ? NOT_AVAILABLE
           : formatPercentValue(mos.marginOfSafetyPercent),
-      note: "Compared with the share price you entered",
+      note: "Compared with the share price used",
     },
     {
       label: "Sensitivity range: value per share",
@@ -209,6 +214,33 @@ export default function ValuationSummary({
   const usingExampleScenarios =
     JSON.stringify(scenarioForms) === JSON.stringify(ILLUSTRATIVE_SCENARIO_FORMS);
 
+  // Hide rows that are empty only because nothing was entered.
+  const shownOutputs = outputs.filter(
+    (row) =>
+      row.value !== NOT_AVAILABLE ||
+      (row.status !== undefined && row.status !== "missing_input"),
+  );
+  const shownHeadlines = headlines.filter((item) => item.value !== NOT_AVAILABLE);
+  const filled = (rows: [string, string][]) =>
+    rows.filter(([, value]) => value !== "Not entered");
+
+  // Nothing calculated and nothing wrong: show one message only.
+  const nothingYet =
+    [pe, ps, dcf, ...SCENARIO_NAMES.map((name) => scenarios[name].result)].every(
+      (result) => result.status !== "ok",
+    ) &&
+    [pe.issues, ps.issues, dcf.status === "ok" ? [] : dcf.issues].every(
+      (issues) => issues.length === 0 || onlyMissing(issues),
+    );
+
+  if (nothingYet) {
+    return (
+      <div className="vl-panel">
+        <Waiting goal="your summary" needed={gaps.map((gap) => gap.label)} />
+      </div>
+    );
+  }
+
   return (
     <article className="vl-ratio vl-sum" aria-labelledby="vl-summary-title">
       <div className="vl-ratio-band">
@@ -219,14 +251,14 @@ export default function ValuationSummary({
         </header>
 
         <p className="vl-hint">
-          This page restates what you entered and what the calculators
+          This section restates the numbers used and what the calculators
           returned. It is not a recommendation, a target price, or a
           prediction.
         </p>
 
         <p className="vl-headline-label">Key results</p>
         <div className="vl-sum-heads">
-          {headlines.map((item) => (
+          {shownHeadlines.map((item) => (
             <div key={item.label} className="vl-sum-head">
               <p className="vl-sum-head-label">{item.label}</p>
               <p className="vl-sum-head-value">{item.value}</p>
@@ -251,7 +283,7 @@ export default function ValuationSummary({
             </tr>
           </thead>
           <tbody>
-            {outputs.map((row) => (
+            {shownOutputs.map((row) => (
               <tr key={row.label}>
                 <th scope="row">{row.label}</th>
                 <td>{row.value}</td>
@@ -264,30 +296,30 @@ export default function ValuationSummary({
         </table>
       </div>
 
-      <h4 className="vl-h4">What you entered</h4>
+      <h4 className="vl-h4">Numbers used</h4>
       <div className="vl-summary-grid">
         <section className="vl-summary-block" aria-labelledby="vl-sum-company">
           <h4 id="vl-sum-company" className="vl-h4">
-            Entered by you: company and market
+            Company and market
           </h4>
           <Rows
-            rows={[
+            rows={filled([
               ["Company", plain(form.companyName)],
               ["Ticker", plain(form.ticker)],
               ["Currency", form.currency],
               ["Share price", amount(form.sharePrice)],
               ["Share price date", plain(form.priceDate)],
               ["Data source note", plain(form.sourceNote)],
-            ]}
+            ])}
           />
         </section>
 
         <section className="vl-summary-block" aria-labelledby="vl-sum-fin">
           <h4 id="vl-sum-fin" className="vl-h4">
-            Entered by you: financial data
+            Financial data
           </h4>
           <Rows
-            rows={[
+            rows={filled([
               [`EPS (${PERIOD_LABELS[form.epsPeriod]})`, amount(form.eps)],
               [`Revenue (${PERIOD_LABELS[form.revenuePeriod]})`, amount(form.revenue)],
               [
@@ -305,13 +337,13 @@ export default function ValuationSummary({
                 "Diluted shares outstanding",
                 entered(form.dilutedShares, (n) => formatNumber(n)),
               ],
-            ]}
+            ])}
           />
         </section>
 
         <section className="vl-summary-block" aria-labelledby="vl-sum-assump">
           <h4 id="vl-sum-assump" className="vl-h4">
-            Your assumptions
+            Assumptions
           </h4>
           <Rows
             rows={[
@@ -375,8 +407,8 @@ export default function ValuationSummary({
       <h4 className="vl-h4">Model limitations</h4>
       <ul className="vl-lesson-list">
         <li>
-          All financial data and assumptions are entered by you. Scope does
-          not verify them, and nothing here is live market data.
+          Company numbers come from Scope&apos;s saved data and are not live.
+          Numbers you type or change are not checked by Scope.
         </li>
         <li>
           Results are estimates. Different assumptions can produce materially
@@ -388,7 +420,7 @@ export default function ValuationSummary({
           terminal value assumes steady growth forever.
         </li>
         <li>
-          Ratios and Margin of Safety depend on the share price you typed and
+          Ratios and Margin of Safety depend on the share price used and
           on consistent currency, units, and reporting periods.
         </li>
         <li>
