@@ -1,0 +1,67 @@
+Comparison for google: hand-made page against the generated page
+
+Section                 same  wording  NUMBER  TEXT+NUM  MISSING
+bottomLine                29        0       0         0        0
+cashAndReturns            77        0       0         0        0
+closing                   33        0       0         0        0
+competitors               88        0       0         0        0
+financialHighlights       85        0       0         0        0
+hero                      26        0       0         0        0
+moatEcosystem            116        0       0         0        0
+profitHistory             54        0       0         0        0
+scoreReasons              46        0       0         0        0
+signalsToWatch            43        0       0         0        0
+sourcesMethod            304        0       0         2        0
+spotlight                 47        0       0         0        0
+strengthsRisks           125        0       0         0        0
+summary                   13        0       0         0        0
+valuation                 83        0       0         0        0
+whatChanged              101        0       0         0        0
+whereMoneyComes           87        0       1         0        0
+
+TEXT+NUM sourcesMethod.traces[1].steps[1]
+           hand-made: "Operating cash flow $179.6B and capital spending $159.8B over the last four quarters"
+           generated: "Operating cash flow minus purchases of property and equipment, added over the last four quarters"
+TEXT+NUM sourcesMethod.traces[1].steps[2]
+           hand-made: "179.6 − 159.8"
+           generated: "Operating cash flow − capital spending"
+NUMBER   whereMoneyComes.products[4].share   hand-made: 5.8   generated: 5.9
+
+Check with your eyes (generated values):
+  - Scope Score and label                          8.1 (Strong)
+  -   Quality: grade and 0-10 score                C+  6.49
+  -   Scale: grade and 0-10 score                  A+  10
+  -   Profitability: grade and 0-10 score          B+  7.93
+  -   Revenue growth: grade and 0-10 score         A+  9.48
+  -   Risk: grade and 0-10 score                   A  8.02
+  -   Valuation: grade and 0-10 score              B  7.17
+  - Hero: Market cap                               $3.47T  (As of Nov 6, 2026)
+  - Hero: Revenue, last 12 months                  $471.1B  (+22.2% vs a year earlier)
+  - Hero: P/E ratio                                14.9×  (Boosted by investment gains. About 26× without them)
+  - Hero: Free cash flow, last 12 months           $19.7B  (4.2% of sales)
+  - Share price and date                           284.78  Nov 6, 2026
+  - Fair value (base) and range                    84  [27, 84, 182]
+  - Growth the price needs / actual                58.1% / 2.3% (FY21 to FY25)
+  - P/E now / 5-year average / without one-time    P/E: 14.9; P/E without invest: 26  avg 24.2
+  - Field row: Cash flow (DCF)                     27 - 182, Base 84
+  - Field row: Analyst targets                     380 - 475, Average 418
+  - Signal: Revenue growth                         year ago 18, last quarter 24.7, weak < 20, strong >= 24
+  - Signal: Operating margin                       year ago 31.6, last quarter 31.8, weak < 30, strong >= 32
+  - Signal: Free cash flow margin                  year ago 21.6, last quarter -7.1, weak < -10, strong >= 0
+  - Latest quarter: Revenue                        $127.6B  +24.7% vs a year ago
+  - Latest quarter: Operating income               $40.6B  +29.9% vs a year ago
+  - Latest quarter: Net income                     $26.5B  −24.3% vs a year ago
+  - Latest quarter: Google Cloud revenue           $30.7B  +102.6% vs a year ago
+  - Region: United States                          53.1% of sales, 67.68B, 38.8% growth
+  - Region: Europe, Middle East & Africa           25.7% of sales, 32.7B, 9.3% growth
+  - Region: Asia Pacific                           15.6% of sales, 19.91B, 11.7% growth
+  - Region: Other Americas                         5.6% of sales, 7.1B, 17.1% growth
+  - Product: Google Search & other                 49.7%, 63.35B, 12% growth
+  - Product: Google Cloud                          24.1%, 30.71B, 102.6% growth
+  - Product: Subscriptions, platforms and devices  11.2%, 14.29B, 11% growth
+  - Product: YouTube ads                           8.8%, 11.21B, 9.2% growth
+  - Product: Google Network                        5.9%, 7.46B, 1.4% growth
+  - Product: Other Bets                            0.3%, 0.37B, 8.1% growth
+
+A NUMBER or TEXT+NUM line is not automatically a bug: either the hand-made page or the generator can be the one that is wrong.
+Open the filing or data/raw for each one and decide. Do not average them.

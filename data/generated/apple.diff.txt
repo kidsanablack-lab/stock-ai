@@ -1,0 +1,120 @@
+Comparison for apple: hand-made page against the generated page
+
+Section                 same  wording  NUMBER  TEXT+NUM  MISSING
+bottomLine                28        0       1         0        0
+cashAndReturns            75        1       0         1        0
+closing                   33        0       0         0        0
+competitors               85        0       0         0        0
+financialHighlights       83        1       0         1        0
+hero                      25        0       1         0        0
+moatEcosystem            115        1       0         0        0
+profitHistory             53        0       0         1        0
+scoreReasons              42        1       1         2        0
+signalsToWatch            43        0       0         0        0
+sourcesMethod            299        2       2        11        0
+spotlight                 48        0       0         0        0
+strengthsRisks           125        0       0         0        0
+summary                   13        0       0         0        0
+valuation                103        0       0         1        0
+whatChanged              123        0       0         0        0
+whereMoneyComes           99        0       0         0        0
+
+NUMBER   bottomLine.score   hand-made: 8.4   generated: 8.3
+TEXT+NUM cashAndReturns.title
+           hand-made: "Apple paid out about three quarters of its free cash flow in FY26"
+           generated: "Apple paid out 75% of its free cash flow in FY26"
+TEXT+NUM financialHighlights.lead
+           hand-made: "Fiscal year 2026 (ended Sep 26, 2026) compared with FY25 and the four years before it."
+           generated: "The year ended Sep 26, 2026 (FY26) compared with FY25 and the four years before it."
+NUMBER   hero.score   hand-made: 8.4   generated: 8.3
+TEXT+NUM profitHistory.lead
+           hand-made: "Five years of results, FY2022 to FY2026: how fast Apple grew, how much profit it keeps from each sale, and ..."
+           generated: "Five years of results, FY22 to FY26: how fast Apple grew, how much profit it keeps from each sale, and how ..."
+NUMBER   scoreReasons.reasons[3].score   hand-made: 7.75   generated: 7.18
+TEXT+NUM scoreReasons.takeaway
+           hand-made: "Apple scores top marks for scale and profitability and a high 9.1 for quality. Valuation is the weakest cat..."
+           generated: "Apple scores top marks for scale and profitability and a high 9.1 for quality. Valuation is the weakest cat..."
+TEXT+NUM scoreReasons.title
+           hand-made: "Why the Scope Score is 8.4"
+           generated: "Why the Scope Score is 8.3"
+NUMBER   sourcesMethod.categories[3].inputs[1].score   hand-made: 8   generated: 6.14
+TEXT+NUM sourcesMethod.categories[3].inputs[1].value
+           hand-made: "+11.2% a year"
+           generated: "+7.3% a year"
+NUMBER   sourcesMethod.categories[3].score   hand-made: 7.75   generated: 7.18
+TEXT+NUM sourcesMethod.methods[0].limit
+           hand-made: "The result moves a lot when assumptions change. About two thirds of the value comes from after year 10."
+           generated: "The result moves a lot when assumptions change. About 66% of the value comes from after year 10."
+TEXT+NUM sourcesMethod.timeline[1].date
+           hand-made: "Oct 2026"
+           generated: "Nov 2, 2026"
+TEXT+NUM sourcesMethod.timeline[1].label
+           hand-made: "Source date: FY26 10-K filed"
+           generated: "Source date: reported 37 days later"
+TEXT+NUM sourcesMethod.traces[0].metric
+           hand-made: "Operating margin, FY26"
+           generated: "Operating margin, last 12 months"
+TEXT+NUM sourcesMethod.traces[0].steps[0]
+           hand-made: "Form 10-K for FY26 (year ended Sep 26, 2026)"
+           generated: "Form 10-K for FY26 (year ended Sep 26, 2026) and quarterly reports through Q4 FY26 (quarter ended Sep 26, 2..."
+TEXT+NUM sourcesMethod.traces[1].metric
+           hand-made: "Free cash flow, FY26"
+           generated: "Free cash flow, last 12 months"
+TEXT+NUM sourcesMethod.traces[1].steps[0]
+           hand-made: "Form 10-K for FY26, cash flow statement"
+           generated: "Cash flow statements in the FY26 Form 10-K and the quarterly reports"
+TEXT+NUM sourcesMethod.traces[1].steps[1]
+           hand-made: "Operating cash flow $145.1B and capital spending $9.0B for the year"
+           generated: "Operating cash flow minus purchases of property and equipment, added over the last four quarters"
+TEXT+NUM sourcesMethod.traces[1].steps[2]
+           hand-made: "145.1 − 9.0"
+           generated: "Operating cash flow − capital spending"
+TEXT+NUM sourcesMethod.traces[2].steps[1]
+           hand-made: "Share price $342.37 and diluted earnings per share $8.98 for FY26"
+           generated: "Share price $342.37 and diluted earnings per share $8.98 over the last four quarters"
+TEXT+NUM valuation.implied.actualLabel
+           hand-made: "Since FY22"
+           generated: "FY22 to FY26"
+
+Check with your eyes (generated values):
+  - Scope Score and label                          8.3 (Strong)
+  -   Quality: grade and 0-10 score                A+  9.08
+  -   Scale: grade and 0-10 score                  A+  10
+  -   Profitability: grade and 0-10 score          A+  10
+  -   Revenue growth: grade and 0-10 score         B  7.18
+  -   Risk: grade and 0-10 score                   B  7.09
+  -   Valuation: grade and 0-10 score              D  4.58
+  - Hero: Market cap                               $5.00T  (As of Nov 6, 2026)
+  - Hero: Revenue, last 12 months                  $478.8B  (+15.1% vs a year earlier)
+  - Hero: P/E ratio                                38.1×  (vs 29.9× 5-year average)
+  - Hero: Free cash flow, last 12 months           $136.1B  (28.4% of sales)
+  - Share price and date                           342.37  Nov 6, 2026
+  - Fair value (base) and range                    267  [162, 267, 366]
+  - Growth the price needs / actual                14% / 5.1% (FY22 to FY26)
+  - P/E now / 5-year average / without one-time    P/E: 38.1; Forward P/E: 37.3; P/S: 10.4; EV/EBITDA: 28.8  avg 29.9
+  - Field row: Cash flow (DCF)                     162 - 366, Base 267
+  - Field row: Own P/E history                     121 - 335, 10-yr avg 225
+  - Field row: Analyst targets                     215 - 405, Average 329
+  - Signal: Revenue growth                         year ago 15.7, last quarter 11.7, weak < 7, strong >= 10
+  - Signal: Gross margin                           year ago 48.2, last quarter 47.9, weak < 45, strong >= 46
+  - Signal: Services revenue growth                year ago 14, last quarter 9.8, weak < 8, strong >= 9
+  - Latest quarter: Revenue                        $114.5B  +11.7% vs a year ago
+  - Latest quarter: Net income                     $30.7B  +11.8% vs a year ago
+  - Latest quarter: Gross margin                   47.9%  +0.7 pts vs a year ago
+  - Latest quarter: Services revenue               $31.6B  +9.8% vs a year ago
+  - Region: Americas                               41.4% of sales, 198.08B, 11.1% growth
+  - Region: Europe                                 26.6% of sales, 127.6B, 14.9% growth
+  - Region: Greater China                          17.2% of sales, 82.38B, 28% growth
+  - Region: Rest of Asia Pacific                   8.3% of sales, 39.86B, 18.3% growth
+  - Region: Japan                                  6.5% of sales, 30.91B, 7.7% growth
+  - Product: iPhone                                53.1%, 254.1B, 21.2% growth
+  - Product: Services                              25.8%, 123.3B, 13% growth
+  - Product: Mac                                   7.9%, 37.93B, 12.5% growth
+  - Product: Wearables, Home & Accessories         7.4%, 35.58B, -0.3% growth
+  - Product: iPad                                  5.8%, 27.93B, -0.3% growth
+  - Spotlight row: Share of sales                  74.2, 25.8
+  - Spotlight row: Share of gross profit           59.8, 40.2
+  - Spotlight margins (A, B)                       39.3, 76.2
+
+A NUMBER or TEXT+NUM line is not automatically a bug: either the hand-made page or the generator can be the one that is wrong.
+Open the filing or data/raw for each one and decide. Do not average them.

@@ -1,0 +1,138 @@
+Comparison for nvidia: hand-made page against the generated page
+
+Section                 same  wording  NUMBER  TEXT+NUM  MISSING
+bottomLine                27        0       0         2        0
+cashAndReturns            73        1       0         3        0
+closing                   33        0       0         0        0
+competitors               75        1       0         0        0
+financialHighlights       80        2       0         3        0
+hero                      26        0       0         0        0
+moatEcosystem            115        1       0         0        0
+profitHistory             52        0       0         2        0
+scoreReasons              46        0       0         0        0
+signalsToWatch            42        0       0         1        0
+sourcesMethod            287        1       0         5        0
+spotlight                 55        0       0         0        0
+strengthsRisks           125        0       0         0        0
+summary                   11        0       0         2        0
+valuation                 80        1       6         4        0
+whatChanged              105        2       0         2        0
+whereMoneyComes           71        1       1         0        0
+
+TEXT+NUM bottomLine.items[1].text
+           hand-made: "A P/E of 23.6× against 59.7× on average, and about 29% below our base-case fair value of $264. The estimate..."
+           generated: "A P/E of 23.6× against 59.7× on average, and about 29% below our base-case fair value of $263. The estimate..."
+TEXT+NUM bottomLine.items[2].text
+           hand-made: "Two customers were 36% of FY26 sales, and 93% of sales come from Data Center. The margin is guided down to ..."
+           generated: "Two customers were 36% of FY26 sales, and 92.5% of sales come from Data Center. The margin is guided down t..."
+TEXT+NUM cashAndReturns.how.stats[0].note
+           hand-made: "43% of free cash flow"
+           generated: "42% of free cash flow"
+TEXT+NUM cashAndReturns.returned.title
+           hand-made: "In five years NVIDIA returned $96B, about half of the $197B of free cash flow it earned"
+           generated: "In five years NVIDIA returned $96.4B, about 49% of the $196.5B of free cash flow it earned"
+TEXT+NUM cashAndReturns.title
+           hand-made: "NVIDIA returns about two fifths of its free cash flow and holds far more cash than debt"
+           generated: "NVIDIA returned 42% of its FY26 free cash flow and holds far more cash than debt"
+TEXT+NUM financialHighlights.lead
+           hand-made: "Fiscal year 2026 (ended Jan 25, 2026) compared with FY25 and the four years before it."
+           generated: "Fiscal year FY26 (ended Jan 25, 2026) compared with FY25 and the four years before it."
+TEXT+NUM financialHighlights.metrics[1].note
+           hand-made: "Final profit after all costs and tax. FY26 includes gains on stakes in other companies. Operating income gr..."
+           generated: "Final profit after all costs and tax. FY26 includes gains on stakes in other companies, so operating income..."
+TEXT+NUM financialHighlights.title
+           hand-made: "Sales are eight times their FY22 level, and margins are near record highs"
+           generated: "Sales are up 702% since FY22, and margins are near record highs"
+TEXT+NUM profitHistory.lead
+           hand-made: "Five years of results, FY2022 to FY2026: how fast NVIDIA grew, how much profit it keeps from each sale, and..."
+           generated: "Five years of results, FY22 to FY26: how fast NVIDIA grew, how much profit it keeps from each sale, and how..."
+TEXT+NUM profitHistory.returns.note
+           hand-made: "ROIC is operating profit after tax divided by average shareholders’ equity plus debt. Cost of capital (8%) ..."
+           generated: "ROIC is operating profit after tax divided by average shareholders’ equity plus debt. Cost of capital (8%) ..."
+TEXT+NUM signalsToWatch.signals[0].guidance
+           hand-made: "$108B, plus or minus 2%, or about +87% to +92%"
+           generated: "$108B, plus or minus 2%, or about +86% to +93%"
+TEXT+NUM sourcesMethod.categories[0].inputs[0].value
+           hand-made: "87%"
+           generated: "87.3%"
+TEXT+NUM sourcesMethod.categories[4].inputs[0].value
+           hand-made: "92.5% (Data Center)"
+           generated: "92.5% (Data Center, Q2 FY27)"
+TEXT+NUM sourcesMethod.freshness[5].updated
+           hand-made: "Nov 2026"
+           generated: "Nov 9, 2026"
+TEXT+NUM sourcesMethod.methods[0].limit
+           hand-made: "The result moves a lot when assumptions change. About two thirds of the value comes from after year 10, and..."
+           generated: "The result moves a lot when assumptions change. About 69% of the value comes from after year 10, and NVIDIA..."
+TEXT+NUM sourcesMethod.methods[0].what
+           hand-made: "Estimates value per share from future free cash flow under three stated cases, starting from the last 12 mo..."
+           generated: "Estimates value per share from future free cash flow under three stated cases, starting from the last 12 mo..."
+TEXT+NUM summary.highlight.value
+           hand-made: "93%"
+           generated: "92.5%"
+TEXT+NUM summary.text
+           hand-made: "NVIDIA designs the chips and software that train and run AI. Cloud giants and AI companies buy them in huge..."
+           generated: "NVIDIA designs the chips and software that train and run AI. Cloud giants and AI companies buy them in huge..."
+NUMBER   valuation.fair   hand-made: 264   generated: 263
+NUMBER   valuation.field.rows[0].high   hand-made: 583   generated: 580
+NUMBER   valuation.field.rows[0].mark   hand-made: 264   generated: 263
+NUMBER   valuation.implied.fairValues[1]   hand-made: 264   generated: 263
+NUMBER   valuation.implied.fairValues[2]   hand-made: 583   generated: 580
+NUMBER   valuation.implied.needed   hand-made: 13.2   generated: 13.3
+TEXT+NUM valuation.implied.note
+           hand-made: "About 69% of the base-case value comes from after year 10, so a small change in growth or the discount rate..."
+           generated: "About 69% of the base-case value comes from after year 10, so a small change in growth or the discount rate..."
+TEXT+NUM valuation.implied.text
+           hand-made: "That is 13.2% a year for the next 5 years, then 6% a year for 5 more and 3% after that, discounted at 8% a ..."
+           generated: "That is 13.3% a year for the next 5 years, then 6% a year for 5 more and 3% after that, discounted at 8% a ..."
+TEXT+NUM valuation.source
+           hand-made: "Sources: share price $186.64 (Nov 6, 2026 close), fiscal-year-end multiples and analyst targets from Financ..."
+           generated: "Sources: share price $186.64 (Nov 6, 2026 close), fiscal-year-end multiples and analyst targets from Financ..."
+TEXT+NUM valuation.title
+           hand-made: "NVIDIA trades about 29% below our base-case fair value, and well below its own 5-year average P/E"
+           generated: "NVIDIA trades about 29% below our base-case fair value, and 60% below its own 5-year average P/E"
+TEXT+NUM whatChanged.good[0].meaning
+           hand-made: "Data Center is about 93% of NVIDIA’s sales, so its growth sets the pace for the whole company."
+           generated: "Data Center is 92.5% of NVIDIA’s sales, so its growth sets the pace for the whole company."
+TEXT+NUM whatChanged.lead
+           hand-made: "What changed since the last report: Q2 FY27, the quarter ended Jul 26, 2026 (reported Aug 26). The next rep..."
+           generated: "What changed since the last report: Q2 FY27, the quarter ended Jul 26, 2026 (reported Aug 26, 2026). The ne..."
+NUMBER   whereMoneyComes.products[0].share   hand-made: 89.7   generated: 90
+
+Check with your eyes (generated values):
+  - Scope Score and label                          8.4 (Strong)
+  -   Quality: grade and 0-10 score                C  5.65
+  -   Scale: grade and 0-10 score                  A+  10
+  -   Profitability: grade and 0-10 score          A+  10
+  -   Revenue growth: grade and 0-10 score         A+  10
+  -   Risk: grade and 0-10 score                   C+  6
+  -   Valuation: grade and 0-10 score              A  8.41
+  - Hero: Market cap                               $4.50T  (As of Nov 6, 2026)
+  - Hero: Revenue, last 12 months                  $303.0B  (+83.4% vs a year earlier)
+  - Hero: P/E ratio                                23.6×  (vs 59.7× 5-year average)
+  - Hero: Free cash flow, last 12 months           $127.0B  (41.9% of sales)
+  - Share price and date                           186.64  Nov 6, 2026
+  - Fair value (base) and range                    263  [77, 263, 580]
+  - Growth the price needs / actual                13.3% / 85.7% (FY22 to FY26)
+  - P/E now / 5-year average / without one-time    P/E: 23.6; P/S: 14.8; EV/EBITDA: 19.2  avg 59.7
+  - Field row: Cash flow (DCF)                     77 - 580, Base 263
+  - Field row: Own P/E history                     299 - 842, 5-yr avg 472
+  - Field row: Analyst targets                     210 - 515, Average 339
+  - Signal: Revenue growth                         year ago 62.5, last quarter 105.9, weak < 87, strong >= 92
+  - Signal: Gross margin                           year ago 73.4, last quarter 75, weak < 73.5, strong >= 74.5
+  - Signal: Operating margin                       year ago 63.2, last quarter 66.2, weak < 65, strong >= 66
+  - Latest quarter: Revenue                        $96.2B  +105.9% vs a year ago
+  - Latest quarter: Operating income               $63.7B  +124.1% vs a year ago
+  - Latest quarter: Net income                     $59.7B  +125.9% vs a year ago
+  - Latest quarter: Data Center revenue            $89.0B  +117% vs a year ago
+  - Region: United States                          69% of sales, 149B, 93.5% growth
+  - Region: Other countries                        31% of sales, 66.94B, 25.1% growth
+  - Product: Data Center                           90%, 193.7B, 68% growth
+  - Product: Gaming                                7.4%, 16B, 41% growth
+  - Product: Professional Visualization            1.5%, 3.2B, 70% growth
+  - Product: Automotive                            1.1%, 2.3B, 39% growth
+  - Spotlight row: FY25                            12, 11, 77
+  - Spotlight row: FY26                            22, 14, 64
+
+A NUMBER or TEXT+NUM line is not automatically a bug: either the hand-made page or the generator can be the one that is wrong.
+Open the filing or data/raw for each one and decide. Do not average them.

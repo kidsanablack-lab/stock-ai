@@ -1,0 +1,98 @@
+Comparison for amazon: hand-made page against the generated page
+
+Section                 same  wording  NUMBER  TEXT+NUM  MISSING
+bottomLine                29        0       0         0        0
+cashAndReturns            75        0       0         2        0
+closing                   33        0       0         0        0
+competitors               82        0       0         0        0
+financialHighlights       82        1       0         2        0
+hero                      26        0       0         0        0
+moatEcosystem            115        1       0         0        0
+profitHistory             52        0       0         2        0
+scoreReasons              45        0       0         1        0
+signalsToWatch            43        0       0         0        0
+sourcesMethod            305        1       0         3        0
+spotlight                 48        0       0         0        0
+strengthsRisks           124        0       0         1        0
+summary                   14        1       0         0        0
+valuation                 57        0       0         0        0
+whatChanged               94        0       0         1        0
+whereMoneyComes           88        1       0         0        0
+
+TEXT+NUM cashAndReturns.cushion.title
+           hand-made: "Amazon held $57B more cash than debt at the end of 2025, but now owes about $66B more than it holds"
+           generated: "Amazon held $57.4B more cash than debt at the end of 2025, but now owes about $66B more than it holds"
+TEXT+NUM cashAndReturns.returned.title
+           hand-made: "In five years Amazon returned $6B, all of it a FY22 buyback, and earned $41B of free cash flow"
+           generated: "In five years Amazon returned $6.0B, all of it a FY22 buyback, and earned $41.2B of free cash flow"
+TEXT+NUM financialHighlights.lead
+           hand-made: "Fiscal year 2025 (ended Dec 31, 2025) compared with FY24 and the four years before it."
+           generated: "The year ended Dec 31, 2025 (FY25) compared with FY24 and the four years before it."
+TEXT+NUM financialHighlights.title
+           hand-made: "Sales are up 53% since FY21 and operating profit is 3 times higher, but free cash flow is only $7.7B becaus..."
+           generated: "Sales are up 53% since FY21 and operating profit is 221% higher, but free cash flow is only $7.7B because s..."
+TEXT+NUM profitHistory.lead
+           hand-made: "Five years of results, FY2021 to FY2025: how fast Amazon grew, how much profit it keeps from each sale, and..."
+           generated: "Five years of results, FY21 to FY25: how fast Amazon grew, how much profit it keeps from each sale, and how..."
+TEXT+NUM profitHistory.returns.note
+           hand-made: "ROIC is operating profit after tax divided by average shareholders’ equity plus debt. Cost of capital (8%) ..."
+           generated: "ROIC is operating profit after tax divided by average shareholders’ equity plus debt. Cost of capital (8%) ..."
+TEXT+NUM scoreReasons.reasons[0].value
+           hand-made: "15.8%"
+           generated: "16.0%"
+TEXT+NUM sourcesMethod.categories[4].inputs[0].value
+           hand-made: "33.9% (Online stores)"
+           generated: "33.9% (online stores, Q3 2026)"
+TEXT+NUM sourcesMethod.traces[1].steps[1]
+           hand-made: "Operating cash flow $168.3B and purchases of property and equipment $215.2B over the last four quarters"
+           generated: "Operating cash flow minus purchases of property and equipment, added over the last four quarters"
+TEXT+NUM sourcesMethod.traces[1].steps[2]
+           hand-made: "168.3 − 215.2"
+           generated: "Operating cash flow − capital spending"
+TEXT+NUM strengthsRisks.risks[2].why
+           hand-made: "Net debt was about $66B on Sep 30, 2026, against net cash of $57B at the end of 2025. Interest costs will k..."
+           generated: "Net debt was about $66B on Sep 30, 2026, against net cash of $57.4B at the end of 2025. Interest costs will..."
+TEXT+NUM whatChanged.lead
+           hand-made: "What changed since the last report: Q3 2026, the quarter ended Sep 30, 2026 (reported Oct 29). The next rep..."
+           generated: "What changed since the last report: Q3 2026, the quarter ended Sep 30, 2026 (reported Oct 29, 2026). The ne..."
+
+Check with your eyes (generated values):
+  - Scope Score and label                          6.8 (Good)
+  -   Quality: grade and 0-10 score                D  3.33
+  -   Scale: grade and 0-10 score                  A+  10
+  -   Profitability: grade and 0-10 score          D  4.83
+  -   Revenue growth: grade and 0-10 score         A+  9.29
+  -   Risk: grade and 0-10 score                   A+  9.07
+  -   Valuation: grade and 0-10 score              B  7
+  - Hero: Market cap                               $2.89T  (As of Nov 9, 2026)
+  - Hero: Revenue, last 12 months                  $797.5B  (+15.4% vs a year earlier)
+  - Hero: P/E ratio                                21.6×  (Boosted by investment gains. About 36× without them)
+  - Hero: Free cash flow, last 12 months           −$46.9B  (−5.9% of sales)
+  - Share price and date                           266.93  Nov 9, 2026
+  - Fair value (base) and range                    none
+  - Growth the price needs / actual                n/a
+  - P/E now / 5-year average / without one-time    P/E: 21.6; P/E without invest: 36; EV/EBITDA: 11.4  avg 43.1
+  - Field row: Analyst targets                     250 - 390, Average 328
+  - Signal: Revenue growth                         year ago 13.6, last quarter 12.1, weak < 12, strong >= 16
+  - Signal: Operating margin                       year ago 11.7, last quarter 13.9, weak < 12, strong >= 13.5
+  - Signal: AWS revenue growth                     year ago 24, last quarter 39.3, weak < 36, strong >= 40
+  - Latest quarter: Revenue                        $201.9B  +12.1% vs a year ago
+  - Latest quarter: Operating income               $28.1B  +61.2% vs a year ago
+  - Latest quarter: Net income                     $20.7B  −2.4% vs a year ago
+  - Latest quarter: AWS revenue                    $46.0B  +39.3% vs a year ago
+  - Region: North America                          55.9% of sales, 112.85B, 6.2% growth
+  - Region: International                          21.3% of sales, 43.11B, 5.4% growth
+  - Region: AWS                                    22.8% of sales, 45.98B, 39.3% growth
+  - Product: Online stores                         33.9%, 68.47B, 1.6% growth
+  - Product: Third-party seller services           23%, 46.49B, 9.4% growth
+  - Product: AWS                                   22.8%, 45.98B, 39.3% growth
+  - Product: Advertising services                  9.7%, 19.64B, 10.9% growth
+  - Product: Subscription services                 6.9%, 14.01B, 11.4% growth
+  - Product: Physical stores                       2.8%, 5.71B, 2.4% growth
+  - Product: Other                                 0.8%, 1.65B, 16.3% growth
+  - Spotlight row: Share of sales                  77.2, 22.8
+  - Spotlight row: Share of operating profit       36.7, 63.3
+  - Spotlight margins (A, B)                       6.6, 38.7
+
+A NUMBER or TEXT+NUM line is not automatically a bug: either the hand-made page or the generator can be the one that is wrong.
+Open the filing or data/raw for each one and decide. Do not average them.

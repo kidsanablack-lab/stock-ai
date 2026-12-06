@@ -1,0 +1,36 @@
+{
+ "ticker": "PYPL",
+ "fetchedAt": "2026-12-01T06:24:25.627Z",
+ "computed": {
+  "roic": 16.66,
+  "cashConversion": 131.33,
+  "marginRange": 4.34,
+  "marketCap": 49.14,
+  "revenueTtm": 34.3,
+  "operatingMargin": 16.99,
+  "netMargin": 13.78,
+  "fcfMargin": 18.37,
+  "growthTtm": 4.36,
+  "growthForecast": 4.17,
+  "growthCagr": 6.93,
+  "topProductShare": null,
+  "netDebtEbitda": -0.06,
+  "worstGrowth": 4.32,
+  "peVsAvg": 0.42,
+  "evEbitdaVsAvg": 0.42,
+  "fcfYield": 12.82
+ },
+ "extra": {
+  "price": 59.16,
+  "pe": 11.290076335877862,
+  "peAvg": 26.971405913486784,
+  "evEbitda": 7.387871696557709,
+  "evAvg": 17.661715066059674,
+  "epsTtm": 5.24,
+  "fiscalYearEnd": "2025-12-31",
+  "latestQuarter": "2026-09-30",
+  "targetConsensus": 57,
+  "targetHigh": 70,
+  "targetLow": 45
+ }
+}
