@@ -39,8 +39,8 @@ export const logisticsDetail: BusinessModelDetail = {
           "A business or seller asks the logistics provider to move, store, or process its goods.",
         icon: "ti-package",
         examples: [
-          "A retailer sends inventory to a warehouse.",
-          "An online seller prepares an order for fulfillment.",
+          "Inventory sent to a warehouse",
+          "Online order ready for fulfillment",
         ],
       },
       {
@@ -49,8 +49,8 @@ export const logisticsDetail: BusinessModelDetail = {
           "The provider determines how the goods should be handled, routed, stored, or transported.",
         icon: "ti-route",
         examples: [
-          "A carrier plans a delivery route.",
-          "A freight forwarder coordinates an international shipment.",
+          "Carrier plans a delivery route",
+          "International shipment coordination",
         ],
       },
       {
@@ -59,8 +59,8 @@ export const logisticsDetail: BusinessModelDetail = {
           "Vehicles, warehouses, sorting facilities, and service partners help move goods through the network.",
         icon: "ti-truck",
         examples: [
-          "A parcel moves through a sorting facility.",
-          "Inventory remains in storage until an order arrives.",
+          "Parcel in a sorting facility",
+          "Inventory held in storage",
         ],
       },
       {
@@ -69,8 +69,8 @@ export const logisticsDetail: BusinessModelDetail = {
           "The provider completes the agreed service and records the shipment or order outcome.",
         icon: "ti-building-store",
         examples: [
-          "A parcel is delivered to its recipient.",
-          "A warehouse picks and packs an online order.",
+          "Parcel delivered to recipient",
+          "Warehouse picks and packs an order",
         ],
       },
       {
@@ -79,8 +79,8 @@ export const logisticsDetail: BusinessModelDetail = {
           "The provider bills the customer according to the agreement and reviews operating performance.",
         icon: "ti-chart-line",
         examples: [
-          "A business customer pays an agreed shipping fee.",
-          "An operator reviews delivery delays and cost per shipment.",
+          "Customer pays an agreed shipping fee",
+          "Review of delays and cost per shipment",
         ],
       },
     ],
@@ -95,37 +95,93 @@ export const logisticsDetail: BusinessModelDetail = {
         title: "Shipper",
         text:
           "The business or seller that needs goods transported, stored, or delivered.",
-        tag: "Creates the need",
+        tag: "Need",
       },
       {
         title: "Logistics Provider",
         text:
           "The company responsible for providing or coordinating the agreed logistics service.",
-        tag: "Organizes the service",
+        tag: "Service",
       },
       {
         title: "Carriers and Facilities",
         text:
           "Transport operators, warehouses, sorting centers, and service partners perform the required activities.",
-        tag: "Handle the goods",
+        tag: "Handling",
       },
       {
         title: "Recipient",
         text:
           "The customer, store, distributor, or business location that receives the goods.",
-        tag: "Receives the delivery",
+        tag: "Delivery",
       },
       {
         title: "Payment and Performance Review",
         text:
           "The provider bills the appropriate customer under the contract and evaluates service quality and costs.",
-        tag: "Measures the outcome",
+        tag: "Review",
       },
     ],
     outro:
       "The exact arrangement depends on the contract. A company may perform the transportation itself, hire outside carriers, act as an intermediary, or combine several roles. Its reported revenue also depends on its contractual role and applicable accounting rules.",
   },
-
+routes: {
+    placement: "howItWorks",
+    caption:
+      "The company that arranges a shipment may do the work itself, or coordinate other businesses that do it.",
+    lanes: [
+      {
+        title: "The provider does the work itself",
+        stops: [
+          {
+            title: "Shipper",
+            text: "Needs goods transported, stored, or delivered",
+            tone: "plain",
+          },
+          {
+            title: "Logistics provider",
+            text: "Provides the agreed service with its own vehicles and facilities",
+            tone: "main",
+            wide: true,
+          },
+          {
+            title: "Recipient",
+            text: "Receives the goods",
+            tone: "plain",
+          },
+        ],
+      },
+      {
+        title: "The provider coordinates other businesses",
+        stops: [
+          {
+            title: "Shipper",
+            text: "Needs goods transported, stored, or delivered",
+            tone: "plain",
+          },
+          {
+            title: "Logistics provider",
+            text: "Organizes the service and bills the customer under the contract",
+            tone: "main",
+          },
+          {
+            title: "Carriers and facilities",
+            text: "Transport operators, warehouses, and sorting centers do the handling",
+            tone: "deep",
+          },
+          {
+            title: "Recipient",
+            text: "Receives the goods",
+            tone: "plain",
+          },
+        ],
+      },
+    ],
+    callout:
+      "The company that coordinates a shipment does not necessarily own every vehicle or facility used to complete it.",
+    note:
+      "Simplified. Positions are read from the descriptions on this page, and splitting them into two routes is a simplification, because a company may combine both. The arrows show who hands the goods or the work to whom, not the flow of money.",
+  },
   whoPays: {
     sub: "Customers that need goods to move reliably",
     items: [
@@ -251,7 +307,37 @@ export const logisticsDetail: BusinessModelDetail = {
       },
     ],
   },
-
+moneySplit: {
+    caption:
+      "A freight broker is paid by the customer and pays the carrier. Here is where a customer's shipping price goes, in two made-up cases.",
+    unit: "$",
+    base: 100,
+    ratioLabel: "of the customer's price spent",
+    resultLabels: {
+      gain: "Left for the broker",
+      loss: "Short for the broker",
+    },
+    cases: [
+      {
+        title: "Carrier rates steady",
+        rows: [
+          { label: "Paid to the carrier", value: 85 },
+          { label: "Broker's own costs", value: 10 },
+        ],
+      },
+      {
+        title: "Carrier rates rise",
+        rows: [
+          { label: "Paid to the carrier", value: 92 },
+          { label: "Broker's own costs", value: 10 },
+        ],
+      },
+    ],
+    callout:
+      "The customer's price is the same in both cases. Only what the broker pays the carrier changes, and when carrier rates rise faster than the price can be adjusted, the shipment can lose money.",
+    note:
+      "Illustration only. The numbers are made up. It shows a freight broker only, and a carrier or warehouse operator has different costs. The broker's own costs combine labor, technology, and claims. A company that coordinates transportation may report the customer's full price as revenue or only its margin, depending on its role and the accounting rules. It leaves out taxes and working capital.",
+  },
   growth: {
     drivers: {
       title: "What Can Drive Growth?",

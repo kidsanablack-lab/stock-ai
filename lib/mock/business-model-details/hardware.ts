@@ -43,7 +43,7 @@ export const HARDWARE_DETAIL: BusinessModelDetail = {
   flow: {
     sub:
       "From understanding customer needs to delivering a product and supporting it after the sale.",
-
+ 
     steps: [
       {
         title: "Identify Customer Needs",
@@ -51,8 +51,8 @@ export const HARDWARE_DETAIL: BusinessModelDetail = {
           "Understand what customers need the product to do, which features matter, and what they are willing to pay.",
         icon: "ti-bulb",
         examples: [
-          "Consumers need a computer for work, study, or entertainment.",
-          "A business needs computing equipment for its operations.",
+          "Computer for work, study, or entertainment",
+          "Computing equipment for a business",
         ],
       },
       {
@@ -61,8 +61,8 @@ export const HARDWARE_DETAIL: BusinessModelDetail = {
           "Create the product's design, specifications, engineering, and supporting technology. Development costs may be incurred well before the product generates revenue.",
         icon: "ti-settings",
         examples: [
-          "Design a new computer with improved performance.",
-          "Develop a device that meets customer reliability requirements.",
+          "New computer with better performance",
+          "Device that meets reliability needs",
         ],
       },
       {
@@ -71,8 +71,8 @@ export const HARDWARE_DETAIL: BusinessModelDetail = {
           "Obtain components and materials, then manufacture and assemble the product internally or through external production partners.",
         icon: "ti-building-factory",
         examples: [
-          "Purchase electronic components from suppliers.",
-          "Contract an external manufacturer to assemble devices.",
+          "Components from suppliers",
+          "External manufacturer assembles devices",
         ],
       },
       {
@@ -81,8 +81,8 @@ export const HARDWARE_DETAIL: BusinessModelDetail = {
           "Sell through direct channels, online stores, distributors, retailers, or business sales teams, then deliver products to customers.",
         icon: "ti-truck-delivery",
         examples: [
-          "Sell a laptop through an online store.",
-          "Supply computing systems to an enterprise customer.",
+          "Laptop in an online store",
+          "Computing systems for an enterprise",
         ],
       },
       {
@@ -91,8 +91,8 @@ export const HARDWARE_DETAIL: BusinessModelDetail = {
           "Handle warranty claims, provide customer support, evaluate product performance, and develop future versions based on customer needs.",
         icon: "ti-shield-check",
         examples: [
-          "Repair or replace a defective device under warranty.",
-          "Develop a successor product with improved capabilities.",
+          "Repair or replace under warranty",
+          "Successor product with new capabilities",
         ],
       },
     ],
@@ -261,7 +261,43 @@ export const HARDWARE_DETAIL: BusinessModelDetail = {
       },
     ],
   },
+// Paste inside HARDWARE_DETAIL in lib/mock/business-model-details/hardware.ts,
+// right after the `moneyGoes: { ... },` block.
+// It shows at the TOP of Where the Money Goes. No code or CSS change is needed
+// (uses the `moneyBridge` type already added for Energy and Telecom).
+// Numbers: 100 - 55 - 10 - 15 = 20 profit. 20 - 10 - 5 = 5 cash from operations.
+// The page adds the lines up itself, so only the lines are typed here. {start}, {mid} and
+// {end} print the calculated amounts ($100, $20, $5). Do not type those numbers by hand.
+// This one is about working capital, not capital spending: the page's outro says a company may
+// "build inventory ahead of demand, or wait for customers to pay", and the Operating Cash Flow
+// metric says it "can be affected by customer collections, supplier payments, inventory changes".
 
+  moneyBridge: {
+    caption:
+      "More sales do not automatically produce more cash. Here is how {start} of revenue becomes cash from operations.",
+    unit: "$",
+    start: 100,
+    stages: [
+      { title: "Revenue", sub: "what was sold" },
+      { title: "Profit", sub: "what the accounts show" },
+      { title: "Cash from operations", sub: "what is left in cash" },
+    ],
+    steps: [
+      [
+        { label: "Components and manufacturing", value: -55 },
+        { label: "Research and development", value: -10 },
+        { label: "Sales, marketing, and support", value: -15 },
+      ],
+      [
+        { label: "Inventory built up", value: -10 },
+        { label: "Customers not yet paid", value: -5 },
+      ],
+    ],
+    callout:
+      "{start} of revenue left {mid} of profit, but only {end} of operating cash. Inventory built ahead of demand and customers who have not paid yet tie up cash, even when the sales are real.",
+    note:
+      "Illustration only. The numbers are made up. This leaves out taxes, depreciation, supplier payment timing, and financing, and real hardware companies differ by product and business model.",
+  },
   growth: {
     drivers: {
       title: "What Drives Growth?",

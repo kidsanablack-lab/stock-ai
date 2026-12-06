@@ -1,0 +1,546 @@
+{
+  "_sources": {
+    "note": "Typed numbers were carried over from lib/company-next/amazon.ts. They were not re-checked against the filings when this file was written. Check them with review-company amazon --list.",
+    "AWS_OI, OI_Q3, AWS_Q3_25, AWS_SEQ, AWS_REV, CAPEX_Q3, GUIDE_*": "Amazon Q3 2026 earnings release (Form 8-K, Oct 29, 2026) and call, as reported by Yahoo Finance (GuruFocus)",
+    "CAPEX_LTM, OCF_LTM, BACKLOG, BACKLOG_PREV, DEBT_LT, DEBT_LT_PREV, DEBT_Q3, CASH_Q3": "Amazon Q3 2026 earnings release and Form 10-Q, as summarised by sec-api.io",
+    "oneTimeItems.anthropicGains": "About $69.5B of other income in the last 12 months, mostly gains on the Anthropic stake. It is a total over four quarters, placed in the latest one. The 22.3% tax rate is the rate of the last 12 months. The 10.9B diluted shares are approximate (to confirm).",
+    "dcf.cases": "Not used: Scope shows no fair value for Amazon because free cash flow is negative. These are the standard cases from the Apple page."
+  },
+  "meta": {
+    "ticker": "AMZN",
+    "shortName": "Amazon",
+    "kind": "online retail and cloud",
+    "template": "standard",
+    "priceDate": "2026-11-09",
+    "updated": "2026-11-10",
+    "latestQuarterName": "Q3 2026",
+    "latestReportDate": "2026-10-29"
+  },
+  "numbers": {
+    "AWS_REV": 45.98,
+    "AWS_OI": 17.8,
+    "OI_Q3": 28.1,
+    "AWS_Q3_25": 33.0,
+    "AWS_SEQ": 3.8,
+    "CAPEX_Q3": 75.9,
+    "CAPEX_LTM": 215.2,
+    "OCF_LTM": 168.3,
+    "GUIDE_REV_LOW": 240.0,
+    "GUIDE_REV_HIGH": 247.0,
+    "GUIDE_OI_LOW": 28.5,
+    "GUIDE_OI_HIGH": 33.5,
+    "BACKLOG": 578,
+    "BACKLOG_PREV": 244,
+    "DEBT_LT": 173.1,
+    "DEBT_LT_PREV": 65.6,
+    "DEBT_Q3": 180.3,
+    "CASH_Q3": 114.2
+  },
+  "oneTimeItems": [
+    {
+      "id": "anthropicGains",
+      "label": "Other income in the last 12 months, mostly gains on the Anthropic stake (total of four quarters)",
+      "periodEnd": "2026-09-30",
+      "line": "below-operating",
+      "direction": "gain",
+      "amountB": 69.5,
+      "taxRate": 0.223,
+      "dilutedSharesB": 10.9,
+      "source": "Amazon Q3 2026 earnings release and Form 10-Q (as summarised by sec-api.io). Tax rate is the 22.3% of the last 12 months. The 10.9B share count is approximate (to confirm)."
+    }
+  ],
+  "data": {
+    "regionsPeriod": "latestQuarter",
+    "regions": [
+      { "name": "North America", "current": 112.85, "yoy": 6.2 },
+      { "name": "International", "current": 43.11, "yoy": 5.4 },
+      { "name": "AWS", "current": "{{n.AWS_REV}}", "yoy": 39.3 }
+    ],
+    "products": [
+      { "name": "Online stores", "valueB": 68.47, "yoy": 1.6, "note": "Goods Amazon sells itself on its websites and apps" },
+      { "name": "Third-party seller services", "valueB": 46.49, "yoy": 9.4, "note": "Fees from sellers for selling, storing and shipping through Amazon" },
+      { "name": "AWS", "valueB": "{{n.AWS_REV}}", "yoy": 39.3, "note": "Cloud computing, storage and AI services for businesses" },
+      { "name": "Advertising services", "valueB": 19.64, "yoy": 10.9, "note": "Ads sold to brands and sellers on Amazon and its video services" },
+      { "name": "Subscription services", "valueB": 14.01, "yoy": 11.4, "note": "Prime and other memberships" },
+      { "name": "Physical stores", "valueB": 5.71, "yoy": 2.4, "note": "Whole Foods Market and other physical stores" },
+      { "name": "Other", "valueB": 1.65, "yoy": 16.3, "note": "Shipping services, licensing and other" }
+    ]
+  },
+  "calc": {
+    "awsProfitShare": "n.AWS_OI / n.OI_Q3 * 100",
+    "storeProfitShare": "(n.OI_Q3 - n.AWS_OI) / n.OI_Q3 * 100",
+    "storeMargin": "(n.OI_Q3 - n.AWS_OI) / (reg.0.value + reg.1.value) * 100",
+    "awsMargin": "n.AWS_OI / reg.2.value * 100",
+    "storeRevShare": "100 - reg.2.share",
+    "awsPrior": "n.AWS_Q3_25 / q.rev.0 * 100",
+    "capexShare": "n.CAPEX_Q3 / q.rev.4 * 100",
+    "gLow": "(n.GUIDE_REV_LOW / q.rev.1 - 1) * 100",
+    "gHigh": "(n.GUIDE_REV_HIGH / q.rev.1 - 1) * 100",
+    "mLow": "n.GUIDE_OI_LOW / n.GUIDE_REV_LOW * 100",
+    "mHigh": "n.GUIDE_OI_HIGH / n.GUIDE_REV_HIGH * 100",
+    "netDebtQ3": "n.DEBT_Q3 - n.CASH_Q3",
+    "revAdded": "q.rev.4 - q.rev.0"
+  },
+  "scoreInputs": {
+    "topProductShare": { "value": "{{prod.0.share}}", "label": "online stores, {{dates.qName}}" }
+  },
+  "dcf": {
+    "cases": [
+      { "g1": 0.04, "g2": 0.03, "gt": 0.025, "r": 0.09 },
+      { "g1": 0.08, "g2": 0.06, "gt": 0.03, "r": 0.08 },
+      { "g1": 0.12, "g2": 0.08, "gt": 0.035, "r": 0.08 }
+    ]
+  },
+  "traceNotes": {
+    "fcf": "against −$42.4B as Amazon reports it after proceeds and incentives",
+    "pe": "which includes about ${{ot.anthropicGains.amountB|1}}B of other income, mostly gains on Anthropic"
+  },
+  "formulaOverrides": {
+    "Net margin": "GAAP net income. For Amazon it includes about $69.5B of other income in the last 12 months, mostly gains on its Anthropic stake, so it is above the operating margin.",
+    "ROIC": "Debt is interest-bearing debt, without leases. Cash is not subtracted. Other data providers define it differently, so compare ROIC only within Scope.",
+    "Free cash flow": "Capital spending is purchases of property and equipment from the cash flow statement, before proceeds and incentives, so Scope’s Amazon figure (−$46.9B) is lower than Amazon’s own (−$42.4B). Quarterly figures come from subtracting cumulative year-to-date totals.",
+    "Net cash": "Positive means net cash, negative means net debt. Leases are not counted. Scope’s Score input uses the FY25 year-end balance sheet; the Sep 30, 2026 figures are given in the text.",
+    "P/E": "GAAP earnings. The history uses the price at each fiscal year end and that year’s earnings, and leaves out years with a loss. For Amazon, a second figure removes the other income (about 22.3% tax assumed) and is marked as a Scope estimate.",
+    "EV/EBITDA": "Last 12 months. The average used in the Score is the 5-year average at fiscal year ends."
+  },
+  "scoringNoteExtra": "For Amazon, net margin ({{si.netMargin|1}}%) and the P/E against its average ({{si.peVsAvg|2}}×) include about ${{ot.anthropicGains.amountB|1}}B of other income in the last 12 months, mostly gains on its Anthropic stake, so the Profitability and Valuation scores are more favorable than the core business alone would earn. Net debt uses the Dec 31, 2025 balance sheet, before long-term debt rose from ${{n.DEBT_LT_PREV|1}}B to ${{n.DEBT_LT|1}}B. Free cash flow yield is negative, so it scores 0 on that input.",
+  "sections": {
+    "hero": {
+      "name": "Amazon.com, Inc.",
+      "sector": "Retail & Cloud",
+      "logo": "/logos/amazon-color-svgrepo-com.svg",
+      "description": "The world’s largest online store, a marketplace for other sellers, an ads business and Prime, plus AWS, the cloud business that earns most of its profit.",
+      "factsOver": {
+        "P/E ratio": { "note": "Boosted by investment gains. About {{peEx|0}}× without them", "noteTone": "neutral" }
+      },
+      "source": "Financials from Amazon’s {{fy.last}} Form 10-K (year ended {{fy.endDate}}) and the {{dates.qName}} earnings release (quarter ended {{dates.qEnd}}, reported Oct 29). Market data as of {{priceDate}}. Next report: early February 2027, date not yet confirmed."
+    },
+    "summary": {
+      "title": "{{co.short}} in 30 seconds",
+      "label": "AI summary",
+      "text": "Amazon sells goods online, runs a marketplace for other sellers, sells ads and Prime memberships, and rents out computing power through AWS. In the last 12 months sales grew {{ttmGrowth|1}}% to {{revLtm|money}}, and Amazon kept ${{opMarginLtm|1}} of every $100 as operating profit. AWS is {{reg.2.share|0}}% of sales but {{c.awsProfitShare|0}}% of operating profit. The catch is the bill: Amazon spent ${{n.CAPEX_LTM|1}}B on equipment in 12 months, mostly for AI data centers, so free cash flow was {{fcfRep|money}} and it is now borrowing to pay for the build-out.",
+      "highlight": {
+        "eyebrow": "Where the sales come from",
+        "value": "{{prod.2.share|0}}%",
+        "caption": "from AWS, {{dates.qName}}",
+        "segments": [
+          { "label": "Online stores · about a third", "share": "{{prod.0.share}}" },
+          { "label": "Third-party seller services", "share": "{{prod.1.share}}" },
+          { "label": "AWS", "share": "{{prod.2.share}}" },
+          { "label": "Ads, subscriptions, physical stores, other", "share": "{{100 - prod.0.share - prod.1.share - prod.2.share|1}}" }
+        ]
+      }
+    },
+    "scoreReasons": {
+      "takeaway": "Amazon scores top marks for scale and a high {{score.RevenueGrowth|1}} for growth and {{score.Risk|1}} for risk. Quality ({{score.Quality|1}}) is the weak spot: free cash flow has covered only {{si.cashConversion|0}}% of net income over five years. Profitability ({{score.Profitability|1}}) is held back by negative free cash flow, and net margin and P/E look better than they are because of one-time gains on Amazon’s stake in Anthropic.",
+      "howToReadExtra": "Net margin and P/E use reported (GAAP) profit, which includes about ${{ot.anthropicGains.amountB|1}}B of other income in the last 12 months, mostly gains on Amazon’s Anthropic stake, so the Profitability and Valuation grades are higher than the core business alone would earn.",
+      "reasons": [
+        { "name": "Quality", "value": "{{profit.roic|1}}%", "label": "return on invested capital in {{fy.last}}, but five-year free cash flow was only {{si.cashConversion|0}}% of net income and the operating margin swung between {{a.opMarginMin|1}}% and {{a.opMarginMax|1}}%", "href": "#history" },
+        { "name": "Scale", "value": "{{mcap}}", "label": "market cap, with ${{revLtm|0}}B of revenue in the last 12 months", "href": "#competitors" },
+        { "name": "Profitability", "value": "{{opMarginLtm|pct1}}", "label": "operating margin in the last 12 months, but free cash flow was −{{abs(fcfMarginRep)|1}}% of sales", "href": "#highlights" },
+        { "name": "Revenue growth", "value": "{{ttmGrowth|signed}}", "label": "growth in the last 12 months, and {{a.revCagr|1}}% a year from {{fy.first}} to {{fy.last}}", "href": "#latest" },
+        { "name": "Risk", "value": "{{prod.0.share|1}}%", "label": "of {{dates.qName}} sales from online stores, the largest line. Net cash is from the {{fy.last}} balance sheet, and by Sep 30, 2026 Amazon had about ${{c.netDebtQ3|0}}B more debt than cash", "href": "#strengths-risks" },
+        { "name": "Valuation", "value": "{{pe|1}}×", "label": "P/E, against its own 5-year average of {{peAvg|1}}×, but investment gains make it look lower than it is", "href": "#valuation" }
+      ]
+    },
+    "spotlight": {
+      "title": "AWS earns {{c.awsProfitShare|0}}% of Amazon’s profit on {{reg.2.share|0}}% of its sales, and AI spending has pushed free cash flow below zero",
+      "lead": "Amazon sells goods online, runs a marketplace for other sellers, sells ads and Prime memberships, and rents out computing power through AWS. The stores bring in most of the sales, but AWS, which is growing {{reg.2.yoy|0}}%, earns most of the profit. The build-out for AWS and AI is now so large that Amazon spent more on equipment than it earned from operations, and it is borrowing to cover the gap.",
+      "labels": [],
+      "chart": {
+        "kind": "profit-vs-sales",
+        "title": "Where Amazon’s sales and operating profit come from, {{dates.qName}}",
+        "howToRead": "Each bar adds up to 100%. The top bar splits sales between Amazon’s store segments (North America and International) and AWS, and the bottom bar splits operating profit (sales minus the costs of running that business). The segments add up to Amazon’s ${{n.OI_Q3|1}}B of operating income.",
+        "aName": "Store segments",
+        "bName": "AWS",
+        "rows": [
+          { "label": "Share of sales", "a": "{{c.storeRevShare|1}}", "b": "{{reg.2.share|1}}" },
+          { "label": "Share of operating profit", "a": "{{c.storeProfitShare|1}}", "b": "{{c.awsProfitShare|1}}" }
+        ],
+        "marginA": "{{c.storeMargin|1}}",
+        "marginB": "{{c.awsMargin|1}}",
+        "aColor": "#232f3e",
+        "bColor": "#ff9900",
+        "callout": "On {{reg.2.share|1}}% of sales, AWS earns {{c.awsProfitShare|1}}% of Amazon’s operating profit."
+      },
+      "numbers": [
+        { "value": "{{c.awsProfitShare|1}}%", "label": "of {{dates.qName}} operating profit came from AWS, on {{reg.2.share|1}}% of sales", "tone": "positive" },
+        { "value": "${{n.BACKLOG}}B", "label": "AWS backlog of signed contracts, up from ${{n.BACKLOG_PREV}}B at the end of 2025", "tone": "positive" },
+        { "value": "{{fcfRep|money}}", "label": "free cash flow in the last 12 months, after ${{n.CAPEX_LTM|1}}B of capital spending", "tone": "negative" },
+        { "value": "${{n.DEBT_LT|1}}B", "label": "long-term debt on Sep 30, 2026, up from ${{n.DEBT_LT_PREV|1}}B at the end of 2025", "tone": "negative" }
+      ],
+      "wins": [
+        { "title": "AWS keeps speeding up", "detail": "AWS grew {{reg.2.yoy|1}}% to ${{reg.2.value|1}}B with a {{c.awsMargin|1}}% margin, and management says growth should be above 40% in both 2027 and 2028." },
+        { "title": "Retail is getting more profitable too", "detail": "North America’s operating margin rose to 7.7% from 4.5%, and Amazon expects the cost to serve each unit to fall for a fourth year in a row." }
+      ],
+      "breaks": [
+        { "title": "Spending is far above the cash earned", "detail": "Capital spending was ${{n.CAPEX_Q3|1}}B in Q3 alone, {{c.capexShare|1}}% of sales, and Amazon guides about $220B for 2026 with meaningfully more in 2027. If AI demand slows, the equipment is hard to repurpose." },
+        { "title": "Debt and a new lawsuit add pressure", "detail": "Interest expense was $1.7B in Q3, about three times a year earlier, and the FTC and 22 states sued in August over a hidden surcharge in Amazon’s sponsored-ads auctions." }
+      ],
+      "watch": {
+        "title": "Next report: does AWS growth move toward 40%?",
+        "text": "AWS grew {{reg.2.yoy|1}}% in {{dates.qName}}, and Amazon expects growth above 40% in 2027 and 2028. For the December quarter Amazon guides net sales of ${{n.GUIDE_REV_LOW|1}}B to ${{n.GUIDE_REV_HIGH|1}}B and operating income of ${{n.GUIDE_OI_LOW|1}}B to ${{n.GUIDE_OI_HIGH|1}}B. The report expected in early February 2027 (date not yet confirmed) shows whether AWS keeps speeding up while spending rises.",
+        "href": "#signals",
+        "hrefLabel": "See all signals to watch"
+      },
+      "source": "Sources: Amazon Q3 2026 earnings release (Form 8-K, Oct 29, 2026) and call, as reported by Yahoo Finance; a third-party SEC filing analysis (sec-api.io) for Q3 2026 10-Q figures such as backlog and debt; the FTC press release of Aug 31, 2026. Segment shares and margins are for Q3 2026 and calculated by Scope. Free cash flow is calculated by Scope as operating cash flow minus capital spending."
+    },
+    "whatChanged": {
+      "title": "Sales grew {{q.yoy.4|0}}% to {{q.rev.4|money}} and AWS sped up to {{reg.2.yoy|0}}%, but spending of ${{n.CAPEX_Q3|1}}B turned free cash flow deeply negative",
+      "lead": "What changed since the last report: {{dates.qName}}, the quarter ended {{dates.qEnd}} (reported {{dates.report}}). The next report, Q4 2026, is expected in early February 2027.",
+      "metricList": [
+        "Revenue",
+        "Operating income",
+        "Net income",
+        {
+          "label": "AWS revenue",
+          "value": "${{reg.2.value|1}}B",
+          "change": "+{{reg.2.yoy|1}}% vs a year ago",
+          "tone": "positive",
+          "series": ["{{n.AWS_Q3_25|1}}", 35.6, 37.6, "{{reg.2.value - n.AWS_SEQ|1}}", "{{reg.2.value|1}}"],
+          "note": "Operating income of ${{n.AWS_OI|1}}B, a {{c.awsMargin|1}}% margin, up from 34.6%. The Q2 figure is calculated by Scope from the ${{n.AWS_SEQ|1}}B sequential increase Amazon reported."
+        }
+      ],
+      "metricNotes": {
+        "Revenue": "AWS added ${{reg.2.value - n.AWS_Q3_25|1}}B of the extra ${{c.revAdded|1}}B. Prime Day moved into the June quarter this year, which held back Q3 growth.",
+        "Operating income": "A record operating margin of {{q.opm.4|1}}%, up from {{q.opm.0|1}}% a year ago.",
+        "Net income": "GAAP profit fell although operating income rose {{(q.op.4 / q.op.0 - 1) * 100|0}}%, because last year’s Q3 included $9.5B of gains on Anthropic. Q2 2026 was $62.6B because of Anthropic gains, so operating income is the cleaner measure."
+      },
+      "growth": {
+        "bars": [
+          { "quarter": "Q4", "fy": "FY25", "yoy": 13.6 },
+          { "quarter": "Q1", "fy": "FY26", "yoy": 16.6 },
+          { "quarter": "Q2", "fy": "FY26", "yoy": 19.6 },
+          { "quarter": "Q3", "fy": "FY26", "yoy": 12.1 }
+        ],
+        "verdictLabel": "Slower in Q3",
+        "verdict": "Sales growth eased to {{q.yoy.4|1}}% from {{q.yoy.3|1}}% a quarter earlier. Part of the swing is timing: Prime Day moved into the June quarter this year.",
+        "watch": "Next is the December quarter. Amazon guides net sales of ${{n.GUIDE_REV_LOW|1}}B to ${{n.GUIDE_REV_HIGH|1}}B, or about {{c.gLow|0}}% to {{c.gHigh|0}}% growth against {{q.rev.1|money}} a year ago, so growth is expected to pick up slightly from Q3."
+      },
+      "estimates": [
+        { "label": "EPS (earnings per share)", "unit": "$", "actual": 1.89, "estimate": 1.96 }
+      ],
+      "good": [
+        { "title": "AWS sped up and its backlog more than doubled", "detail": "${{reg.2.value|1}}B, +{{reg.2.yoy|0}}%, with a {{c.awsMargin|1}}% margin", "meaning": "AWS is {{reg.2.share|0}}% of Amazon’s sales but {{c.awsProfitShare|0}}% of its operating profit. Its backlog of signed contracts reached ${{n.BACKLOG}}B, up from ${{n.BACKLOG_PREV}}B at the end of 2025, with about 6.1 years left on average. Management says AWS growth should be above 40% in both 2027 and 2028." },
+        { "title": "Retail profit rose faster than sales", "detail": "North America margin 7.7%, up from 4.5%", "meaning": "North America operating income rose to $8.7B from $4.8B, and International to $1.6B from $1.2B. Management expects the cost to serve each unit to fall for a fourth year in a row." },
+        { "title": "Seller fees and subscriptions kept growing", "detail": "${{prod.1.value|1}}B (+{{prod.1.yoy|1}}%) and ${{prod.4.value|1}}B (+{{prod.4.yoy|1}}%)", "meaning": "These are fees from sellers who use Amazon’s marketplace and delivery, and Prime and other memberships. Both build on the customers the stores already have." }
+      ],
+      "watch": [
+        { "title": "Free cash flow is deeply negative", "detail": "−$42.4B over 12 months, as Amazon reports it · Q3 capital spending ${{n.CAPEX_Q3|1}}B", "meaning": "Amazon spent {{c.capexShare|1}}% of its quarterly sales on equipment, mostly AI data centers. It guides about $220B of capital spending for 2026 and says 2027 will be meaningfully higher." },
+        { "title": "Profit is flattered by investment gains", "detail": "Net income {{niLtm|money}} vs operating income {{opLtm|money}} over 12 months", "meaning": "About ${{ot.anthropicGains.amountB|1}}B of that profit is other income, mostly gains on Amazon’s Anthropic stake. These gains do not repeat and can reverse. Earnings per share of $1.89 came in below the $1.96 analysts expected, and the shares fell about 7% the next day." },
+        { "title": "Debt has nearly tripled", "detail": "Long-term debt ${{n.DEBT_LT|1}}B, up from ${{n.DEBT_LT_PREV|1}}B at the end of 2025", "meaning": "Interest expense was $1.7B in Q3, about three times last year’s $0.5B. Amazon also has $159.6B of purchase obligations for property and equipment." }
+      ],
+      "source": "Sources: Amazon Q3 2026 earnings release (Form 8-K, Oct 29, 2026) and earnings call, as reported by Yahoo Finance (GuruFocus); a third-party SEC filing analysis (sec-api.io) for Q3 2026 10-Q figures such as capital spending, backlog, debt and obligations; 24/7 Wall St for the EPS estimate and the share price move; Amazon’s Q4 2025 release for the Q4 2025 operating income. Year-ago figures are from Amazon’s earlier releases. Q2 2026 AWS revenue is calculated by Scope from the reported $3.8B sequential increase. The Q1 2026 AWS figure is from a press summary (to confirm)."
+    },
+    "signalsToWatch": {
+      "title": "Next report: growth has to land inside the guided {{c.gLow|0}}% to {{c.gHigh|0}}%, and the operating margin has to hold near {{c.mLow|0}}% to {{c.mHigh|0}}%",
+      "lead": "Three numbers will show whether Amazon’s December quarter is good or not. Each one shows where last quarter, a year ago and Amazon’s own guidance sit, and what counts as strong or weak.",
+      "next": {
+        "date": "Early February 2027 (tentative)",
+        "note": "Q4 2026, the December quarter and Amazon’s biggest quarter of the year. Amazon reported its December quarter on Feb 5 last year, but has not confirmed this year’s date."
+      },
+      "signals": [
+        {
+          "name": "Revenue growth",
+          "question": "Does growth land in the guided {{c.gLow|0}}% to {{c.gHigh|0}}% range against last year’s {{q.rev.1|money}} December quarter?",
+          "guidance": "Net sales of ${{n.GUIDE_REV_LOW|1}}B to ${{n.GUIDE_REV_HIGH|1}}B, or about {{c.gLow|0}}% to {{c.gHigh|0}}% growth",
+          "format": "signedPercent",
+          "range": [5, 25],
+          "weakBelow": 12,
+          "strongFrom": 16,
+          "yearAgo": "{{q.yoy.1|1}}",
+          "lastQuarter": "{{q.yoy.4|1}}"
+        },
+        {
+          "name": "Operating margin",
+          "question": "Does the margin stay in the guided range even though most Amazon Leo satellite costs are expensed in Q4?",
+          "guidance": "Operating income of ${{n.GUIDE_OI_LOW|1}}B to ${{n.GUIDE_OI_HIGH|1}}B, about {{c.mLow|1}}% to {{c.mHigh|1}}% of guided sales, calculated by Scope",
+          "format": "percent",
+          "range": [8, 16],
+          "weakBelow": 12,
+          "strongFrom": 13.5,
+          "yearAgo": "{{q.opm.1|1}}",
+          "lastQuarter": "{{q.opm.4|1}}"
+        },
+        {
+          "name": "AWS revenue growth",
+          "question": "Does AWS growth move toward the 40% that management expects for 2027?",
+          "guidance": "No quarterly forecast. Management projects growth above 40% in both 2027 and 2028",
+          "format": "signedPercent",
+          "range": [20, 50],
+          "weakBelow": 36,
+          "strongFrom": 40,
+          "yearAgo": 24,
+          "lastQuarter": "{{reg.2.yoy|1}}"
+        }
+      ],
+      "source": "Sources: Amazon Q3 2026 earnings release and call (Oct 29, 2026) for the guidance and management comments; Amazon’s Q4 2025 release (Feb 5, 2026) for the year-ago AWS growth (+24%). The operating margin guide is calculated by Scope: ${{n.GUIDE_OI_LOW|1}}B ÷ ${{n.GUIDE_REV_LOW|1}}B and ${{n.GUIDE_OI_HIGH|1}}B ÷ ${{n.GUIDE_REV_HIGH|1}}B. The next report date is tentative. Red and green zones are Scope’s own thresholds and are not a forecast."
+    },
+    "whereMoneyComes": {
+      "title": "A third of sales come from online stores, but AWS earns almost two thirds of the profit",
+      "lead": "{{q.rev.4|money}} of revenue in {{dates.qName}} (quarter ended {{dates.qEnd}}), split by what Amazon sells, by profit and by segment. Scope uses the latest quarter here because the annual breakdown for {{fy.last}} is not loaded yet.",
+      "labels": ["From {{dates.qName}} results"],
+      "periodLabel": "{{dates.qName}}",
+      "comparedWith": "Q3 2025",
+      "donutHowToRead": "Each slice is what Amazon sells, sized by its share of sales. Hover or tap a slice or a row to see its dollars. The pill shows growth versus Q3 2025. Online stores and advertising were held back by Prime Day moving into the June quarter.",
+      "profit": {
+        "title": "AWS is {{reg.2.share|0}}% of sales but {{c.awsProfitShare|0}}% of operating profit",
+        "explain": "Operating profit is revenue minus the costs of that business. Amazon keeps ${{c.awsMargin|2}} of every $100 of AWS sales, but only ${{c.storeMargin|2}} of every $100 in its two store segments (North America and International), where it sells goods and runs delivery. The segments add up to Amazon’s ${{n.OI_Q3|1}}B of operating income.",
+        "revenueTotal": "{{q.rev.4|money}}",
+        "profitTotal": "${{n.OI_Q3|1}}B",
+        "groupNames": { "a": "Store segments", "b": "AWS" },
+        "profitLabel": "operating profit",
+        "revenueShareA": "{{c.storeRevShare|1}}",
+        "revenueShareB": "{{reg.2.share|1}}",
+        "profitShareA": "{{c.storeProfitShare|1}}",
+        "profitShareB": "{{c.awsProfitShare|1}}",
+        "marginA": "{{c.storeMargin|1}}%",
+        "marginB": "{{c.awsMargin|1}}%",
+        "historyTitleB": "AWS share of Amazon’s sales",
+        "historyB": [
+          { "year": "Q3 ’25", "share": "{{c.awsPrior|1}}" },
+          { "year": "Q3 ’26", "share": "{{reg.2.share|1}}" }
+        ]
+      },
+      "regions": {
+        "title": "North America is {{reg.0.share|0}}% of sales, and AWS has grown from {{c.awsPrior|0}}% to {{reg.2.share|0}}% of sales in a year",
+        "lead": "Amazon reports three segments instead of regions: North America and International (its stores and related services) and AWS, which sells to customers worldwide. {{dates.qName}} sales by segment, and how each changed versus Q3 2025.",
+        "focus": {
+          "name": "AWS",
+          "value": "{{reg.2.value|2}}",
+          "yoy": "{{reg.2.yoy|1}}",
+          "historyTitle": "Share of Amazon’s sales",
+          "history": [
+            { "year": "Q3 ’25", "share": "{{c.awsPrior|1}}" },
+            { "year": "Q3 ’26", "share": "{{reg.2.share|1}}" }
+          ],
+          "note": "AWS sells to customers around the world, so it is not a region. This table does not split AWS sales by country. North America and International grew {{reg.0.yoy|1}}% and {{reg.1.yoy|1}}% as Prime Day moved out of the quarter."
+        },
+        "howToRead": "Each box’s area is the segment’s share of {{dates.qName}} sales. The pill shows growth versus Q3 2025. Every segment grew."
+      },
+      "source": "Source: Amazon Q3 2026 earnings release (quarter ended Sep 30, 2026): net sales by groups of similar products and services, and segment results. Q3 2025 figures are from the same release. Shares and growth rates are calculated by Scope and rounded to one decimal, so a total can differ from 100% by 0.1. Advertising growth is +10.9% as reported; press summaries of the call cite +12%, which may exclude currency effects (to confirm)."
+    },
+    "financialHighlights": {
+      "title": "Sales are up {{a.revUp}}% since {{fy.first}} and operating profit is {{a.opUp}}% higher, but free cash flow is only {{a.fcfLast|money}} because spending on equipment more than doubled",
+      "lead": "The year ended {{fy.endDate}} ({{fy.last}}) compared with {{fy.prev}} and the four years before it.",
+      "notes": {
+        "Revenue": "Total sales for the year. Up {{a.revUp}}% since {{fy.first}}, and up {{a.revG.3|1}}% in {{fy.last}}, the fastest of the last four years.",
+        "Net income": "Final profit after all costs and tax: {{a.niLast|money}}, up from $59.2B in {{fy.prev}}. It includes gains on Amazon’s Anthropic stake (at least $9.5B before tax in Q3 2025), so operating income ($80.0B, up from $68.6B) is the cleaner measure. FY22 was a loss of $2.7B.",
+        "Earnings per share": "Diluted profit per share, up from $5.53. Diluted shares rose from 10.30B to 10.83B in four years, and Amazon has bought back no shares since FY22.",
+        "Free cash flow": "Operating cash flow ({{a.ocfLast|money}}) minus spending on equipment and buildings ({{a.capexLast|money}}). It was negative in FY21 and FY22, and over the last 12 months it fell to {{fcfRep|money}} as capital spending kept rising.",
+        "Operating margin": "Amazon keeps about ${{a.opMarginLast|0}} of every $100 sold after running the business, before tax, up from ${{a.opMarginFirst|0}} in {{fy.first}}.",
+        "Net margin": "Amazon keeps ${{a.niLast / a.revLast * 100|1}} of every $100 sold as final profit."
+      },
+      "source": "Source: Amazon Form 10-K for {{fy.last}} (year ended {{fy.endDate}}), income statement and cash flow statement. Free cash flow is calculated by Scope as operating cash flow minus capital spending (purchases of property and equipment, before proceeds from sales and incentives)."
+    },
+    "valuation": {
+      "title": "Scope does not show a fair value for Amazon, because AI spending has pushed free cash flow below zero",
+      "lead": "Is the share price high or low compared with its own history and with what analysts expect? Without a cash flow model, these are the two reference points we can show.",
+      "labels": ["Market data as of {{priceDate}}", "Analyst view"],
+      "noFair": {
+        "title": "Why there is no fair value for Amazon",
+        "text": "Scope’s fair value model starts from the last 12 months of free cash flow. For Amazon that number is {{fcfUnder|money}}, because it spent ${{n.CAPEX_LTM|1}}B on equipment and buildings while operations brought in ${{n.OCF_LTM|1}}B of cash. A model that starts below zero gives a negative value per share in every case, which says nothing about what Amazon is worth. The spending is meant to serve AWS contracts, whose backlog is ${{n.BACKLOG}}B. Whether it earns a return is the real question, and one year of cash flow cannot answer it.",
+        "points": [
+          { "label": "Free cash flow, 12 months", "value": "{{fcfUnder|money}}", "note": "Amazon itself reports −$42.4B, after proceeds and incentives" },
+          { "label": "Capital spending guide, 2026", "value": "About $220B", "note": "Management says 2027 will be meaningfully higher" },
+          { "label": "AWS backlog", "value": "${{n.BACKLOG}}B", "note": "Up from ${{n.BACKLOG_PREV}}B at the end of 2025" }
+        ]
+      },
+      "field": {
+        "max": 450,
+        "title": "Where today’s price sits against analyst targets",
+        "hideRows": ["Own P/E history"],
+        "howToRead": "The bar is the range of analyst price targets and the dot is their average. The dashed line is today’s price: where it sits to the left of the dot, the price is below the average target. Targets are opinions, usually for 12 months ahead, and are not Scope’s estimate."
+      },
+      "history": {
+        "title": "Amazon’s P/E of {{pe|1}}× looks low against its own average of {{peAvgAbout}}×, but without Anthropic gains it is about {{peEx|0}}×",
+        "exName": "P/E without investment gains (Scope estimate)",
+        "peHowToRead": "P/E is the price you pay for each $1 of yearly profit. The blue bar is now, and the dashed line is the 5-year average, taken at fiscal year ends. Years with a loss have no P/E and are left out. Now is low partly because profit includes about ${{ot.anthropicGains.amountB|1}}B of other income in the last 12 months, mostly gains on Amazon’s Anthropic stake.",
+        "extraMultiples": [
+          { "name": "EV/EBITDA", "now": 11.4, "avg": 20.2 }
+        ],
+        "multiplesHowToRead": "Each bar shows how far Amazon’s multiple is above or below its own 5-year average, taken at fiscal year ends. A full bar means 50% or more away from it. The second row removes about ${{ot.anthropicGains.amountB|1}}B of other income, taxed at the 22.3% rate of the last 12 months, so it is an estimate, not a reported figure. EV/EBITDA adds back depreciation, which is very large for Amazon."
+      },
+      "source": "Sources: share price ${{price|2}} ({{priceDate}} close), the P/E and EV/EBITDA averages, and analyst targets (low ${{val.targetLow}}, high ${{val.targetHigh}}, average ${{val.targetAvg}}) from Financial Modeling Prep. Other providers show a different range: a Nov 2026 summary of 60 analysts gives $230 to $405 with an average of $332 (Stocktwits, citing Koyfin). Free cash flow, capital spending and other income are from Amazon’s Q3 2026 earnings release and 10-Q (as summarised by sec-api.io). P/E without gains is calculated by Scope: last-12-month net income of {{niLtm|money}} minus ${{ot.anthropicGains.amountB|1}}B of other income taxed at 22.3%, divided by about 10.9B shares. Scope shows no fair value for Amazon. Analyst targets are opinions, not advice."
+    },
+    "profitHistory": {
+      "title": "Sales grew {{a.revCagr|1}}% a year and operating profit {{a.opCagr|1}}% a year, as the operating margin more than doubled from {{a.opMarginFirst|1}}% to {{a.opMarginLast|1}}%",
+      "lead": "Five years of results, {{fy.first}} to {{fy.last}}: how fast {{co.short}} grew, how much profit it keeps from each sale, and how well it uses its money.",
+      "growth": {
+        "title": "Steady growth of 9% to 12% a year, with profit swinging much more than sales",
+        "note": "Sales grew {{a.revG.0|1}}% in {{fy.list.1}}, {{a.revG.1|1}}% in {{fy.list.2}}, {{a.revG.2|1}}% in {{fy.list.3}} and {{a.revG.3|1}}% in {{fy.list.4}}, then {{ttmGrowth|1}}% over the last 12 months. Operating income fell to $12.2B in FY22 (a {{a.opMarginLow|1}}% margin), then rose to $36.9B, $68.6B and $80.0B. Net income was a $2.7B loss in FY22. Free cash flow was negative in FY21 and FY22, peaked at $32.9B in FY24 and fell to {{a.fcfLast|money}} in FY25 as capital spending rose from $52.7B in FY23 to {{a.capexLast|money}}."
+      },
+      "margins": {
+        "title": "Gross margin is up 8.3 points since {{fy.first}}, and operating margin {{a.opMarginChangeAbs|1}} points",
+        "howToRead": "Each line is one margin over five years, with the ring on {{fy.last}}. The pill is the change in percentage points since {{fy.first}}. Net margin ({{a.niLast / a.revLast * 100|1}}% in {{fy.last}}) includes gains on Amazon’s Anthropic stake, so operating margin is the cleaner measure."
+      },
+      "returns": {
+        "title": "Amazon earns more on its money than the money costs, though returns dipped in FY25 as the balance sheet grew",
+        "note": "ROIC is operating profit after tax divided by average shareholders’ equity plus debt. Cost of capital (8%) is Scope’s own assumption, the same as in the other company pages. ROIC was 19.8% in {{fy.prev}} and {{profit.roic|1}}% in {{fy.last}} as equity and debt grew faster than profit. ROE is about 22%. The balance sheet grew again in 2026: long-term debt rose to ${{n.DEBT_LT|1}}B and equity to $613.6B by Sep 30, so ROIC is likely to fall further."
+      },
+      "source": "Source: Amazon Form 10-K for {{fy.first}} to {{fy.last}} (income statement, balance sheet and cash flow statement). Fiscal years end on Dec 31. Margins, growth rates, free cash flow and returns are calculated by Scope."
+    },
+    "cashAndReturns": {
+      "title": "Amazon pays no dividend and has not bought back shares since 2022, and it now borrows to fund AI spending",
+      "lead": "How much cash Amazon makes, how much it gives back through buybacks and dividends, and whether it still holds more cash than debt.",
+      "returned": {
+        "title": "In five years Amazon returned {{cash.returned5|money}}, all of it a FY22 buyback, and earned {{cash.fcf5y|money}} of free cash flow",
+        "howToRead": "Each year has two bars: the free cash flow Amazon earned and what it paid out as dividends and buybacks. The pill is payout as a share of free cash flow, and turns dark blue above 100%. Amazon paid out nothing in four of the five years, and free cash flow was negative in two of them.",
+        "fcfNote": "Free cash flow is cash from operations ({{a.ocfLast|money}} in {{fy.last}}) minus spending on equipment and buildings ({{a.capexLast|money}}), which leaves {{a.fcfLast|money}}. Over the last 12 months it was {{fcfRep|money}}."
+      },
+      "how": {
+        "title": "Nothing is paid out, so the share count rises slowly instead of falling",
+        "stats": [
+          { "label": "Returned in {{fy.last}}", "value": "$0", "note": "No dividends and no buybacks" },
+          { "label": "Dividend per share", "value": "None", "note": "Amazon pays no dividend, per its filings" },
+          { "label": "Dividend yield", "value": "0%", "note": "No cash comes back as dividends" },
+          { "label": "Payout ratio", "value": "0%", "note": "of net income" }
+        ]
+      },
+      "cushion": {
+        "title": "Amazon held {{bal.netCashFy|money}} more cash than debt at the end of 2025, but now owes about ${{c.netDebtQ3|0}}B more than it holds",
+        "currentRatioNote": "A ratio near 1 is common for Amazon: customers pay before many suppliers do. On Sep 30, 2026 current assets were $255.1B against $258.0B of current liabilities, a ratio of 0.99.",
+        "howToRead": "Net cash is cash and short-term investments minus interest-bearing debt. The charts use year-end balance sheets ({{fy.last}}: {{fy.endDate}}), which do not yet show the 2026 borrowing. On Sep 30, 2026 Amazon had ${{n.CASH_Q3|1}}B of cash and marketable securities and ${{n.DEBT_Q3|1}}B of debt, so net debt was about ${{c.netDebtQ3|1}}B. Leases are not counted: operating leases were $100.3B and finance leases $14.5B."
+      },
+      "source": "Sources: Amazon Form 10-K for {{fy.first}} to {{fy.last}} (cash flow statement and balance sheet; {{fy.last}} as of {{fy.endDate}}); Amazon Q3 2026 earnings release (balance sheet at Sep 30, 2026) and a third-party SEC filing analysis (sec-api.io) for debt, leases and the dividend and buyback history. Buybacks are the cash paid in the year. Debt is short-term plus long-term debt, without leases; at Sep 30, 2026 Scope uses the ${{n.DEBT_Q3|1}}B total carrying value of debt. Free cash flow is calculated by Scope."
+    },
+    "strengthsRisks": {
+      "title": "Amazon’s strengths are broad and AWS is accelerating, but spending is outrunning cash flow, debt is rising and a new FTC lawsuit adds legal risk",
+      "strengths": [
+        { "icon": "ti-shield-check", "name": "Competitive advantage", "finding": "A huge delivery network, a marketplace full of sellers and the largest cloud business all build on each other.", "evidence": [{ "value": "${{n.BACKLOG}}B", "label": "AWS backlog of signed contracts, up from ${{n.BACKLOG_PREV}}B at the end of 2025" }, { "value": "+12%", "label": "growth in paid units sold in Q3 2026" }], "why": "Scale keeps the cost of each item and each computing task falling, and gives customers few reasons to leave." },
+        { "icon": "ti-cloud", "name": "AWS growth", "finding": "AWS is the biggest cloud and is growing faster again.", "evidence": [{ "value": "+{{reg.2.yoy|1}}%", "label": "AWS revenue growth in {{dates.qName}}, to ${{reg.2.value|1}}B" }, { "value": "{{c.awsMargin|1}}%", "label": "AWS operating margin in {{dates.qName}}, up from 34.6%" }], "why": "AWS made {{c.awsProfitShare|0}}% of Amazon’s operating income on {{reg.2.share|0}}% of its sales." },
+        { "icon": "ti-chart-bar", "name": "Improving profitability", "finding": "Amazon keeps more of each dollar than it did a few years ago.", "evidence": [{ "value": "{{q.opm.4|1}}%", "label": "operating margin in {{dates.qName}}, a record" }, { "value": "{{a.opMarginLast|1}}%", "label": "operating margin in {{fy.last}}, up from {{a.opMarginLow|1}}% in {{a.opMarginLowYear}}" }], "why": "More profit left to reinvest." },
+        { "icon": "ti-rocket", "name": "Growth", "finding": "Sales are growing faster at $800B a year than they did at $640B.", "evidence": [{ "value": "{{ttmGrowth|signed}}", "label": "revenue growth, last 12 months" }, { "value": "${{n.GUIDE_REV_LOW|0}}B to ${{n.GUIDE_REV_HIGH|0}}B", "label": "net sales guided for Q4 2026, about {{c.gLow|0}}% to {{c.gHigh|0}}% growth" }], "why": "Fast growth at this scale is rare." },
+        { "icon": "ti-refresh", "name": "Recurring revenue", "finding": "Memberships and seller fees bring repeat income, and AWS contracts last for years.", "evidence": [{ "value": "${{prod.4.value|1}}B", "label": "subscription revenue in {{dates.qName}}, up {{prod.4.yoy|1}}%" }, { "value": "6.1 years", "label": "average time left on the AWS backlog" }], "why": "Steadier income than one-off sales." },
+        { "icon": "ti-coin", "name": "Financial capacity", "finding": "Operations produce a large amount of cash, and Amazon has raised debt in 2026 to fund the rest of its build-out.", "evidence": [{ "value": "${{n.OCF_LTM|1}}B", "label": "operating cash flow, last 12 months, up 29%" }, { "value": "${{n.CASH_Q3|1}}B", "label": "cash and marketable securities on Sep 30, 2026" }], "why": "Amazon can pay for part of its AI spending from its own cash flow, but not all of it." }
+      ],
+      "risks": [
+        { "icon": "ti-cash", "name": "Spending and cash", "level": 3, "finding": "Capital spending is far above the cash Amazon earns.", "evidence": [{ "value": "−$42.4B", "label": "free cash flow in the last 12 months, as Amazon reports it (Scope’s figure: {{fcfRep|money}})" }, { "value": "About $220B", "label": "capital spending guided for 2026, with meaningfully more in 2027" }], "why": "Spending was ${{n.CAPEX_Q3|1}}B in Q3 alone, {{c.capexShare|1}}% of sales. If AI demand slows, the equipment is hard to repurpose. Purchase obligations for property and equipment were $159.6B on Sep 30, 2026." },
+        { "icon": "ti-gavel", "name": "Regulation and lawsuits", "level": 3, "finding": "US regulators are suing Amazon over how it runs its ad auctions, and other antitrust cases are still open.", "evidence": [{ "value": "Aug 31, 2026", "label": "the FTC and 22 states sued over a hidden surcharge in sponsored-ads auctions, saying Amazon took tens of billions of dollars from advertisers" }, { "value": "$2.5B", "label": "paid in 2025 to settle the FTC’s Prime case" }], "why": "Private class actions in the UK, the US and Canada claim billions of dollars, and other antitrust cases are pending. Amazon’s response to the new suit is not in our sources." },
+        { "icon": "ti-building-bank", "name": "Debt and funding", "level": 2, "finding": "Amazon now borrows heavily to pay for the build-out.", "evidence": [{ "value": "${{n.DEBT_LT|1}}B", "label": "long-term debt on Sep 30, 2026, up from ${{n.DEBT_LT_PREV|1}}B at the end of 2025" }, { "value": "$1.7B", "label": "interest expense in Q3 2026, about three times the $0.5B of a year earlier" }], "why": "Net debt was about ${{c.netDebtQ3|0}}B on Sep 30, 2026, against net cash of {{bal.netCashFy|money}} at the end of 2025. Interest costs will keep rising if borrowing continues." },
+        { "icon": "ti-trending-up", "name": "Investment gains", "level": 2, "finding": "Reported profit depends on the value of Amazon’s stake in Anthropic.", "evidence": [{ "value": "${{ot.anthropicGains.amountB|1}}B", "label": "other income in the last 12 months, mostly gains on Anthropic" }, { "value": "$0.04B", "label": "upward adjustments to private investments in Q3 2026, against $62.9B over the first nine months" }], "why": "These gains do not repeat and can reverse. Net income was {{niLtm|money}} in the last 12 months against operating income of {{opLtm|money}}. Scope looks at operating income for this reason." },
+        { "icon": "ti-swords", "name": "Cloud competition and AI demand", "level": 2, "finding": "Rivals are growing faster in cloud, and Amazon does not say how much of its backlog comes from AI labs.", "evidence": [{ "value": "+103%", "label": "Google Cloud growth in Q3 2026, against +48% for Azure and +{{reg.2.yoy|0}}% for AWS" }, { "value": "44%", "label": "AWS share of the big three’s cloud revenue over 12 months, down from 48% a year earlier" }], "why": "AWS is still the largest at ${{reg.2.value|1}}B a quarter, but it is losing share to Microsoft and Google. Amazon does not break out how much of its ${{n.BACKLOG}}B backlog comes from AI labs such as Anthropic or OpenAI." },
+        { "icon": "ti-truck-delivery", "name": "Retail costs, tariffs and Leo", "level": 1, "finding": "Shipping costs, tariffs and the Amazon Leo satellite project squeeze the retail side.", "evidence": [{ "value": "+11%", "label": "growth in shipping costs in Q3 2026, against 12% growth in units" }, { "value": "8 times", "label": "tariffs are named in the first 19 risk factors of the FY25 annual report, up from 2 the year before" }], "why": "Amazon expects higher fuel and line-haul costs in Q4. Commercial service for Amazon Leo is delayed, and most Leo costs will be expensed in Q4." }
+      ],
+      "source": "Sources: Amazon Q3 2026 earnings release and call (Oct 29, 2026) as reported by Yahoo Finance; a third-party SEC filing analysis of the Q3 2026 Form 10-Q (sec-api.io) for obligations, debt, backlog and legal items; the FTC press release of Aug 31, 2026; press summaries of the Q3 2026 reports of AWS, Azure and Google Cloud for the cloud comparison. All risk ratings are Scope’s own."
+    },
+    "moatEcosystem": {
+      "title": "Amazon’s moat is wide because its scale lowers costs for shoppers, sellers and cloud customers, and the main threats are regulators and cloud rivals",
+      "lead": "Why rivals struggle to take Amazon’s customers, how the loop keeps them buying, and who Amazon depends on in return.",
+      "moatHowToRead": "Each source is scored from 0 to 10. Strong is 8 to 10, Moderate 5 to 7, Weak 0 to 4. The moat score is a weighted average, and the weights are Scope’s own judgement for an {{co.kind}} company. The scores are ratings, not measured figures.",
+      "sources": [
+        { "name": "Cost advantage", "score": 9, "weight": 25, "test": "Can Amazon make or deliver things cheaper than rivals?", "answer": "Yes. Its delivery network and data centers are built at a scale few can match, and Amazon says the cost to serve each unit should fall for a fourth year in a row.", "evidence": { "value": "+11%", "label": "growth in shipping costs in Q3 2026, against 12% growth in units" }, "wear": "Fuel, line-haul costs and tariffs are rising, and the AI build-out is expensive.", "trend": "stable" },
+        { "name": "Network effects", "score": 8, "weight": 25, "test": "Does the product get better as more people join?", "answer": "Yes. More shoppers attract more sellers, and more sellers give shoppers more choice and faster delivery.", "evidence": { "value": "${{prod.1.value|1}}B", "label": "seller services revenue in {{dates.qName}}, up {{prod.1.yoy|1}}%" }, "wear": "Regulators are challenging how Amazon treats advertisers, and its marketplace rules are under review.", "trend": "eroding" },
+        { "name": "Switching costs", "score": 7, "weight": 20, "test": "Would a customer lose something by leaving?", "answer": "Partly. AWS customers run code, data and contracts on it, but shoppers can leave Prime at any time.", "evidence": { "value": "6.1 years", "label": "average time left on the contracts in the AWS backlog" }, "wear": "Google Cloud and Azure are growing faster than AWS.", "trend": "stable" },
+        { "name": "Brand power", "score": 7, "weight": 15, "test": "Can Amazon charge more because of its name?", "answer": "Partly. Prime and the Amazon name bring shoppers back, but comparing prices is easy.", "evidence": { "value": "+12%", "label": "growth in paid units in Q3 2026" }, "wear": "Lower-priced rivals pull on price-sensitive shoppers.", "trend": "stable" },
+        { "name": "Intangible assets", "score": 7, "weight": 15, "test": "Does Amazon own things rivals cannot copy?", "answer": "Partly. Its own chips, cloud software and delivery know-how are hard to copy, but AI models are built by others too.", "evidence": { "value": "Nearly 17×", "label": "growth in AI token volume through Amazon’s Bedrock service in a year" }, "wear": "AI changes fast, so today’s lead has to be earned again each cycle.", "trend": "stable" }
+      ],
+      "notCounted": { "name": "Efficient scale", "text": "Not counted. Online retail and cloud are huge markets with strong rivals, so market size alone does not protect Amazon." },
+      "narrowing": "Court cases over advertising and seller practices could change how Amazon runs its marketplace, and faster-growing cloud rivals could narrow AWS’s lead.",
+      "loop": {
+        "title": "Why one customer keeps buying",
+        "steps": [
+          { "title": "Join Prime", "text": "Fast delivery and Prime Video bring a shopper in. Subscription revenue was ${{prod.4.value|1}}B in {{dates.qName}}." },
+          { "title": "Shop more", "text": "Delivery speed and a huge choice bring more purchases. Paid units grew 12% in {{dates.qName}}." },
+          { "title": "Sellers follow the shoppers", "text": "More sellers list on Amazon, and seller services brought in ${{prod.1.value|1}}B in {{dates.qName}}." },
+          { "title": "Scale cuts cost", "text": "More volume spreads the cost of warehouses and delivery, and the cash helps fund AWS and new projects." },
+          { "title": "Better service brings them back", "text": "Lower cost per unit and faster delivery keep the shopper inside Prime." }
+        ],
+        "note": "This is a loop that can happen, not a result that is guaranteed."
+      },
+      "reliance": {
+        "rows": [
+          { "group": "Suppliers", "level": 3, "who": "Chip makers, server and networking suppliers, power providers and carriers", "gives": "Chips, equipment, electricity and transport capacity", "gets": "Very large, steady orders", "note": "Amazon has $159.6B of purchase obligations for property and equipment. Few suppliers of AI chips and power can be swapped quickly, though Amazon designs its own Trainium chips." },
+          { "group": "Sellers", "level": 2, "who": "Small and large businesses selling through Amazon", "gives": "Most of the products on the site, and fees", "gets": "Access to shoppers, delivery and ads", "note": "Seller services were ${{prod.1.value|1}}B in {{dates.qName}}. Sellers can also sell elsewhere, but Amazon’s shoppers are hard to replace." },
+          { "group": "AI customers and partners", "level": 2, "who": "AI labs, enterprises and governments, including Anthropic", "gives": "Money and large multi-year contracts", "gets": "Computing power and AI services", "note": "The ${{n.BACKLOG}}B backlog is not broken down by customer. Anthropic is also a stake Amazon holds, which has fed its reported profit." },
+          { "group": "Competitors", "level": 2, "who": "Walmart, Microsoft, Google and other online marketplaces", "gives": "Pressure on price, speed and features", "gets": "A rival to beat", "note": "AWS competes mainly with Azure and Google Cloud, which grew faster than AWS in {{dates.qName}} (+48% and +103%, against +{{reg.2.yoy|0}}%).", "rival": true },
+          { "group": "Advertisers", "level": 1, "who": "Brands and sellers", "gives": "Ad payments, ${{prod.3.value|1}}B in {{dates.qName}}", "gets": "Access to shoppers close to the moment they buy", "note": "Advertisers have other places to spend, but few reach shoppers so near a purchase. The FTC alleges that Amazon added hidden surcharges to its ad auctions." },
+          { "group": "Shoppers", "level": 1, "who": "Consumers and Prime members", "gives": "Money and repeat purchases", "gets": "Delivery, choice and memberships", "note": "Spread across a very large base, so no single shopper matters much, but a loss of trust would." }
+        ]
+      },
+      "source": "Sources: Amazon Q3 2026 earnings release and call (Oct 29, 2026), a third-party SEC filing analysis of the Q3 2026 Form 10-Q (sec-api.io), the FTC press release of Aug 31, 2026, and press summaries of the Q3 2026 cloud results. Scores, weights and reliance ratings are Scope’s own judgement, not measured figures."
+    },
+    "competitors": {
+      "title": "Amazon has by far the most sales of the four, but the lowest margin and the only negative free cash flow",
+      "lead": "Who Amazon competes with, how it compares with Microsoft and Alphabet on the same basis, and where AWS stands against Azure and Google Cloud.",
+      "overviewIntro": "Rivals split by how they compete for Amazon’s customers.",
+      "shares": {
+        "title": "Cloud revenue of the three big clouds, {{dates.qName}}, share of the combined total",
+        "memberNoun": "clouds",
+        "measureLabel": "share of the three clouds’ revenue",
+        "items": [
+          { "name": "AWS (Amazon)", "value": 41.9, "self": true },
+          { "name": "Azure (Microsoft)", "value": 30.2 },
+          { "name": "Google Cloud", "value": 28.0 }
+        ],
+        "note": "Share of the combined revenue of these three only, from press summaries of their Q3 2026 reports ($46.0B, $33.2B and $30.7B). It is not a market share: the segments are defined differently, and Oracle and other clouds are left out. AWS grew {{reg.2.yoy|0}}%, against 48% for Azure and 103% for Google Cloud. Over the last 12 months AWS had 44% of the three’s combined revenue, down from 48% a year earlier."
+      },
+      "companies": [
+        { "peer": "AMZN", "id": "amzn", "kind": "self", "desc": "Online stores, marketplace, ads, Prime and AWS cloud" },
+        { "peer": "MSFT", "id": "msft", "kind": "direct", "desc": "Azure cloud, AI assistants and business software" },
+        { "peer": "GOOGL", "id": "goog", "kind": "direct", "desc": "Google Cloud, Search and YouTube ads" },
+        { "id": "wmt", "name": "Walmart", "ticker": "WMT", "kind": "direct", "desc": "Store chain with a growing online business", "chartNote": "Not in the charts: its figures were not loaded into Scope’s data yet." },
+        { "peer": "META", "id": "meta", "kind": "indirect", "desc": "Social media ads that compete for advertisers’ budgets" },
+        { "id": "nvda", "name": "NVIDIA", "ticker": "NVDA", "kind": "indirect", "desc": "Sells the AI chips Amazon buys, while Amazon builds its own Trainium chips", "chartNote": "Not in the charts: it is mainly a supplier, and its fiscal year ends in January." }
+      ],
+      "compareIntro": "One card per measure, one bar per company, best first. Blue is Amazon, grey bars are Microsoft, Alphabet and Meta.",
+      "caveatTickers": ["AMZN", "MSFT", "GOOGL", "META"],
+      "caveatExtra": "Amazon’s, Alphabet’s and Meta’s balance sheets are as of Dec 31, 2025. Since then all three have borrowed heavily: by Sep 30, 2026 Amazon had about ${{c.netDebtQ3|1}}B more debt than cash (see Cash and returns), Alphabet’s debt had risen to $125.1B and Meta owed about $1.2B more than it held. Amazon, Alphabet and Meta all spent far more on equipment than Microsoft, which is why their free cash flow is low.",
+      "source": "Sources: Amazon, Microsoft, Alphabet and Meta numbers from their filings, loaded from the saved API data (Financial Modeling Prep) on the same day as the rest of this page. Cloud revenue for AWS, Azure and Google Cloud is from press summaries of their Q3 2026 reports. Growth compares with the same 12 months a year earlier. Walmart and NVIDIA are described in words because comparable figures were not loaded."
+    },
+    "sourcesMethod": {
+      "sources": [
+        { "title": "SEC filings", "topic": "Reported financials", "text": "Annual (10-K) and quarterly (10-Q) reports and event reports (8-K) for Amazon, Alphabet, Microsoft and Meta. The primary source for financial figures." },
+        { "title": "Company investor relations", "topic": "Outlook and guidance", "text": "Earnings releases, slides and call transcripts published by the company. Management’s outlook and comments come from here." },
+        { "title": "Market data providers", "topic": "Share price, market cap, estimates and price targets", "text": "Share price, market cap, fiscal-year-end multiples and analyst targets from Financial Modeling Prep. Prices are closing prices, and Scope shows the date." },
+        { "title": "News and industry data", "topic": "Industry and news context", "text": "Press summaries of the earnings call, a third-party SEC filing analysis for 10-Q details, the FTC’s own press release, and press summaries of rival cloud results. Where a figure comes only from the press, Scope says so." }
+      ],
+      "documents": [
+        { "name": "{{fy.last}} annual report", "date": "Feb 2026", "type": "10-K", "source": "SEC filings", "use": "Business, risks and annual financials" },
+        { "name": "{{dates.qName}} earnings release", "date": "{{dates.report}}", "type": "8-K", "source": "SEC filings", "use": "Headline results, sales by product group and segment, guidance, balance sheet and cash flow" },
+        { "name": "{{dates.qName}} quarterly report", "date": "Oct 2026", "type": "10-Q", "source": "SEC filings", "use": "Backlog, obligations, debt, legal proceedings and investment gains, read through a third-party analysis" },
+        { "name": "{{dates.qName}} earnings call", "date": "{{dates.report}}", "type": "Transcript", "source": "Company investor relations", "use": "Capital spending, AWS and advertising comments, kept as press summaries" },
+        { "name": "Q4 2025 earnings release", "date": "Feb 5, 2026", "type": "8-K", "source": "SEC filings", "use": "Year-ago AWS growth and operating income" },
+        { "name": "FTC and 22 states lawsuit", "date": "Aug 31, 2026", "type": "Press release", "source": "News and industry data", "use": "Allegations about the sponsored-ads auction" },
+        { "name": "Alphabet, Microsoft and Meta financials", "date": "Nov 2026", "type": "Data feed", "source": "Market data providers", "use": "Rival financials, each on its own latest 12 months" },
+        { "name": "Analyst consensus and price targets", "date": "Nov 2026", "type": "Estimates", "source": "Market data providers", "use": "Average price target and post-earnings target changes" }
+      ],
+      "valuationTitle": "How valuation is shown",
+      "valuationIntro": "Amazon has no Scope fair value, so two reference points are shown. Neither is a price forecast.",
+      "methods": [
+        { "name": "Discounted cash flow (not shown for Amazon)", "what": "Scope’s model estimates value per share from future free cash flow under three stated cases, starting from the last 12 months. It is used on the other company pages.", "limit": "It needs a positive starting cash flow. Amazon’s is {{fcfUnder|money}}, so the model gives a negative value in every case and Scope does not show one." },
+        { "name": "Historical multiples", "what": "Compares today’s P/E and EV/EBITDA with Amazon’s own average over the last fiscal year ends.", "limit": "Profit includes large gains on Anthropic, so the P/E looks lower than it is. Scope also shows a P/E without those gains, as an estimate." },
+        { "name": "Analyst price targets", "what": "Shows the range and average of published targets from analysts who follow Amazon.", "limit": "Targets are opinions, usually for 12 months ahead, and they often follow the share price. Providers show slightly different ranges." }
+      ],
+      "valuationNote": "No fair value is shown for Amazon. Past multiples and analyst targets are reference points, not a price the stock will reach.",
+      "freshness": [
+        { "dataset": "Income statement", "period": "{{dates.qName}} (ended {{dates.qEnd}})", "sourceDate": "{{dates.report}}", "updated": "{{updated}}", "status": "Verified", "limit": "GAAP basis. Annual figures use {{fy.last}} (ended {{fy.endDate}}). Last-12-month figures add the last four quarters." },
+        { "dataset": "Balance sheet", "period": "{{fy.endDate}} (annual) and Sep 30, 2026 (text)", "sourceDate": "Feb 2026 and {{dates.report}}", "updated": "{{updated}}", "status": "Verified", "limit": "Charts and the Score use the year-end snapshot. Debt changed a lot in 2026, so the Sep 30, 2026 figures are given in the text." },
+        { "dataset": "Cash flow", "period": "{{fy.last}} plus the latest quarters", "sourceDate": "{{dates.report}}", "updated": "{{updated}}", "status": "Verified", "limit": "Last-12-month free cash flow ({{fcfRep|money}}) is Scope’s calculation. Amazon reports −$42.4B after proceeds and incentives." },
+        { "dataset": "Share price and market cap", "period": "Not applicable", "sourceDate": "{{priceDate}} close", "updated": "{{updated}}", "status": "Verified", "limit": "Closing price only, and it moves every trading day." },
+        { "dataset": "Analyst estimates and targets", "period": "Next 12 months", "sourceDate": "Nov 2026", "updated": "{{updated}}", "status": "Pending", "limit": "Consensus differs between providers and changes after earnings. Scope shows the range from Financial Modeling Prep." },
+        { "dataset": "Rival financials", "period": "Each company’s latest 12 months", "sourceDate": "Oct to Nov 2026", "updated": "Nov 2026", "status": "Verified", "limit": "Each company is on its own latest 12 months and latest fiscal year-end balance sheet, so the dates differ slightly. The exact dates are in the note under the Competitors charts. Walmart and NVIDIA are not in the charts." },
+        { "dataset": "Cloud market comparison", "period": "Q3 2026 (Jul to Sep)", "sourceDate": "Oct to Nov 2026", "updated": "{{updated}}", "status": "Pending", "limit": "Azure and Google Cloud revenue come from press summaries, and the segments are defined differently." },
+        { "dataset": "Customer counts", "period": "Not applicable", "sourceDate": "Not applicable", "updated": "Not applicable", "status": "Unavailable", "limit": "Amazon does not report customer counts, so Scope shows paid unit growth, subscription revenue and AWS backlog instead." }
+      ],
+      "source": "Sources: Amazon, Alphabet, Microsoft and Meta filings and earnings materials, Financial Modeling Prep market data and press coverage of Amazon’s {{dates.qName}} call, as of {{updated}}. The score and ratings are Scope’s own methods, shown in full above."
+    },
+    "bottomLine": {
+      "title": "A powerful and fast-growing business that is spending more than it earns",
+      "scoreSummary": "Top grades for scale, growth and low concentration, held back by negative free cash flow and weak cash conversion, and flattered by gains on the Anthropic stake.",
+      "items": [
+        { "icon": "ti-briefcase", "label": "The business", "verdict": "Strong", "tone": "positive", "text": "Sales up {{ttmGrowth|0}}%, a record {{q.opm.4|1}}% operating margin, AWS growing {{reg.2.yoy|0}}% with a ${{n.BACKLOG}}B backlog, and a wide moat built on scale. The weak spot is cash: free cash flow was {{fcfRep|money}} over 12 months.", "href": "#moat", "hrefLabel": "See the moat" },
+        { "icon": "ti-tag", "label": "The price", "verdict": "Hard to judge", "tone": "caution", "text": "A P/E of {{pe|1}}× is half its 5-year average of {{peAvgAbout}}×, but it is about {{peEx|0}}× without Anthropic gains. Scope shows no fair value because free cash flow is negative. Analysts’ average target is ${{val.targetAvg}}, against a price of ${{price|0}}.", "href": "#valuation", "hrefLabel": "See the valuation" },
+        { "icon": "ti-alert-triangle", "label": "What to watch", "verdict": "Spending and debt", "tone": "caution", "text": "Capital spending is guided to about $220B in 2026 and meaningfully more in 2027, paid for partly with new debt that has nearly tripled to ${{n.DEBT_LT|1}}B. The FTC lawsuit over ad auctions is new. The next report is in early February.", "href": "#strengths-risks", "hrefLabel": "See the risks" }
+      ],
+      "note": "This is Scope’s summary of the evidence above, not a call to buy or sell. A great business can still be a poor purchase at the wrong price, and a low-looking multiple can hide how the profit was made."
+    },
+    "closing": {
+      "companies": [
+        { "name": "Alphabet", "ticker": "GOOGL", "reason": "Google Cloud grew 103% last quarter and competes with AWS, and Alphabet is also spending heavily on AI.", "href": "/company/google", "logo": "/logos/google-svgrepo-com.svg" },
+        { "name": "Microsoft", "ticker": "MSFT", "reason": "The other big cloud. Azure grew 48% last quarter.", "href": "/company/microsoft", "logo": "/logos/microsoft-svgrepo-com.svg" },
+        { "name": "NVIDIA", "ticker": "NVDA", "reason": "Sells the AI chips Amazon buys, while Amazon designs its own Trainium chips.", "href": "/company/nvidia", "logo": "/logos/nvidia-svgrepo-com.svg" }
+      ]
+    }
+  }
+}

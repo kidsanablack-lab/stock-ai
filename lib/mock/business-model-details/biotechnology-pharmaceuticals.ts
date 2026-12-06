@@ -287,7 +287,33 @@ export const biotechnologyPharmaceuticalsDetail: BusinessModelDetail = {
       },
     ],
   },
-
+moneyBridge: {
+    caption:
+      "Revenue is not profit, and profit is not cash flow. Here is how {start} of revenue becomes cash from operations.",
+    unit: "$",
+    start: 100,
+    stages: [
+      { title: "Revenue", sub: "what was sold" },
+      { title: "Operating profit", sub: "what the accounts show" },
+      { title: "Cash from operations", sub: "what is left in cash" },
+    ],
+    steps: [
+      [
+        { label: "Cost of sales and manufacturing", value: -25 },
+        { label: "Research and development", value: -25 },
+        { label: "Sales, marketing, and market access", value: -20 },
+      ],
+      [
+        { label: "Taxes paid", value: -8 },
+        { label: "Working capital movements", value: -7 },
+      ],
+    ],
+    callout:
+      "{start} of revenue left {mid} of operating profit, but only {end} of operating cash. Taxes and working capital movements can make cash differ from reported profit.",
+    note:
+      "Illustration only. The numbers are made up. This leaves out collaboration payments, one-time items, and financing, and real pharmaceutical companies differ widely by product and stage.",
+  },
+ 
   growth: {
     drivers: {
       title: "What Can Drive Growth?",
@@ -516,7 +542,7 @@ export const biotechnologyPharmaceuticalsDetail: BusinessModelDetail = {
       },
       {
         label: "Free Cash Flow",
-        fullName: "Free Cash Flow",
+        fullName: "Operating Cash Flow Less Capital Expenditures",
         text:
           "Often estimated as operating cash flow minus capital expenditures, but definitions vary. It helps assess cash remaining after investment in long-lived assets; it does not mean all remaining cash is available for shareholders or that research spending has been fully captured in capital expenditures.",
         icon: "ti-coins",

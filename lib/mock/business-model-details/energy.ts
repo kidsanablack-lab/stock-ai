@@ -251,6 +251,43 @@ export const ENERGY_DETAIL: BusinessModelDetail = {
     ],
   },
 
+  // Paste inside ENERGY_DETAIL in lib/mock/business-model-details/energy.ts,
+// right after the `moneyGoes: { ... },` block.
+// It shows at the TOP of Where the Money Goes.
+// Numbers: 100 - 55 - 15 - 8 = 22 profit. 22 + 15 - 30 = 7 free cash flow.
+// The page adds the lines up itself, so only the lines are typed here. {start}, {mid} and
+// {end} print the calculated amounts ($100, $22, $7). Do not type those numbers by hand.
+// Line names come from this file's own text: costs, depreciation ("not necessarily cash
+// payments made during the current period"), financing costs, capital expenditure, and the
+// Free Cash Flow metric (operating cash flow minus capital expenditure).
+
+  moneyBridge: {
+    caption:
+      "Revenue is not profit, and profit is not cash. Here is how {start} of revenue becomes free cash flow.",
+    unit: "$",
+    start: 100,
+    stages: [
+      { title: "Revenue", sub: "what customers pay" },
+      { title: "Profit", sub: "what the accounts show" },
+      { title: "Free cash flow", sub: "what is left in cash" },
+    ],
+    steps: [
+      [
+        { label: "Operating costs", value: -55 },
+        { label: "Depreciation and depletion", value: -15 },
+        { label: "Financing costs", value: -8 },
+      ],
+      [
+        { label: "Depreciation added back", value: 15 },
+        { label: "Capital spending", value: -30 },
+      ],
+    ],
+    callout:
+      "{start} of revenue left {mid} of profit, but only {end} of free cash flow. Capital spending is cash out the door, while depreciation is a cost that was not paid in cash this period.",
+    note:
+      "Illustration only. The numbers are made up. This leaves out taxes, working capital, asset sales, and dividends, and real energy companies differ by business.",
+  },
+  
   growth: {
     drivers: {
       title: "What Can Drive Growth?",

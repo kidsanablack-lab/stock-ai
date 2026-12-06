@@ -179,7 +179,38 @@ export const BANKING_DETAIL: BusinessModelDetail = {
       },
     ],
   },
+// Paste inside BANKING_DETAIL in lib/mock/business-model-details/banking.ts,
+// right after the `makeMoney: { ... },` block.
+// Numbers: $100 deposited at 2% = $2 paid; $100 lent at 6% = $6 earned; $6 - $2 = $4.
 
+  moneyFlow: {
+    caption:
+      "A bank earns the gap between what it pays for money and what it charges for loans.",
+
+    nodes: [
+      { title: "Depositors", text: "lend money to the bank" },
+      { title: "Bank", text: "pays for money, charges for loans" },
+      { title: "Borrowers", text: "pay interest on loans" },
+    ],
+
+    left: {
+      out: { title: "$100 deposited", text: "money in" },
+      back: { title: "2% interest ($2)", text: "paid out" },
+    },
+    right: {
+      out: { title: "$100 lent", text: "loans out" },
+      back: { title: "6% interest ($6)", text: "paid in" },
+    },
+
+    result: {
+      value: "$4",
+      title: "net interest income per $100",
+      text: "$6 earned − $2 paid = $4 kept, before costs and losses",
+    },
+
+    note:
+      "Illustration only. The rates are made up. Real banks also hold capital and cash reserves, face credit losses and operating costs, and measure net interest margin on all earning assets.",
+  },
   moneyGoes: {
     sub: "Where a bank's money goes",
     items: [

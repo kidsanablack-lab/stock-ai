@@ -54,6 +54,9 @@ const NAMES: Record<string, string> = {
   NVDA: "NVIDIA",
   AMD: "AMD",
   INTC: "Intel",
+  V: "Visa",
+  MA: "Mastercard",
+  PYPL: "PayPal",
 };
 
 export type PeerTicker = string;

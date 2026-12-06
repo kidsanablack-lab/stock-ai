@@ -5,7 +5,7 @@
     "kind": "payments network",
     "template": "standard",
     "priceDate": "2026-11-27",
-    "updated": "2026-11-30",
+    "updated": "2026-12-02",
     "latestQuarterName": "Q4 FY26",
     "latestReportDate": "2026-10-27"
   },
@@ -22,6 +22,7 @@
     "NETREV_FY23": 32.653,
     "NETREV_FY24": 35.926,
     "NETREV_FY25": 40.0,
+    "NETREV_FY26": 45.903,
     "RETURNED_FY26": 25.6
   },
   "oneTimeItems": [
@@ -34,19 +35,19 @@
       "amountB": 1.8,
       "afterTaxB": 1.8,
       "epsImpact": 0.95,
-      "source": "Visa Q4 FY26 earnings release (Oct 27, 2026): FY26 GAAP net income $23.5B and EPS $12.32, non-GAAP net income $25.3B and EPS $13.27. The after-tax total ($1.8B) and the per-share effect ($0.95) are the differences between those reported figures. The pre-tax total is not given, so amountB repeats the after-tax figure. The items are litigation provisions of about $1.7B (to confirm), $563M of severance costs, $282M for a donation of investments to the Visa Foundation, deferred tax items, amortization of acquired intangibles and equity investment gains and losses. Some of them (amortization) are not one-time."
+      "source": "Visa Q4 FY26 earnings release (Oct 27, 2026): FY26 GAAP net income $23.5B and EPS $12.32, non-GAAP net income $25.3B and EPS $13.27. The after-tax total ($1.8B) and the per-share effect ($0.95) are the differences between those reported figures. The pre-tax total is not given, so amountB repeats the after-tax figure. The items Visa lists for FY26 are litigation provisions of $1.7B, $563M of severance costs, $282M for a donation of investments to the Visa Foundation, a $314M deferred tax benefit, $124M of net equity investment gains and $305M of amortization of acquired intangibles and acquisition-related costs. Some of them (amortization) are not one-time."
     }
   ],
   "data": {
-    "regionsPeriod": "previousFiscalYear",
+    "regionsPeriod": "lastFiscalYear",
     "regions": [
-      { "name": "United States", "current": 15.63, "prior": 14.78 },
-      { "name": "International", "current": 24.37, "prior": 21.15 }
+      { "name": "United States", "current": "{{n.NETREV_FY26 * 0.38}}", "prior": 15.63 },
+      { "name": "International", "current": "{{n.NETREV_FY26 * 0.62}}", "prior": 24.37 }
     ],
     "products": [
-      { "name": "Data processing revenue", "valueB": 23.4, "priorB": 19.99, "note": "Fees for processing transactions (authorization, clearing and settlement), plus some value-added services" },
+      { "name": "Data processing revenue", "valueB": 23.37, "priorB": 19.99, "note": "Fees for processing transactions (authorization, clearing and settlement), plus some value-added services" },
       { "name": "Service revenue", "valueB": 19.918, "priorB": 17.539, "note": "Earned from payments volume of the previous quarter, plus some value-added services" },
-      { "name": "International transaction revenue", "valueB": 15.25, "priorB": 14.17, "note": "Cross-border transactions and currency conversion" },
+      { "name": "International transaction revenue", "valueB": 15.251, "priorB": 14.166, "note": "Cross-border transactions and currency conversion" },
       { "name": "Other revenue", "valueB": 5.68, "priorB": 4.05, "note": "Advisory and other services, licensing and account holder services" }
     ]
   },
@@ -106,11 +107,11 @@
       ]
     },
     "whatChanged": {
-      "title": "Sales grew 13% to $12.1B, and earnings per share rose 22% as reported and 17% without one-time items",
+      "title": "Sales grew 13% to $12.1B, and earnings per share rose 22% as reported and 17% without Visa’s non-GAAP adjustments",
       "lead": "What changed since the last report: Q4 FY26, the quarter ended Sep 30, 2026 (reported Oct 27). The next report, Q1 FY27, is expected in late January 2027 (date not confirmed).",
       "metricNotes": {
-        "Revenue": "Data processing revenue grew 16% to $6.2B, service revenue 14% to $5.3B, international transaction revenue 8% to $4.1B and other revenue 40% to $1.6B. Client incentives, which are deducted, grew about 20% to $5.1B. Growth was 13% in constant dollars too.",
-        "Operating income": "GAAP operating expenses were $4.9B, up 7%, mainly from higher general and administrative costs. The year-ago quarter included an $899M litigation provision (this year’s Q4 provision to confirm). The margin is Scope’s calculation from reported figures.",
+        "Revenue": "Data processing revenue grew 16% to $6.2B, service revenue 14% to $5.3B, international transaction revenue 8% to $4.1B and other revenue 40% to $1.6B. Client incentives, which are deducted, grew 21% to $5.1B. Growth was 13% in constant dollars too.",
+        "Operating income": "GAAP operating expenses were $4.9B, up 7%, mainly from higher general and administrative costs. This quarter included a $469M litigation provision, and the year-ago quarter an $899M litigation provision. The margin is Scope’s calculation from reported figures.",
         "Net income": "GAAP net income was $6.0B, up 18%, and earnings per share $3.19, up 22%. Non-GAAP net income was $6.6B and EPS $3.48, up 17%. Non-operating income included $155M of net gains on equity investments, and the quarter had a deferred tax expense from a change in the US taxation of certain foreign earnings.",
         "Free cash flow": "Operating cash flow minus capital spending, calculated by Scope from the cash flow statement."
       },
@@ -132,15 +133,15 @@
       "estimates": [],
       "good": [
         { "title": "All three volume drivers grew", "detail": "Payments volume +9% · cross-border volume +14% · processed transactions +10% (constant dollars)", "meaning": "These are what Visa’s revenue is built on. In the US, payments volume grew 10%, with credit up 11% and debit up 9%." },
-        { "title": "Services on top of payments grew fastest", "detail": "Value-added services +30% to about $14B for FY26 · commercial and money movement +19%", "meaning": "Together they are now more than 40% of net revenue. Visa expects value-added services to grow in the low-to-mid 20s percent in FY27 (to confirm)." },
+        { "title": "Services on top of payments grew fastest", "detail": "Value-added services +30% to about $14B for FY26 · commercial and money movement +19%", "meaning": "Together they are now more than 40% of net revenue. Visa expects value-added services to grow in the low-to-mid 20s percent in FY27." },
         { "title": "Dividend raised and cash returned", "detail": "Quarterly dividend up 16% to $0.78 · $5.2B returned in Q4 and ${{n.RETURNED_FY26}}B in FY26", "meaning": "Buybacks and dividends in FY26 were about {{c.returnedPct|0}}% of the free cash flow Scope calculates." }
       ],
       "watch": [
-        { "title": "Client incentives are growing faster than revenue", "detail": "Incentives $18.3B in FY26, up 16% · up about 20% in Q4", "meaning": "Incentives are deducted from revenue. Visa expects about 25% of its payments volume to be up for contract renewal in FY27, against about 20% in FY26, and says incentive growth should speed up." },
+        { "title": "Client incentives are growing faster than revenue", "detail": "Incentives $18.3B in FY26, up 16% · up 21% in Q4", "meaning": "Incentives are deducted from revenue. Visa expects about 25% of its payments volume to be up for contract renewal in FY27, against about 20% in FY26, and says incentive growth should speed up." },
         { "title": "FY27 guidance points to slower growth", "detail": "Net revenue growth in the low double digits against +15% in FY26", "meaning": "Visa expects the second quarter to be the low point. Adjusted operating expenses are guided to grow in the low double digits, a little below revenue, and EPS growth in the low double digits to low teens, against 16% in FY26 on a non-GAAP basis, partly because of a higher tax rate of about 19%." },
-        { "title": "Legal costs keep coming", "detail": "Litigation provisions of about $1.7B in FY26 (to confirm)", "meaning": "Visa accrues for the interchange litigation (MDL) every year. A secondary source puts accrued litigation at $0.99B on Sep 30, 2026 against $3.03B a year earlier (to confirm). The Federal Reserve is also revisiting its debit interchange cap." }
+        { "title": "Legal costs keep coming", "detail": "Litigation provisions of $1.7B in FY26, booked as special items", "meaning": "Visa accrues for the interchange litigation (MDL) every year. A secondary source puts accrued litigation at $0.99B on Sep 30, 2026 against $3.03B a year earlier (the FY26 figure is to confirm). The Federal Reserve is also revisiting its debit interchange cap." }
       ],
-      "source": "Sources: Visa Q4 FY26 earnings release (Form 8-K, Oct 27, 2026) and earnings call (transcripts by Benzinga and Investing.com); Q1 to Q3 FY26 earnings releases; Visa FY26 Form 10-K. Quarterly revenue, net income and free cash flow come from the saved API data; operating income is calculated by Scope from the operating margin. Accrued litigation is from a secondary summary of the 10-K (sec-api.io) and is to confirm."
+      "source": "Sources: Visa Q4 FY26 earnings release (Form 8-K, Oct 27, 2026) and earnings call (transcripts by Benzinga and Investing.com); Q1 to Q3 FY26 earnings releases; Visa FY26 Form 10-K and FY25 Form 10-K (accrued litigation of $3.03B at Sep 30, 2025). Quarterly revenue, net income and free cash flow come from the saved API data; operating income is calculated by Scope from the operating margin. Accrued litigation at Sep 30, 2026 is from a secondary summary of the 10-K (sec-api.io) and is to confirm."
     },
     "signalsToWatch": {
       "title": "Next report: sales growth has to stay in the guided low double digits while operating costs grow a little slower",
@@ -177,14 +178,14 @@
     },
     "whereMoneyComes": {
       "title": "Data processing and service fees bring in about two thirds of Visa’s revenue before incentives, and value-added services are growing fastest",
-      "lead": "Visa’s revenue by type in FY26 (year ended Sep 30, 2026), before $18.3B of client incentives are deducted to reach net revenue of $45.9B. Visa does not report profit by type or by region. The regional split is for FY25, because the FY26 split in the 10-K was not loaded yet (to confirm).",
-      "labels": ["FY26 revenue by type", "Regions: FY25"],
+      "lead": "Visa’s revenue by type in FY26 (year ended Sep 30, 2026), before $18.3B of client incentives are deducted to reach net revenue of $45.9B. Visa does not report profit by type or by region. The regional split is for FY26: Visa’s 10-K gives only a rounded US share of about 38%, so the dollar amounts by region are calculated by Scope (Scope estimate).",
+      "labels": ["FY26 revenue by type", "Regions: FY26 (Scope estimate)"],
       "periodLabel": "FY26",
       "comparedWith": "FY25",
       "donutHowToRead": "Each slice is a type of revenue, sized by its share of Visa’s revenue before client incentives. Hover or tap a slice or a row to see its dollars. The pill shows growth versus FY25. Client incentives are deducted from the total and are not shown as a slice.",
       "profit": {
         "title": "Value-added services are about {{c.vasShare26|0}}% of net revenue, but Visa does not say how much profit they bring",
-        "explain": "Visa reports one segment and no profit by type of revenue. So the profit bars repeat the revenue split, and both groups show the whole-company operating margin ({{opMarginLtm|1}}%). Value-added services (VAS) revenue is about $14B in FY26, a rounded figure from Visa’s earnings call. Read this card as a size check on VAS, not as a profit result.",
+        "explain": "Visa reports one segment and no profit by type of revenue. So the profit bars repeat the revenue split, and both groups show the whole-company operating margin ({{opMarginLtm|1}}%). Value-added services (VAS) revenue is about $14B in FY26, a rounded figure from Visa’s earnings call. The FY23 and FY24 figures come from Visa’s SEC correspondence and are to confirm. Read this card as a size check on VAS, not as a profit result.",
         "revenueTotal": "{{revLtm|money}}",
         "profitTotal": "{{opLtm|money}}",
         "groupNames": { "a": "Other net revenue", "b": "Value-added services" },
@@ -204,8 +205,8 @@
         ]
       },
       "regions": {
-        "title": "International clients bring in {{reg.1.share|0}}% of net revenue and grew {{reg.1.yoy|0}}% in FY25, against {{reg.0.yoy|0}}% in the US",
-        "lead": "Net revenue by client location in FY25 (year ended Sep 30, 2025), and how each changed versus FY24. For the first nine months of FY26 a secondary source shows international revenue up 17% and US revenue up 12% (to confirm).",
+        "title": "International clients bring in {{reg.1.share|0}}% of net revenue and grew about {{reg.1.yoy|0}}% in FY26, against about {{reg.0.yoy|0}}% in the US",
+        "lead": "Net revenue by client location in FY26 (year ended Sep 30, 2026), and how each changed versus FY25. Visa’s 10-K gives only a rounded US share (about 38%), so the FY26 dollars and growth rates are calculated by Scope from it and can be off by about a point. For the first nine months of FY26 a secondary source shows international revenue up 17% and US revenue up 12% (to confirm).",
         "focus": {
           "name": "International",
           "value": "{{reg.1.value}}",
@@ -215,13 +216,14 @@
             { "year": "FY22", "share": 56.2 },
             { "year": "FY23", "share": 56.7 },
             { "year": "FY24", "share": 58.9 },
-            { "year": "FY25", "share": "{{reg.1.share}}" }
+            { "year": "FY25", "share": "{{reg.1.priorShare}}" },
+            { "year": "FY26", "share": "{{reg.1.share}}" }
           ],
-          "note": "Revenue is assigned by where the client is based. International revenue has grown faster than US revenue for years, and was 53.7% of net revenue in FY21. Cross-border volume, which drives international transaction revenue, grew 14% in Q4 FY26 excluding transactions within Europe."
+          "note": "Revenue is assigned by where the client is based. International revenue has grown faster than US revenue for years, and was 53.7% of net revenue in FY21. In FY26 the 10-K puts the US share at about 38%, against about 39% in FY25 and 41% in FY24. Cross-border volume, which drives international transaction revenue, grew 14% in Q4 FY26 excluding transactions within Europe."
         },
-        "howToRead": "Each box’s area is the region’s share of FY25 net revenue. The pill shows growth versus FY24."
+        "howToRead": "Each box’s area is the region’s share of FY26 net revenue. The pill shows growth versus FY25, calculated by Scope."
       },
-      "source": "Sources: Visa Q4 FY26 earnings release (revenue by type, FY26 and Q4); Visa FY26 Form 10-K for service revenue ($19,918M) and the definitions; revenue by client location and incentives from a secondary summary of Visa’s filings (sec-api.io) and the FY25 figures from stockanalysis.com, both to confirm against the 10-K; value-added services revenue from Visa’s SEC correspondence (FY23 to FY25) and the Q4 FY26 call (about $14B). Shares are rounded to one decimal, so a total can differ from 100% by 0.1."
+      "source": "Sources: Visa Q4 FY26 earnings release (revenue by type, FY26 and Q4); Visa FY26 Form 10-K (net revenue of $45,903M, service revenue $19,918M, international transaction revenue $15,251M, and Note 14 for the US share of net revenue of about 38%, 39% and 41% in FY26, FY25 and FY24); Visa FY25 Form 10-K for FY25 revenue by type and by client location; FY26 data processing and other revenue, and the FY22 and FY23 regional shares, from a secondary summary of Visa’s filings (sec-api.io), to confirm against the 10-K; value-added services revenue from Visa’s SEC correspondence (FY23 to FY25) and the Q4 FY26 call (about $14B). FY26 amounts by region are calculated by Scope from the rounded US share. Shares are rounded to one decimal, so a total can differ from 100% by 0.1."
     },
     "financialHighlights": {
       "title": "Sales are up {{a.revUp}}% since {{fy.first}} and operating profit {{a.opUp}}%, and free cash flow {{a.fcfStartWord}} {{a.fcfLast|money}}",
@@ -264,7 +266,7 @@
       "lead": "Five years of results, {{fy.first}} to {{fy.last}}: how fast {{co.short}} grew, how much profit it keeps from each sale, and how well it uses its money.",
       "growth": {
         "title": "Sales growth by year: {{a.revG.0|1}}%, {{a.revG.1|1}}%, {{a.revG.2|1}}% and {{a.revG.3|1}}%",
-        "note": "Sales grew {{a.revG.0|1}}% in {{fy.list.1}}, {{a.revG.1|1}}% in {{fy.list.2}}, {{a.revG.2|1}}% in {{fy.list.3}} and {{a.revG.3|1}}% in {{fy.list.4}}. The operating margin went from {{a.opMarginFirst|1}}% to {{a.opMarginLast|1}}%, with dips in quarters when Visa booked large litigation provisions ($992M in Q2 FY25 and $899M in Q4 FY25)."
+        "note": "Sales grew {{a.revG.0|1}}% in {{fy.list.1}}, {{a.revG.1|1}}% in {{fy.list.2}}, {{a.revG.2|1}}% in {{fy.list.3}} and {{a.revG.3|1}}% in {{fy.list.4}}. The operating margin went from {{a.opMarginFirst|1}}% to {{a.opMarginLast|1}}%, with dips in quarters when Visa booked large litigation provisions ($615M in Q3 FY25 and $899M in Q4 FY25, and $2.5B over the whole of FY25)."
       },
       "margins": {
         "title": "Operating margin is {{a.opMarginChangeAbs|1}} points {{a.opMarginDir}} than in {{fy.first}}, and {{a.opMarginLowYear}} was the low point at {{a.opMarginLow|1}}%",
@@ -278,7 +280,7 @@
         },
         "note": "ROIC is operating profit after tax divided by average shareholders’ equity plus debt. Cost of capital (8%) is Scope’s own assumption, the same as in the other company pages. Visa’s equity is held down by large buybacks, which lifts ROIC. Lease obligations are not counted as debt here."
       },
-      "source": "Source: Visa Form 10-K for {{fy.first}} to {{fy.last}} (income statement, balance sheet and cash flow statement). Margins, growth rates, free cash flow and returns are calculated by Scope."
+      "source": "Source: Visa Form 10-K for {{fy.first}} to {{fy.last}} (income statement, balance sheet and cash flow statement); Visa Q3 FY26 and Q4 FY25 earnings releases for the litigation provisions. Margins, growth rates, free cash flow and returns are calculated by Scope."
     },
     "cashAndReturns": {
       "title": "{{co.short}} returned {{cash.returned5|money}} to shareholders in five years, about {{cash.returned5Pct}}% of its free cash flow",
@@ -311,29 +313,29 @@
     "strengthsRisks": {
       "title": "Visa’s strengths are scale, profit and a widening set of services, but legal costs, card-fee rules and new ways to pay are the main risks",
       "strengths": [
-        { "icon": "ti-world", "name": "Network scale", "finding": "Visa connects banks, sellers and cardholders across more than 200 countries and territories, and the more of them join the more useful it becomes.", "evidence": [{ "value": "$17T", "label": "total payments and cash volume in FY25, on nearly 5 billion payment credentials" }, { "value": "200M+", "label": "seller locations that accept Visa worldwide, according to Visa’s Q4 FY26 call" }], "why": "Every new seller makes cards more useful and every new card makes acceptance more valuable, which is hard for a new network to copy." },
+        { "icon": "ti-world", "name": "Network scale", "finding": "Visa connects banks, sellers and cardholders across more than 200 countries and territories, and the more of them join the more useful it becomes.", "evidence": [{ "value": "$18T", "label": "total payments and cash volume in FY26, on more than 5 billion payment credentials (FY26 10-K)" }, { "value": "400M+", "label": "seller locations that accept Visa worldwide, including an estimated 200M+ indirect locations through wallet partners (FY26 10-K)" }], "why": "Every new seller makes cards more useful and every new card makes acceptance more valuable, which is hard for a new network to copy." },
         { "icon": "ti-chart-bar", "name": "Profitability", "finding": "Visa keeps most of each sales dollar as operating profit, because it moves data and money rather than lending.", "evidence": [{ "value": "{{opMarginLtm|pct1}}", "label": "operating margin in the last 12 months, after litigation and severance charges" }, { "value": "{{fcfMarginRep|pct1}}", "label": "of sales kept as free cash flow" }], "why": "A very high margin leaves cash for services, acquisitions, dividends and buybacks." },
         { "icon": "ti-layers-intersect", "name": "Services on top of payments", "finding": "Value-added services and commercial and money movement now add growth beyond card volume.", "evidence": [{ "value": "+30%", "label": "growth in value-added services revenue in FY26, to about $14B (constant dollars)" }, { "value": "+19%", "label": "growth in commercial and money movement revenue in FY26" }], "why": "Together they are more than 40% of net revenue, so growth depends less on card spending alone." },
         { "icon": "ti-rocket", "name": "Growth that sped up", "finding": "Net revenue growth sped up in FY26, from {{a.revG.2|0}}% in FY25 to {{a.revG.3|0}}%.", "evidence": [{ "value": "+{{a.revG.3|0}}%", "label": "net revenue growth in FY26, to {{revLtm|money}}" }, { "value": "+9%", "label": "growth in payments volume in FY26 (constant dollars)" }], "why": "Payments volume, cross-border volume and value-added services all grew." },
         { "icon": "ti-coin", "name": "Cash returned to shareholders", "finding": "Visa returns more than its free cash flow, and just raised its dividend.", "evidence": [{ "value": "${{n.RETURNED_FY26}}B", "label": "of buybacks and dividends in FY26, as Visa reports it" }, { "value": "+16%", "label": "increase in the quarterly dividend, to $0.78 a share" }], "why": "Steady payouts reflect confidence in cash generation, though they also lower the cash cushion." }
       ],
       "risks": [
-        { "icon": "ti-gavel", "name": "Legal costs", "level": 3, "finding": "Visa has to set aside large sums every year for the interchange litigation and other cases.", "evidence": [{ "value": "~$1.7B", "label": "litigation provisions booked in FY26 for the MDL case and other legal matters (to confirm)" }, { "value": "$992M and $899M", "label": "litigation provisions booked in Q2 and Q4 of FY25" }], "why": "Provisions cut GAAP profit and the cash paid out of the litigation escrow account is cash that is not available elsewhere. A secondary source says a proposed US settlement would lower the average effective credit interchange rate by at least 10 basis points for five years (to confirm). Interchange goes to banks, not to Visa, but it affects how attractive cards are." },
+        { "icon": "ti-gavel", "name": "Legal costs", "level": 3, "finding": "Visa has to set aside large sums every year for the interchange litigation and other cases.", "evidence": [{ "value": "$1.7B", "label": "litigation provisions booked as special items in FY26 for the MDL case and other legal matters" }, { "value": "$2.5B", "label": "litigation provisions booked as special items in FY25, including $899M in Q4" }], "why": "Provisions cut GAAP profit and the cash paid out of the litigation escrow account is cash that is not available elsewhere. Visa deposited a further $250M into its US litigation escrow account in June 2026. Interchange goes to banks, not to Visa, but it affects how attractive cards are." },
         { "icon": "ti-building-bank", "name": "Card-fee regulation", "level": 2, "finding": "Governments keep trying to cap or redirect the fees around card payments.", "evidence": [{ "value": "Under review", "label": "the Federal Reserve’s cap on US debit interchange fees (Regulation II)" }, { "value": "Reintroduced", "label": "Credit Card Competition Act in Congress, which would require large issuers to offer a choice of networks for credit cards" }], "why": "Visa does not receive interchange, but lower fees can make other payment methods more attractive and shift volume. Visa’s 10-K lists it as a risk." },
         { "icon": "ti-discount-2", "name": "Client incentives", "level": 2, "finding": "Visa pays banks and other clients to keep volume on its network, and that cost is growing faster than revenue.", "evidence": [{ "value": "$18.3B", "label": "client incentives in FY26, up 16%" }, { "value": "~25%", "label": "of payments volume up for contract renewal in FY27, against about 20% in FY26" }], "why": "Incentives are deducted from revenue. Visa says they should grow faster in FY27, which is one reason net revenue growth is guided to slow to the low double digits." },
         { "icon": "ti-arrows-shuffle", "name": "New payment rails", "level": 2, "finding": "Real-time payments, stablecoins and AI agents could route payments around the card network.", "evidence": [{ "value": "FedNow, PIX, UPI", "label": "real-time account-to-account systems that already compete with cards in some countries" }, { "value": "$25B+", "label": "annualized stablecoin settlement run rate on Visa’s own network in Q4 FY26, 10 times a year earlier, per Visa’s call: Visa is building for the shift" }], "why": "Visa is investing in stablecoin and AI-agent payment products itself, but its 10-K lists these as competitive risks." },
         { "icon": "ti-trending-up", "name": "Price already high", "level": 2, "finding": "The share price already assumes years of steady growth.", "evidence": [{ "value": "{{pe|1}}×", "label": "P/E, against its own 5-year average of {{peAvg|1}}×" }, { "value": "{{fcfYield|1}}%", "label": "free cash flow yield at ${{price|2}}" }], "why": "At this price a growth slowdown, a legal surprise or a rule change can move the shares even when the business does fine." },
-        { "icon": "ti-flag", "name": "Government-backed rivals", "level": 1, "finding": "Some governments favor domestic payment systems over international networks.", "evidence": [{ "value": "China", "label": "UnionPay dominates domestic card payments, and Visa’s access to the domestic card market remains limited (to confirm current status)" }, { "value": "Digital euro", "label": "the European Central Bank’s project for a public digital currency and a European account-to-account alternative (to confirm status)" }], "why": "Government-backed systems can limit Visa’s ability to compete in some markets." }
+        { "icon": "ti-flag", "name": "Government-backed rivals", "level": 1, "finding": "Some governments favor domestic payment systems over international networks.", "evidence": [{ "value": "China", "label": "UnionPay remains the predominant domestic network, and the central bank approved Visa’s Application to Prepare in October 2026, with further approval still needed (FY26 10-K)" }, { "value": "Digital euro", "label": "the ECB has launched the European Payments Initiative’s account-to-account system and is exploring a digital euro as an alternative to foreign providers (FY26 10-K)" }], "why": "Government-backed systems can limit Visa’s ability to compete in some markets." }
       ],
-      "source": "Sources: Visa FY26 Form 10-K (business, competition and risk factors) and Q4 FY26 earnings release and call (Oct 27, 2026); a secondary summary of the 10-K for the proposed US settlement (sec-api.io), to confirm. All risk ratings are Scope’s own."
+      "source": "Sources: Visa FY26 Form 10-K (business, competition and risk factors) and Q4 FY26 earnings release and call (Oct 27, 2026); Visa Q3 FY26 earnings release (litigation escrow deposit) and Q4 FY25 earnings release (FY25 litigation provisions). All risk ratings are Scope’s own."
     },
     "moatEcosystem": {
       "title": "Visa’s moat is wide because of its network and brand, and the main threats are regulation and new ways to move money",
       "lead": "Why rivals struggle to match Visa’s network, how the loop keeps clients and sellers on it, and who Visa depends on in return.",
       "sources": [
-        { "name": "Network effects", "score": 9, "weight": 30, "test": "Does the product get better as more people join?", "answer": "Yes. Sellers accept Visa because cardholders carry it, and banks issue it because sellers accept it.", "evidence": { "value": "200M+", "label": "seller locations that accept Visa, with nearly 5 billion payment credentials issued" }, "wear": "Real-time payment networks, wallets funded by bank accounts and stablecoins can skip the card network for some payments.", "trend": "stable" },
+        { "name": "Network effects", "score": 9, "weight": 30, "test": "Does the product get better as more people join?", "answer": "Yes. Sellers accept Visa because cardholders carry it, and banks issue it because sellers accept it.", "evidence": { "value": "400M+", "label": "seller locations that accept Visa, including an estimated 200M+ indirect locations, with more than 5 billion payment credentials issued (FY26 10-K)" }, "wear": "Real-time payment networks, wallets funded by bank accounts and stablecoins can skip the card network for some payments.", "trend": "stable" },
         { "name": "Intangible assets", "score": 8, "weight": 20, "test": "Does Visa own things rivals cannot copy?", "answer": "Yes. VisaNet, its tokenization and fraud technology, and years of transaction data are its own.", "evidence": { "value": "281B", "label": "transactions processed on Visa’s networks in FY26, up 9%" }, "wear": "AI-powered rivals and other networks can build competing fraud and risk tools.", "trend": "stable" },
-        { "name": "Brand power", "score": 8, "weight": 15, "test": "Can Visa charge more because of its name?", "answer": "Partly. The brand stands for acceptance and security, but banks and sellers can steer volume elsewhere.", "evidence": { "value": "7 of 10", "label": "of the top US affluent co-brand card programs are with Visa, according to its CEO" }, "wear": "Incentives rise when clients renegotiate, and fees draw regulatory attention.", "trend": "stable" },
+        { "name": "Brand power", "score": 8, "weight": 15, "test": "Can Visa charge more because of its name?", "answer": "Partly. The brand stands for acceptance and security, but banks and sellers can steer volume elsewhere.", "evidence": { "value": "$14.6T", "label": "payments volume in calendar 2025, against $8.8T for Mastercard (Nilson Report, as shown in Visa’s 10-K)" }, "wear": "Incentives rise when clients renegotiate, and fees draw regulatory attention.", "trend": "stable" },
         { "name": "Cost advantage", "score": 7, "weight": 15, "test": "Can Visa process payments cheaper than rivals?", "answer": "Yes. A very large volume spread over one network keeps the cost of each transaction low.", "evidence": { "value": "{{opMarginLtm|pct1}}", "label": "operating margin in the last 12 months" }, "wear": "Rivals such as Mastercard have similar scale, and real-time payment networks can undercut on price.", "trend": "stable" },
         { "name": "Switching costs", "score": 6, "weight": 20, "test": "Would a client lose something by leaving?", "answer": "Some. Banks and sellers have integrated Visa deeply and signed long contracts, but clients can issue other networks’ cards and renegotiate at renewal.", "evidence": { "value": "~25%", "label": "of payments volume up for contract renewal in FY27" }, "wear": "Each renewal is a chance for a client to ask for higher incentives or move volume.", "trend": "eroding" }
       ],
@@ -342,8 +344,8 @@
       "loop": {
         "title": "Why clients and sellers stay",
         "steps": [
-          { "title": "More credentials are issued", "text": "Banks and fintechs issue Visa cards and wallets: nearly 5 billion payment credentials." },
-          { "title": "More sellers accept Visa", "text": "More than 200 million seller locations accept Visa, which makes the card more useful." },
+          { "title": "More credentials are issued", "text": "Banks and fintechs issue Visa cards and wallets: more than 5 billion payment credentials." },
+          { "title": "More sellers accept Visa", "text": "More than 400 million seller locations accept Visa, including an estimated 200 million indirect locations, which makes the card more useful." },
           { "title": "More transactions flow through VisaNet", "text": "Visa processed 281 billion transactions in FY26, which feeds its fraud and risk tools." },
           { "title": "Data and scale fund new services", "text": "Value-added services grew 30% to about $14B in FY26 and commercial and money movement 19%." },
           { "title": "Incentives and renewals keep clients", "text": "Visa pays $18.3B of incentives a year, and about 25% of volume renews in FY27." }
@@ -352,19 +354,19 @@
       },
       "reliance": {
         "rows": [
-          { "group": "Banks and other issuers", "level": 3, "who": "Nearly 14,500 financial institutions and sellers that Visa supports", "gives": "The cards and the cardholders that use them", "gets": "Network access, brand, security and services", "note": "Visa’s biggest clients account for a large share of volume and incentives (to confirm), and clients can issue other networks’ cards." },
-          { "group": "Sellers and acquirers", "level": 2, "who": "Retailers, online platforms and the banks and processors that serve them", "gives": "Acceptance at more than 200 million locations", "gets": "Access to cardholders and tools against fraud", "note": "Sellers and processors keep pushing to lower acceptance costs and can steer customers to other payment methods." },
+          { "group": "Banks and other issuers", "level": 3, "who": "Over 14,000 financial institutions that use Visa’s products", "gives": "The cards and the cardholders that use them", "gets": "Network access, brand, security and services", "note": "One client accounted for 11% of Visa’s net revenue in each of FY24, FY25 and FY26 (FY26 10-K), and clients can issue other networks’ cards." },
+          { "group": "Sellers and acquirers", "level": 2, "who": "Retailers, online platforms and the banks and processors that serve them", "gives": "Acceptance at more than 400 million locations", "gets": "Access to cardholders and tools against fraud", "note": "Sellers and processors keep pushing to lower acceptance costs and can steer customers to other payment methods." },
           { "group": "Digital wallets and technology partners", "level": 2, "who": "Wallet providers, fintechs and AI companies", "gives": "New places where Visa credentials are used, including by AI agents", "gets": "Trusted tokens, security and acceptance", "note": "Wallets can drive Visa volume but can also be funded by non-card options, so they are both a channel and a rival (Visa 10-K)." },
           { "group": "Competitors", "level": 2, "who": "Mastercard, American Express, UnionPay, real-time payment networks and stablecoin providers", "gives": "Pressure on fees, incentives and volume", "gets": "A rival to beat, and sometimes a partner", "note": "In calendar 2025 Visa’s payments volume was $14.6T against Mastercard’s $8.8T (Nilson Report, in Visa’s 10-K).", "rival": true },
           { "group": "Regulators and courts", "level": 2, "who": "Central banks, competition authorities and courts in many countries", "gives": "Permission to operate and rules on fees and routing", "gets": "Oversight of a system many people depend on", "note": "The Federal Reserve, the EU and others regulate or review interchange and network rules." },
           { "group": "Cardholders", "level": 1, "who": "Consumers and businesses that pay with Visa", "gives": "Spending volume", "gets": "Convenient, secure payments", "note": "Spread over billions of credentials, so no single cardholder matters much." }
         ]
       },
-      "source": "Sources: Visa FY26 Form 10-K (business, competition and risk factors); Visa Q4 FY26 earnings call. Scores, weights and reliance ratings are Scope’s own judgement, not measured figures."
+      "source": "Sources: Visa FY26 Form 10-K (business, competition and risk factors, Note 14); Visa Q4 FY26 earnings call. Scores, weights and reliance ratings are Scope’s own judgement, not measured figures."
     },
     "competitors": {
       "title": "Visa is the biggest card network by volume and earns a very high margin, and its rivals follow the same model or try to go around it",
-      "lead": "Who Visa competes with, how Visa’s own results look on the same basis as the other company pages, and how the big card networks split payments volume.",
+      "lead": "Who Visa competes with, how its results compare with rivals where Scope has comparable figures, and how the big card networks split payments volume.",
       "overviewIntro": "Rivals split by how they compete for Visa’s clients, sellers and payment volume.",
       "shares": {
         "title": "Payments volume of the big card networks, calendar 2025, share of the combined total",
@@ -381,20 +383,21 @@
       },
       "companies": [
         { "peer": "V", "id": "v", "kind": "self", "desc": "The largest card network by payments volume, with services for commercial payments, money movement and fraud prevention" },
-        { "id": "ma", "name": "Mastercard", "ticker": "MA", "kind": "direct", "desc": "The second largest card network, with a similar model of fees on volume and services", "chartNote": "Not in the charts: its figures are not available in Scope’s current data plan yet." },
+        { "peerIfAvailable": "MA", "id": "ma", "name": "Mastercard", "ticker": "MA", "kind": "direct", "desc": "The second largest card network, with a similar model of fees on volume and services", "chartNote": "Not in the charts: its figures are not available in Scope’s current data plan yet." },
+        { "peer": "PYPL", "id": "pypl", "kind": "indirect", "desc": "Digital wallet and online checkout (PayPal, Venmo) that lets shoppers pay from a balance or bank account instead of a card, and also lends and processes payments for merchants" },
         { "id": "axp", "name": "American Express", "ticker": "AXP", "kind": "direct", "desc": "A closed-loop network that also issues cards and lends, so its economics differ from Visa’s", "chartNote": "Not in the charts: it is also a lender and issuer, so its figures are not comparable with a network." },
         { "id": "unionpay", "name": "UnionPay", "ticker": "Private", "kind": "direct", "desc": "China’s dominant domestic card network", "chartNote": "Not in the charts: it is not a listed company with comparable US-reported figures." },
         { "id": "rtp", "name": "Real-time payment networks", "ticker": "Public systems", "kind": "indirect", "desc": "FedNow in the US, PIX in Brazil and UPI in India move money between bank accounts without cards", "chartNote": "Not in the charts: these are government-sponsored systems, not companies." },
         { "id": "stable", "name": "Stablecoins and AI-agent payments", "ticker": "Various", "kind": "future", "desc": "Blockchain-based money and agent-initiated payments that could route around card networks, and that Visa is also building products for", "chartNote": "Not in the charts: no comparable company figures." }
       ],
-      "compareIntro": "One card per measure. Blue is Visa. Mastercard and the other rivals are not in the charts because comparable figures are not available in Scope’s data plan yet.",
-      "caveatTickers": ["V"],
-      "caveatExtra": "Visa’s operating margin includes litigation provisions and severance costs.",
-      "source": "Sources: Visa numbers from its filings, loaded from the saved API data (Financial Modeling Prep). Growth compares with the same 12 months a year earlier. Payments volume shares are from the Nilson Report as shown in Visa’s FY26 10-K. Mastercard, American Express, UnionPay, real-time payment systems and stablecoins are described in words because comparable figures were not loaded."
+      "compareIntro": "One card per measure, one bar per company, best first. Blue is Visa and the grey bars are the other companies in the charts.",
+      "caveatTickers": ["V", "PYPL", "MA"],
+      "caveatExtra": "Visa’s fiscal year ends in September and the other companies’ in December, so the periods differ. PayPal also lends and runs a consumer wallet, so its margins and cash flow are not like a card network’s. Visa’s operating margin includes litigation provisions and severance costs.",
+      "source": "Sources: numbers for Visa and the other companies in the charts come from their filings, loaded from the saved API data (Financial Modeling Prep). Growth compares with the same 12 months a year earlier. Payments volume shares are from the Nilson Report as shown in Visa’s FY26 10-K. Rivals that are not in the charts are described in words because comparable figures were not loaded."
     },
     "sourcesMethod": {
       "sources": [
-        { "title": "SEC filings", "topic": "Reported financials", "text": "Annual (10-K) and quarterly (10-Q) reports and event reports (8-K) for Visa. The primary source for financial figures." },
+        { "title": "SEC filings", "topic": "Reported financials", "text": "Annual (10-K) and quarterly (10-Q) reports and event reports (8-K) for Visa and, where loaded, its rivals. The primary source for financial figures." },
         { "title": "Company investor relations", "topic": "Outlook and guidance", "text": "Earnings releases, slides and call transcripts published by Visa. Management’s outlook and comments come from here." },
         { "title": "Market data providers", "topic": "Share price, market cap, estimates and price targets", "text": "Share price, market cap, fiscal-year-end multiples and analyst targets from Financial Modeling Prep. Prices are closing prices, and Scope shows the date." },
         { "title": "Industry data and news", "topic": "Industry and news context", "text": "The Nilson Report (as shown in Visa’s 10-K) for card network volumes, and press summaries of the earnings call and the 10-K. Where a figure comes only from a summary, Scope says so." }
@@ -403,9 +406,11 @@
         { "name": "FY26 annual report", "date": "Nov 5, 2026", "type": "10-K", "source": "SEC filings", "use": "Business, competition, risks and annual financials" },
         { "name": "Q4 FY26 earnings release", "date": "Oct 27, 2026", "type": "8-K", "source": "SEC filings", "use": "Latest quarter, revenue by type, non-GAAP adjustments, dividend and buybacks" },
         { "name": "Q4 FY26 earnings call", "date": "Oct 27, 2026", "type": "Transcript", "source": "Company investor relations", "use": "FY27 and Q1 guidance, incentives, renewals and value-added services, kept as press summaries" },
-        { "name": "Q3 FY26 earnings release", "date": "Jul 2026", "type": "8-K", "source": "SEC filings", "use": "Severance costs and litigation provision" },
+        { "name": "Q3 FY26 earnings release", "date": "Jul 28, 2026", "type": "8-K", "source": "SEC filings", "use": "Severance costs, litigation provision and escrow deposit" },
+        { "name": "Q4 FY25 earnings release", "date": "Oct 28, 2025", "type": "8-K", "source": "SEC filings", "use": "The $899M litigation provision in the year-ago quarter and the FY25 total" },
         { "name": "Q1 FY26 earnings release", "date": "Jan 29, 2026", "type": "8-K", "source": "SEC filings", "use": "Year-ago quarter and the date of last year’s December-quarter report" },
         { "name": "Nilson Report (calendar 2025 volumes)", "date": "2026", "type": "Industry data", "source": "Industry data and news", "use": "Payments volume of the big card networks, as shown in Visa’s 10-K" },
+        { "name": "Rival financials", "date": "Dec 2026", "type": "Data feed", "source": "Market data providers", "use": "Financials of the rivals in the charts, each on its own latest 12 months" },
         { "name": "Analyst price targets", "date": "Nov 2026", "type": "Estimates", "source": "Market data providers", "use": "Average price target and range" }
       ],
       "freshness": [
@@ -415,9 +420,13 @@
         { "dataset": "Share price and market cap", "period": "Not applicable", "sourceDate": "{{priceDate}} close", "updated": "{{updated}}", "status": "Verified", "limit": "Closing price only. It moves every trading day." },
         { "dataset": "Analyst estimates and targets", "period": "Next 12 months", "sourceDate": "Nov 2026", "updated": "{{updated}}", "status": "Pending", "limit": "Consensus differs between providers. Scope shows the range from Financial Modeling Prep." },
         { "dataset": "Earnings per share", "period": "FY26", "sourceDate": "Oct 27, 2026", "updated": "{{updated}}", "status": "Pending", "limit": "The data provider’s diluted EPS ($12.22) is below Visa’s reported $12.32, which uses an as-converted class A share count. Scope uses the provider’s figure for P/E." },
-        { "dataset": "Revenue by region", "period": "FY25 (ended Sep 30, 2025)", "sourceDate": "Nov 2025", "updated": "{{updated}}", "status": "Pending", "limit": "The FY26 split by client location is in the FY26 10-K but was not loaded. FY25 figures come from secondary summaries and should be confirmed against the filing." },
-        { "dataset": "Litigation accruals", "period": "Sep 30, 2026", "sourceDate": "Nov 5, 2026", "updated": "{{updated}}", "status": "Pending", "limit": "Accrued litigation of $0.99B comes from a secondary summary of the 10-K and should be confirmed." },
-        { "dataset": "Rival financials", "period": "Not applicable", "sourceDate": "Not applicable", "updated": "Not applicable", "status": "Unavailable", "limit": "Comparable figures for Mastercard, American Express and other rivals are not available in Scope’s current data plan, so the charts show Visa only and the rivals are described in words." }
+        { "dataset": "Revenue by region", "period": "FY26 (ended Sep 30, 2026)", "sourceDate": "Nov 5, 2026", "updated": "{{updated}}", "status": "Pending", "limit": "The FY26 10-K gives only a rounded US share of net revenue (about 38%), so the FY26 dollars by region and their growth are Scope estimates. FY25 amounts are from the FY25 10-K." },
+        { "dataset": "Litigation accruals", "period": "Sep 30, 2026", "sourceDate": "Nov 5, 2026", "updated": "{{updated}}", "status": "Pending", "limit": "Accrued litigation of $0.99B comes from a secondary summary of the 10-K and should be confirmed. The $3.03B a year earlier is from the FY25 10-K." },
+        {
+          "if": "peers.count",
+          "then": { "dataset": "Rival financials", "period": "Each company’s latest 12 months", "sourceDate": "Oct to Dec 2026", "updated": "{{updated}}", "status": "Verified", "limit": "Each company is on its own latest 12 months and latest fiscal year-end balance sheet, so the dates differ (Visa ends its year in September, the others in December). Rivals that are not in the charts are described in words." },
+          "else": { "dataset": "Rival financials", "period": "Not applicable", "sourceDate": "Not applicable", "updated": "Not applicable", "status": "Unavailable", "limit": "Comparable figures for Mastercard, American Express and other rivals are not available in Scope’s current data plan, so the charts show Visa only and the rivals are described in words." }
+        }
       ],
       "source": "Sources: Visa and Mastercard filings and earnings materials and Financial Modeling Prep market data, as of {{updated}}. The score, fair value and ratings are Scope’s own methods, shown in full above."
     },

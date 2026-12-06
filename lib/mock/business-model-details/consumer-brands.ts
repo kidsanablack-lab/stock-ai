@@ -35,11 +35,63 @@ export const consumerBrandsDetail: BusinessModelDetail = {
       "Companies also use different operating structures. A brand owner might manufacture products internally, contract an external manufacturer, sell through retailers, or operate its own stores and websites. Some companies earn licensing income by allowing partners to use their intellectual property. These activities can coexist within one business, but they do not have identical revenue and cost structures.",
     ],
   },
-
+routes: {
+    placement: "whatIsIt",
+    caption:
+      "The same product can reach a customer through other businesses, or straight from the brand owner.",
+    lanes: [
+      {
+        title: "Through retailers: several businesses",
+        stops: [
+          {
+            title: "Brand owner",
+            text: "Defines the product, brand positioning, and target customer",
+            tone: "main",
+          },
+          {
+            title: "Manufacturer or supplier",
+            text: "Produces the product or supplies materials and components",
+            tone: "deep",
+          },
+          {
+            title: "Distributor or retailer",
+            text: "Buys or distributes the product and makes it available to customers",
+            tone: "soft",
+          },
+          {
+            title: "Consumer",
+            text: "Chooses whether to buy based on price, quality, and alternatives",
+            tone: "plain",
+          },
+        ],
+      },
+      {
+        title: "Direct sales: the brand owner sells itself",
+        stops: [
+          {
+            title: "Brand owner with its own stores or website",
+            text: "Sells to consumers directly. Production may be in-house or with an external manufacturer",
+            tone: "main",
+            wide: true,
+          },
+          {
+            title: "Consumer",
+            text: "Chooses whether to buy based on price, quality, and alternatives",
+            tone: "plain",
+          },
+        ],
+      },
+    ],
+    callout:
+      "The brand owner does not necessarily receive the full price the consumer pays. A sale to a retailer and the retailer's sale to the consumer are separate transactions.",
+    note:
+      "Simplified. Positions are read from the descriptions on this page, and splitting them into two routes is a simplification, because real companies often use both. The direct route also needs retail, fulfillment, and customer service, which are not shown.",
+  },
+  
   flow: {
     sub:
       "A consumer brand must turn a customer need into a product that people want to buy, then deliver that product at an economically sustainable cost.",
-
+ 
     steps: [
       {
         title: "Understand Customer Needs",
@@ -47,9 +99,9 @@ export const consumerBrandsDetail: BusinessModelDetail = {
           "Identify a customer problem, preference, or use case that a product can address.",
         icon: "ti-users",
         examples: [
-          "Sportswear designed for particular activities",
-          "Beverages developed for different occasions",
-          "Household products intended to make everyday tasks easier",
+          "Sportswear for particular activities",
+          "Beverages for different occasions",
+          "Household products for everyday tasks",
         ],
       },
       {

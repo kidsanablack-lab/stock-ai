@@ -13,17 +13,38 @@
 //   4. revenue split data, small calculations ("calc"), Scope Score
 //   5. fill every placeholder in the text, then put numbers that are calculated over anything typed in the content
 //   6. check the finished page: all required keys, no repeated React keys, no NaN or leftover {{ }}
+//
+// Optional content features (all off by default, so a page that does not use them is built exactly as before):
+//   sections.whatChanged.growth.bars          4 to 8 quarters (the last ones, oldest first). A bar whose year-ago quarter is not in the
+//                                             saved data needs a typed "yoy".
+//   sections.whatChanged.metricList           the four cards of "What changed", in order. A name from: Revenue, Operating income,
+//                                             Net income, Free cash flow, Operating margin (its note is in metricNotes), or a whole
+//                                             card typed as an object {label, value, change, tone, series, note}.
+//   options.analystTargets                    {low, high, avg}: price targets typed from another source, used instead of the saved data.
+//   sections.valuation.field.max / .title     replace the computed top of the scale / add a title to the range chart.
+//   sections.valuation.history.extraMultiples more rows for the multiples chart: [{name, now, avg}].
+//   sections.valuation.field.hideRows         names of range rows to leave out, for example ["Own P/E history"].
+//   sections.sourcesMethod.valuationNote      replaces the standard sentence under "How fair value is estimated".
+//   sections.valuation.history.peBars        P/E at fiscal year ends typed from another source (for example ten years from a data site):
+//                                             [{year, value}], oldest first, at least 5. The dashed line is the average of the last 5 bars,
+//                                             and the "Own P/E history" row uses all bars (its mark is called "<n>-yr avg").
+//   data.productsPeriod                       "latestQuarter" | "lastFiscalYear" | "previousFiscalYear": product shares are taken of that revenue
+//                                             instead of the sum of the listed products (use it when a small line, for example "OEM and other", is not listed).
+//   sections.valuation.noFair                 for a company with no fair value (free cash flow is negative). dcf.cases is still needed (it is not used).
+//                                             Writing noFair while the fair value model can run (free cash flow is positive) stops the build.
+//   sections.spotlight.chart.years (capex-vs-cash) a chart that gives its own years (and ocf, capex, left) keeps them, for example
+//                                             "FY25" and "Last 12 months", instead of the five fiscal years.
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import type { CompanyPageData } from "../company-next/types";
 import { applyScore, type DisplayValues } from "../scope-score/apply";
 import type { RawInputs } from "../scope-score/calculate";
 import { dcfCases, impliedGrowthPct } from "../company-data/dcf";
-import { money, pct1, signed } from "../company-data/format";
+import { money, pct1, pts, signed } from "../company-data/format";
 import { peAtYearEnd } from "../company-data/peHistory";
 import { cashAndReturnsNumbers, financialHighlightsMetrics, heroFacts, profitHistoryNumbers, roicText } from "../company-data/sections";
 import { closingShared, formulas, formulasNote, scoreHowToRead, scoringIntro, valuationNote } from "@/shared/methodology";
-import { factsOf, peerCaveat, peerCompany, rawOf } from "@/shared/peers";
+import { factsOf, peerCaveat, peerCompany, peerMetrics, rawOf } from "@/shared/peers";
 import { deepInterpolate, runCalc, type Vars } from "./expr";
 import { assertShape, assertUniqueLabels, fcfGrowthRate, guardSplit, guardTargets, needV, scanFinal } from "./guards";
 import { resolveOneTime } from "./oneTime";
@@ -125,9 +146,31 @@ export function buildCompanyPage(slug: string, content: CompanyContent): Company
   const peEx = price / epsUnder;
   const fcfUnder = fcfRep - oneT.ltm.fcfSigned;
 
-  const peHistory = peAtYearEnd(raw);
-  if (peHistory.length === 0) throw fail(`no P/E history in data/raw/${T}.json (ratios)`);
-  const peAverage = round1(peHistory.reduce((s, p) => s + p.value, 0) / peHistory.length);
+  // P/E at fiscal year ends: from the saved data, unless sections.valuation.history.peBars types them from another source.
+  // Typed bars: the dashed line (peAverage) is the average of the last 5 bars, and the "Own P/E history" row uses the average of all bars.
+  const typedBars = sec.valuation?.history?.peBars;
+  let peHistory: ReturnType<typeof peAtYearEnd>;
+  let peAverage: number;
+  let ownAvgPe: number;
+  let ownAvgName: string;
+  if (typedBars !== undefined) {
+    if (!Array.isArray(typedBars) || typedBars.length < 5) throw fail("sections.valuation.history.peBars needs at least 5 bars, each {year, value}, oldest first");
+    typedBars.forEach((p: any, i: number) => {
+      if (typeof p?.year !== "string" || p.year.trim() === "" || typeof p.value !== "number" || !Number.isFinite(p.value) || !(p.value > 0)) {
+        throw fail(`sections.valuation.history.peBars[${i}] needs year (text) and value (a positive number)`);
+      }
+    });
+    peHistory = typedBars.map((p: any) => ({ year: p.year, value: p.value })) as ReturnType<typeof peAtYearEnd>;
+    peAverage = round1(sum(typedBars.slice(-5).map((p: any) => p.value)) / 5);
+    ownAvgPe = sum(typedBars.map((p: any) => p.value)) / typedBars.length;
+    ownAvgName = `${typedBars.length}-yr avg`;
+  } else {
+    peHistory = peAtYearEnd(raw);
+    if (peHistory.length === 0) throw fail(`no P/E history in data/raw/${T}.json (ratios)`);
+    peAverage = round1(peHistory.reduce((s, p) => s + p.value, 0) / peHistory.length);
+    ownAvgPe = peAverage;
+    ownAvgName = "5-yr avg";
+  }
   const gap = (v: number) => Math.round((1 - v / peAverage) * 100);
 
   // Annual series
@@ -172,13 +215,22 @@ export function buildCompanyPage(slug: string, content: CompanyContent): Company
     : { cashB: need(lastOf(facts.cash), "cash"), debtB: need(lastOf(facts.debt), "debt"), sharesB: need(lastOf(facts.shares), "diluted shares"), asOf: fmtDate(facts.fiscalYearEnd) };
   const dcfInput = { fcf0: fcfUnder, netCash: bal.cashB - bal.debtB, shares: bal.sharesB };
   const model = dcfCases(dcfInput, content.dcf.cases);
-  const targets = guardTargets(slug, price, raw as any);
+  // Writing noFair while the model can run would give a page with a fair value and no texts for it, so the build stops.
+  if (model && sec.valuation?.noFair) {
+    throw fail("sections.valuation.noFair is written, but the fair value model can run now (free cash flow without one-time items is positive). Remove noFair and write the fair value texts (valuation.title, implied ...), or check the free cash flow.");
+  }
+  // Targets come from the saved data, unless the content file types them from another source (options.analystTargets).
+  // The same sanity checks (wrong price basis) apply to both.
+  const typedTargets = content.options?.analystTargets;
+  const targets = typedTargets
+    ? guardTargets(slug, price, { target: [{ targetLow: typedTargets.low, targetHigh: typedTargets.high, targetConsensus: typedTargets.avg }] })
+    : guardTargets(slug, price, raw as any);
 
   const ownEps = content.options?.ownPeBasis === "reported" ? epsLtm : epsUnder;
   const peValues = peHistory.map((p) => p.value);
   const ownLow = Math.round(Math.min(...peValues) * ownEps);
   const ownHigh = Math.round(Math.max(...peValues) * ownEps);
-  const ownMark = Math.round(peAverage * ownEps);
+  const ownMark = Math.round(ownAvgPe * ownEps);
   const fieldMax = Math.ceil((Math.max(model?.fairValues[2] ?? 0, targets.high, ownHigh) * 1.1) / 100) * 100;
 
   const val: Record<string, any> = {
@@ -229,7 +281,12 @@ export function buildCompanyPage(slug: string, content: CompanyContent): Company
       revG: revG.map(round1), revLast: lastOf(revS), revPrev: revS[revS.length - 2],
       opMarginFirst: opmS[0], opMarginLast: lastOf(opmS), opMarginChangeAbs: Math.abs(opmChange), opMarginDir: opmChange >= 0 ? "higher" : "lower",
       opMarginMin: opmMin, opMarginMax: Math.max(...opmS), opMarginLow: opmMin, opMarginLowYear: years[opmS.indexOf(opmMin)],
-      fcfFirst: fcfS[0], fcfLast: lastOf(fcfS), fcfMarginLast: (lastOf(fcfS) / lastOf(revS)) * 100, ocfLast: lastOf(ocfS), capexFirst: capexS[0], capexLast: lastOf(capexS),
+      fcfFirst: fcfS[0], fcfLast: lastOf(fcfS), fcfMarginLast: (lastOf(fcfS) / lastOf(revS)) * 100,
+      // The margin of the year before the last one (for "down from X in FY25" when the last 12 months are compared with it).
+      fcfMarginPrev: (fcfS[fcfS.length - 2] / revS[revS.length - 2]) * 100,
+      ocfLast: lastOf(ocfS), capexFirst: capexS[0], capexLast: lastOf(capexS),
+      // Yearly growth of operating cash flow over the saved years. Empty (so a text that uses it stops) if the first or last year is not positive.
+      ocfCagr: ocfS[0] > 0 && lastOf(ocfS) > 0 ? round1(((lastOf(ocfS) / ocfS[0]) ** (1 / (ocfS.length - 1)) - 1) * 100) : null,
       capexMultiple: capexS[0] > 0 ? lastOf(capexS) / capexS[0] : null,
       fcfStartWord: fcfS[0] < 0 ? "went from below zero to" : "is now",
       niLast: lastOf(niS),
@@ -283,7 +340,11 @@ export function buildCompanyPage(slug: string, content: CompanyContent): Company
     if (yoy === null) throw fail(`data.regions "${r.name}" needs prior or yoy`);
     return { name: String(r.name), share: round1((r.current / regTotal) * 100), value: round2(r.current), yoy: round1(yoy), priorShare: regPriorTotal ? round1((r.prior / regPriorTotal) * 100) : null };
   });
-  const prodTotal = sum(data.products.map((r: any) => asNum(r.valueB, `products "${r.name}".valueB`)));
+  const prodSum = sum(data.products.map((r: any) => asNum(r.valueB, `products "${r.name}".valueB`)));
+  // Shares are taken of the sum of the listed products, unless data.productsPeriod names the revenue to use (a line that is not listed stays out of the chart).
+  if (data.productsPeriod !== undefined && !periods[data.productsPeriod as string]) throw fail(`data.productsPeriod must be one of ${Object.keys(periods).join(", ")}`);
+  const prodTotal = data.productsPeriod === undefined ? prodSum : periods[data.productsPeriod as string][0][1];
+  if (prodSum > prodTotal * 1.02) throw fail(`data.products add up to ${prodSum.toFixed(2)}B, which is more than the revenue ${prodTotal.toFixed(2)}B that the shares are taken of. Check the amounts and data.productsPeriod.`);
   const prodV = data.products.map((r: any) => {
     const yoy = typeof r.yoy === "number" ? r.yoy : typeof r.priorB === "number" ? (r.valueB / r.priorB - 1) * 100 : null;
     if (yoy === null) throw fail(`data.products "${r.name}" needs priorB or yoy`);
@@ -366,20 +427,38 @@ export function buildCompanyPage(slug: string, content: CompanyContent): Company
     if (typeof n !== "string") throw fail(`sections.whatChanged.metricNotes."${label}" is missing`);
     return n;
   };
-  const metrics = [
-    { label: "Revenue", value: money(rev5[4]), change: `${chg(rev5[4], rev5[0])} vs a year ago`, tone: tone(rev5[4], rev5[0]), series: rev5.map(round1), note: note("Revenue") },
-    { label: "Operating income", value: money(op5[4]), change: `${chg(op5[4], op5[0])} vs a year ago`, tone: tone(op5[4], op5[0]), series: op5.map(round1), note: note("Operating income") },
-    { label: "Net income", value: money(ni5[4]), change: `${chg(ni5[4], ni5[0])} vs a year ago`, tone: tone(ni5[4], ni5[0]), series: ni5.map(round1), note: note("Net income") },
-    { label: "Free cash flow", value: money(fcf5[4]), change: `${chg(fcf5[4], fcf5[0])} vs a year ago`, tone: tone(fcf5[4], fcf5[0]), series: fcf5.map(round1), note: note("Free cash flow") },
-  ];
+  const metricBuilders: Record<string, () => any> = {
+    "Revenue": () => ({ label: "Revenue", value: money(rev5[4]), change: `${chg(rev5[4], rev5[0])} vs a year ago`, tone: tone(rev5[4], rev5[0]), series: rev5.map(round1), note: note("Revenue") }),
+    "Operating income": () => ({ label: "Operating income", value: money(op5[4]), change: `${chg(op5[4], op5[0])} vs a year ago`, tone: tone(op5[4], op5[0]), series: op5.map(round1), note: note("Operating income") }),
+    "Net income": () => ({ label: "Net income", value: money(ni5[4]), change: `${chg(ni5[4], ni5[0])} vs a year ago`, tone: tone(ni5[4], ni5[0]), series: ni5.map(round1), note: note("Net income") }),
+    "Free cash flow": () => ({ label: "Free cash flow", value: money(fcf5[4]), change: `${chg(fcf5[4], fcf5[0])} vs a year ago`, tone: tone(fcf5[4], fcf5[0]), series: fcf5.map(round1), note: note("Free cash flow") }),
+    "Operating margin": () => ({ label: "Operating margin", value: pct1(opm5[4]), change: `${pts(opm5[4] - opm5[0])} vs a year ago`, tone: tone(opm5[4], opm5[0]), series: opm5.map(round1), note: note("Operating margin") }),
+  };
+  const metricList: any[] = Array.isArray(wc.metricList) ? wc.metricList : ["Revenue", "Operating income", "Net income", "Free cash flow"];
+  const metrics = metricList.map((m, i) => {
+    if (typeof m === "string") {
+      const make = metricBuilders[m];
+      if (!make) throw fail(`sections.whatChanged.metricList[${i}]: "${m}" is not a known card (${Object.keys(metricBuilders).join(", ")}). Type the whole card as an object (label, value, change, tone, series, note) instead.`);
+      return make();
+    }
+    for (const k of ["label", "value", "change", "tone", "series", "note"]) {
+      if (m?.[k] === undefined) throw fail(`sections.whatChanged.metricList[${i}].${k} is missing`);
+    }
+    return m;
+  });
+  if (metrics.length < 3 || metrics.length > 6) throw fail("sections.whatChanged.metricList needs 3 to 6 cards (4 is the usual number)");
+
   const barSpec = wc.growth?.bars as any[];
-  if (!Array.isArray(barSpec) || (barSpec.length !== 4 && barSpec.length !== 5)) throw fail("sections.whatChanged.growth.bars needs 4 or 5 items (the last 4 or 5 quarters, oldest first, with quarter and fy labels)");
-  const off = 5 - barSpec.length;
+  const quartersSaved = facts.quarters.revenue.length;
+  if (!Array.isArray(barSpec) || barSpec.length < 4 || barSpec.length > 8 || barSpec.length > quartersSaved) {
+    throw fail(`sections.whatChanged.growth.bars needs 4 to 8 items (the last quarters, oldest first, with quarter and fy labels), and data/raw/${T}.json has ${quartersSaved} quarters`);
+  }
+  const revBars = arr(facts.quarters.revenue.slice(-barSpec.length), "quarterly revenue");
+  const yoyBars = facts.quarters.yoy.slice(-barSpec.length);
   const bars = barSpec.map((b, i) => {
-    const k = i + off;
-    const y = yoy5[k] ?? (typeof b.yoy === "number" ? b.yoy : null);
-    if (y === null) throw fail(`sections.whatChanged.growth.bars[${i}] needs "yoy": the saved data has no quarter a year before it (or use only the last 4 quarters)`);
-    return { quarter: b.quarter, fy: b.fy, value: round3(rev5[k]), yoy: round1(y) };
+    const y = yoyBars[i] ?? (typeof b.yoy === "number" ? b.yoy : null);
+    if (y === null) throw fail(`sections.whatChanged.growth.bars[${i}] needs "yoy": the saved data has no quarter a year before it (or use fewer, later quarters)`);
+    return { quarter: b.quarter, fy: b.fy, value: round3(revBars[i]), yoy: round1(y) };
   });
   const y3 = need(yoy5[3], "revenue growth of the quarter before the latest");
   const y4 = need(yoy5[4], "revenue growth of the latest quarter");
@@ -390,8 +469,8 @@ export function buildCompanyPage(slug: string, content: CompanyContent): Company
   };
 
   // Signals to watch
-  const sg = I(S("signalsToWatch"), "signalsToWatch");
-  const signalsToWatch = { title: sg.title, lead: sg.lead, labels: sg.labels, next: sg.next, howToRead: sg.howToRead, signals: sg.signals, source: sg.source };
+  const sg2 = I(S("signalsToWatch"), "signalsToWatch");
+  const signalsToWatch = { title: sg2.title, lead: sg2.lead, labels: sg2.labels, next: sg2.next, howToRead: sg2.howToRead, signals: sg2.signals, source: sg2.source };
 
   // Where the money comes from
   const wm = I(S("whereMoneyComes"), "whereMoneyComes");
@@ -413,17 +492,30 @@ export function buildCompanyPage(slug: string, content: CompanyContent): Company
   const va = I(S("valuation"), "valuation");
   const rows: any[] = [];
   if (model) rows.push({ name: "Cash flow (DCF)", low: model.fairValues[0], high: model.fairValues[2], mark: model.fair, markName: "Base" });
-  rows.push({ name: "Own P/E history", low: ownLow, high: ownHigh, mark: ownMark, markName: "5-yr avg" });
+  rows.push({ name: "Own P/E history", low: ownLow, high: ownHigh, mark: ownMark, markName: ownAvgName });
   rows.push({ name: "Analyst targets", low: targets.low, high: targets.high, mark: targets.avg, markName: "Average" });
+  const hiddenRows: string[] = Array.isArray(va.field?.hideRows) ? va.field.hideRows : [];
+  const shownRows = rows.filter((r) => !hiddenRows.includes(r.name));
   const multiples: any[] = [{ name: "P/E", now: round1(pe), avg: peAverage }];
   if (oneT.ltm.count > 0) {
     if (typeof va.history?.exName !== "string") throw fail("there are one-time items in the last 12 months, so sections.valuation.history.exName is needed (the name of the P/E row without them)");
     multiples.push({ name: va.history.exName, now: round1(peEx), avg: peAverage });
   }
+  // More multiples typed from another source (for example EV/EBITDA): the rows are added after the P/E rows.
+  for (const m of (va.history?.extraMultiples ?? []) as any[]) {
+    if (typeof m?.name !== "string" || typeof m.now !== "number" || !Number.isFinite(m.now) || typeof m.avg !== "number" || !Number.isFinite(m.avg)) {
+      throw fail("sections.valuation.history.extraMultiples: every item needs name (text) and now and avg (numbers)");
+    }
+    multiples.push({ name: m.name, now: m.now, avg: m.avg, ...(typeof m.peers === "number" ? { peers: m.peers } : {}) });
+  }
   const valuation: any = {
     title: va.title, lead: va.lead, labels: va.labels, price, priceDate: priceDateText, fair: model ? model.fair : null,
     ...(model ? {} : { noFair: va.noFair }),
-    field: { max: fieldMax, howToRead: va.field.howToRead, rows },
+    field: {
+      max: typeof va.field.max === "number" ? va.field.max : fieldMax,
+      ...(typeof va.field.title === "string" ? { title: va.field.title } : {}),
+      howToRead: va.field.howToRead, rows: shownRows,
+    },
     history: {
       title: va.history.title, years: [...peHistory, { year: "Now", value: round1(pe) }], peAverage, averagePeriod: "5-year",
       peSubtitle: va.history.peSubtitle, peHowToRead: va.history.peHowToRead, multiples, multiplesHowToRead: va.history.multiplesHowToRead,
@@ -471,11 +563,28 @@ export function buildCompanyPage(slug: string, content: CompanyContent): Company
   const moatEcosystem = I(S("moatEcosystem"), "moatEcosystem");
 
   // Competitors: numbers of the companies with data come from the saved API data
+  // A rival can be written as "peer" (its numbers must exist) or "peerIfAvailable" (numbers are used when data/raw has them,
+  // otherwise the rival is described in words only, with its chartNote). Content can use {{peers.count}} to follow that.
+  const hasPeerData = (t: string) => {
+    try {
+      peerMetrics(t);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  const rawRivals: any[] = sec.competitors?.companies ?? [];
+  V.peers = { count: rawRivals.filter((c) => c.kind !== "self" && (c.peer ?? c.peerIfAvailable) && hasPeerData(c.peer ?? c.peerIfAvailable)).length };
   const cp = I(S("competitors"), "competitors");
   const companies = (cp.companies as any[]).map((c) => {
     if (c.peer) {
       const { peer, ...rest } = c;
       return peerCompany(peer, rest);
+    }
+    if (c.peerIfAvailable) {
+      const { peerIfAvailable, name, ticker, chartNote, ...rest } = c;
+      if (hasPeerData(peerIfAvailable)) return peerCompany(peerIfAvailable, rest);
+      return { ...rest, name, ticker: ticker ?? peerIfAvailable, ...(chartNote ? { chartNote } : {}) };
     }
     return c;
   });
@@ -484,7 +593,7 @@ export function buildCompanyPage(slug: string, content: CompanyContent): Company
     title: cp.title, lead: cp.lead, labels: cp.labels, overviewTitle: cp.overviewTitle, overviewIntro: cp.overviewIntro,
     ...(cp.shares ? { shares: cp.shares } : {}),
     companies, compareTitle: cp.compareTitle, compareIntro: cp.compareIntro, compareHowToRead: cp.compareHowToRead,
-    caveat: peerCaveat(cp.caveatTickers, cp.caveatExtra),
+    caveat: peerCaveat((cp.caveatTickers as string[]).filter((t) => t === T || hasPeerData(t)), cp.caveatExtra),
     valuationTitle: cp.valuationTitle, valuationIntro: cp.valuationIntro, valuationHowToRead: cp.valuationHowToRead, source: cp.source,
   };
 
@@ -543,7 +652,7 @@ export function buildCompanyPage(slug: string, content: CompanyContent): Company
     formulasTitle: sx.formulasTitle, formulasIntro: sx.formulasIntro, formulas: formulas(fOver), formulasNote,
     scoringTitle: sx.scoringTitle, scoringIntro, categories: scored.categories,
     scoringNote: content.scoringNoteExtra ? `${SCORING_NOTE} ${I(content.scoringNoteExtra, "scoringNoteExtra")}` : SCORING_NOTE,
-    valuationTitle: sx.valuationTitle, valuationIntro: sx.valuationIntro, methods, valuationNote,
+    valuationTitle: sx.valuationTitle, valuationIntro: sx.valuationIntro, methods, valuationNote: typeof sx.valuationNote === "string" ? sx.valuationNote : valuationNote,
     freshnessTitle: sx.freshnessTitle, freshnessIntro: sx.freshnessIntro,
     timeline: [
       { date: fmtDate(facts.latestQuarter), label: "Latest reporting period ends" },
@@ -569,7 +678,7 @@ export function buildCompanyPage(slug: string, content: CompanyContent): Company
     const ch = sp.chart;
     let chart = ch;
     if (ch.kind === "capex-vs-cash") {
-      chart = { ...ch, years, ocf: ocfS.map(round1), capex: capexS.map(round1) };
+      chart = Array.isArray(ch.years) ? ch : { ...ch, years, ocf: ocfS.map(round1), capex: capexS.map(round1) };
     } else if (ch.kind === "stacked-share") {
       chart = {
         ...ch,

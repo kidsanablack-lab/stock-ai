@@ -32,7 +32,60 @@ export const TELECOM_DETAIL: BusinessModelDetail = {
       "However, recurring revenue does not automatically mean high profit. Companies must pay to operate and maintain their networks, serve customers, compete on price, and invest in infrastructure. The economics also differ between operators that build and operate their own networks and virtual operators that purchase network access from other providers.",
     ],
   },
+// Paste inside TELECOM_DETAIL in lib/mock/business-model-details/telecom.ts,
+// right after the `whatIsIt: { ... },` block.
+// It shows UNDER What Is It because placement is "whatIsIt".
+// Positions come from the text of this file: operators "build and operate their own
+// networks", virtual operators "purchase network access from other providers", and a
+// network operator "may sell access or capacity to another provider".
 
+  routes: {
+    placement: "whatIsIt",
+    caption:
+      "Some providers build and run their own network. Others buy access to another provider's network and serve their own customers.",
+    lanes: [
+      {
+        title: "Operator with its own network",
+        stops: [
+          {
+            title: "Network operator",
+            text: "Builds and operates its own network and serves customers directly",
+            tone: "main",
+            wide: true,
+          },
+          {
+            title: "Customers",
+            text: "Consumers, households, and businesses",
+            tone: "plain",
+          },
+        ],
+      },
+      {
+        title: "Virtual operator",
+        stops: [
+          {
+            title: "Network operator",
+            text: "Sells network access or capacity to another provider",
+            tone: "deep",
+          },
+          {
+            title: "Virtual operator",
+            text: "Buys network access and serves its own customers",
+            tone: "main",
+          },
+          {
+            title: "Customers",
+            text: "Consumers, households, and businesses",
+            tone: "plain",
+          },
+        ],
+      },
+    ],
+    callout:
+      "The economics differ between operators that build and operate their own networks and virtual operators that purchase network access from other providers.",
+    note:
+      "Simplified. Real providers can combine both, depending on which infrastructure they own and which they obtain from others.",
+  },
   flow: {
     sub: "From network investment to customer revenue",
 
@@ -237,7 +290,43 @@ export const TELECOM_DETAIL: BusinessModelDetail = {
       },
     ],
   },
+// Paste inside TELECOM_DETAIL in lib/mock/business-model-details/telecom.ts,
+// right after the `moneyGoes: { ... },` block.
+// It shows at the TOP of Where the Money Goes. No code or CSS change is needed
+// (uses the `moneyBridge` type already added for Energy).
+// Numbers: 100 - 60 - 15 - 5 = 20 profit. 20 + 15 - 30 = 5 free cash flow.
+// The page adds the lines up itself, so only the lines are typed here. {start}, {mid} and
+// {end} print the calculated amounts ($100, $20, $5). Do not type those numbers by hand.
+// Line names come from this file's own text: network and operating costs, depreciation and
+// financing, capital expenditure ("not the same as an operating expense recorded in the same
+// period"), and the Free Cash Flow metric.
 
+  moneyBridge: {
+    caption:
+      "Recurring revenue does not automatically mean high profit. Here is how {start} of revenue becomes free cash flow.",
+    unit: "$",
+    start: 100,
+    stages: [
+      { title: "Revenue", sub: "what customers pay" },
+      { title: "Profit", sub: "what the accounts show" },
+      { title: "Free cash flow", sub: "what is left in cash" },
+    ],
+    steps: [
+      [
+        { label: "Operating costs", value: -60 },
+        { label: "Depreciation", value: -15 },
+        { label: "Financing costs", value: -5 },
+      ],
+      [
+        { label: "Depreciation added back", value: 15 },
+        { label: "Capital spending", value: -30 },
+      ],
+    ],
+    callout:
+      "{start} of revenue left {mid} of profit, but only {end} of free cash flow. Network upgrades are cash spent on long-lived assets, while depreciation is a cost that was not paid in cash this period.",
+    note:
+      "Illustration only. The numbers are made up. This leaves out taxes, working capital, spectrum purchases, and dividends, and real providers differ by business mix.",
+  },
   growth: {
     drivers: {
       title: "What Can Drive Growth?",

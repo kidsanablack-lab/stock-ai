@@ -32,7 +32,51 @@ export const SEMICONDUCTORS_DETAIL: BusinessModelDetail = {
       "The distinction matters because different business models have different costs, capital requirements, risks, and financial metrics. A chip designer may depend heavily on external manufacturers, while a foundry must invest heavily in factories and manufacturing equipment.",
     ],
   },
+// Paste inside SEMICONDUCTORS_DETAIL in lib/mock/business-model-details/semiconductors.ts,
+// right after the `howItWorks: { ... },` block (any top-level spot works; order does not matter).
+// It shows at the TOP of How It Works, above the card, because placement is "howItWorks".
+// Company positions come from the text of this file (fabless relies on foundries and
+// external partners; TSMC makes chips others designed; an IDM does it "to varying degrees").
 
+  routes: {
+    placement: "howItWorks",
+    caption: "The same chip can pass through several companies or stay inside one.",
+    lanes: [
+      {
+        title: "Fabless route: several companies",
+        stops: [
+          { title: "Chip designer", text: "Designs the chip. NVIDIA, AMD", tone: "main" },
+          { title: "Foundry", text: "Makes the wafers. TSMC", tone: "deep" },
+          { title: "Partners", text: "Package and test the chips", tone: "soft" },
+          {
+            title: "Customers",
+            text: "Device makers, cloud providers, automotive and electronics businesses",
+            tone: "plain",
+          },
+        ],
+      },
+      {
+        title: "Integrated route: one company, to varying degrees",
+        stops: [
+          {
+            title: "Integrated device manufacturer",
+            text: "Designs and manufactures. How much is made in-house differs by company",
+            tone: "main",
+            wide: true,
+          },
+          {
+            title: "Customers",
+            text: "Device makers, cloud providers, automotive and electronics businesses",
+            tone: "plain",
+          },
+        ],
+      },
+    ],
+    callout:
+      "Do not assume every semiconductor company follows the same model. NVIDIA and AMD design chips and rely on external manufacturing, while TSMC manufactures chips designed by others.",
+    note:
+      "Simplified. Positions are read from the descriptions on this page, and real companies can mix models.",
+  },
   flow: {
     sub: "From an idea to a chip used in a product",
     steps: [
@@ -85,32 +129,33 @@ export const SEMICONDUCTORS_DETAIL: BusinessModelDetail = {
 
   howItWorks: {
     sub: "Four common business models",
+    variant: "options",
     intro:
       "Companies can participate in different parts of the semiconductor value chain. These categories are useful starting points, although real companies may combine activities or operate across multiple product categories.",
-    chain: [
+chain: [
       {
-        title: "Fabless — Design Without Owning Major Fabrication Plants",
+        title: "Fabless",
         text:
-          "Fabless companies design and sell chips but outsource much of their wafer manufacturing to foundries. They still need engineering teams, research and development, product validation, and supply-chain management.",
-        tag: "Examples: NVIDIA and AMD",
+          "Design chips without owning major fabrication plants. Fabless companies sell chips but outsource much of their wafer manufacturing to foundries. They still need engineering teams, research and development, product validation, and supply-chain management.",
+        tag: "NVIDIA, AMD",
       },
       {
-        title: "Foundry — Manufacturing Chips for Customers",
+        title: "Foundry",
         text:
-          "Foundries manufacture chips designed by other companies. Their economics depend on manufacturing technology, customer demand, factory utilization, production yields, and the ability to manage large capital investments.",
-        tag: "Example: TSMC",
+          "Manufacture chips for customers. Foundries make chips designed by other companies. Their economics depend on manufacturing technology, customer demand, factory utilization, production yields, and the ability to manage large capital investments.",
+        tag: "TSMC",
       },
       {
-        title: "Integrated Device Manufacturer — A More Integrated Model",
+        title: "Integrated device manufacturer",
         text:
-          "An integrated device manufacturer, or IDM, combines chip design and manufacturing to varying degrees. The balance between internal production and external manufacturing differs by company and product.",
-        tag: "A distinct model with company-specific variations",
+          "A more integrated model. An integrated device manufacturer, or IDM, combines chip design and manufacturing to varying degrees. The balance between internal production and external manufacturing differs by company and product.",
+        tag: "Varies",
       },
       {
-        title: "Other Semiconductor Businesses",
+        title: "Other businesses",
         text:
           "Some companies specialize in memory, semiconductor equipment, materials, chip-design software, or intellectual-property licensing. These businesses serve different parts of the industry and have different revenue and cost structures.",
-        tag: "Specialized business models",
+        tag: "Specialized",
       },
     ],
     outro:

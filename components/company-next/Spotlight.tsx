@@ -45,6 +45,7 @@ const C = {
   blue: "#2563eb",
   blueDeep: "#1e3a8a",
   blueBg: "#eef4ff",
+  noteBlue: "#263FA9", // deep-blue note panel, same color as SectionNote
   grey: "#cbd5e1",
   red: "#dc2626",
   redText: "#b91c1c",
@@ -466,20 +467,21 @@ export default function Spotlight({ data }: { data: SpotlightData }) {
           {/* 6: what to watch next */}
           <div
             style={{
-              background: C.blueBg,
-              borderRadius: 20,
-              padding: 28,
+              background: C.noteBlue,
+              borderRadius: 32,
+              padding: "28px 36px",
               display: "flex",
               flexDirection: "column",
               gap: 8,
+              color: "#ffffff",
             }}
           >
-            <h3 style={{ margin: 0, fontSize: 17, fontWeight: 600, color: C.ink }}>{data.watch.title}</h3>
-            <p style={{ margin: 0, maxWidth: 760, fontSize: 15, lineHeight: 1.6, color: C.text }}>{data.watch.text}</p>
+            <h3 style={{ margin: 0, fontSize: 17, fontWeight: 600, color: "#ffffff" }}>{data.watch.title}</h3>
+            <p style={{ margin: 0, maxWidth: 820, fontSize: 16, lineHeight: 1.75, color: "#ffffff" }}>{data.watch.text}</p>
             {data.watch.href ? (
               <a
                 href={data.watch.href}
-                style={{ fontSize: 14, fontWeight: 500, color: "#1d4ed8", textDecoration: "underline", textUnderlineOffset: 4 }}
+                style={{ fontSize: 14, fontWeight: 500, color: "#ffffff", textDecoration: "underline", textUnderlineOffset: 4 }}
               >
                 {data.watch.hrefLabel ?? "See the signals"}
               </a>

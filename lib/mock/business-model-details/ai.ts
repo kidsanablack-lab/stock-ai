@@ -38,7 +38,50 @@ export const AI_DETAIL: BusinessModelDetail = {
       "AI systems can make mistakes, produce misleading answers, or perform poorly when information is incomplete or a task falls outside their capabilities. Businesses therefore need to evaluate outputs, protect sensitive information, and decide where human review is necessary. The commercial value of AI depends not only on what a model can do, but also on how safely and effectively it works in real situations.",
     ],
   },
+// Paste inside AI_DETAIL in lib/mock/business-model-details/ai.ts,
+// right after the `whatIsIt: { ... },` block.
 
+  ecosystem: {
+    caption:
+      "Each layer builds on the ones below it, and customers pay at the top.",
+
+    // Bottom layer first.
+    layers: [
+      {
+        title: "Processors",
+        text: "Chips that train and run AI systems",
+        examples: ["NVIDIA"],
+      },
+      {
+        title: "Cloud and infrastructure",
+        text: "Computing capacity used to build and serve AI",
+        examples: ["Amazon", "Microsoft", "Google"],
+      },
+      {
+        title: "Model developers",
+        text: "Create the underlying AI technology",
+        examples: ["Google", "Meta"],
+      },
+      {
+        title: "AI services and APIs",
+        text: "Make models available through apps or APIs",
+        examples: ["Microsoft", "Amazon", "Google", "Palantir"],
+      },
+      {
+        title: "AI-powered software",
+        text: "Add AI to products customers already use",
+        examples: ["Microsoft", "Google", "Palantir"],
+      },
+    ],
+
+    customers: {
+      title: "Customers",
+      text: "Individuals, businesses, developers and industries pay when the product is worth its price",
+    },
+
+    note:
+      "Roles can overlap, but they are not the same business model. Examples are simplified from the company descriptions on this page.",
+  },
   flow: {
     sub:
       "An AI business turns technology into a useful product, delivers it to customers, and earns revenue when customers are willing to pay for the value they receive.",

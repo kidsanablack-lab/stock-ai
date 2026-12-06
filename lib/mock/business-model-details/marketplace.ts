@@ -223,7 +223,36 @@ export const marketplaceDetail: BusinessModelDetail = {
       },
     ],
   },
+// Paste inside marketplaceDetail in lib/mock/business-model-details/marketplace.ts,
+// right after the `makeMoney: { ... },` block (any top-level spot works; order does not matter).
+// It shows at the TOP of How They Make Money.
+// Numbers: GMV 1000 for both cases. Marketplace A keeps 10% -> revenue 100.
+// Marketplace B keeps 5% -> revenue 50. Ratio 100 / 50 = 2x.
+// The page calculates every revenue, the bar lengths and the ratio, so only the base and the
+// two rates are typed here. {base}, {ratio}, {high} and {low} print $1,000, 2x, 10% and 5%.
+// NOTE: the two marketplaces and both take rates are made up (this file gives no take rates).
+// They are not Amazon, Uber or any real company. The diagram assumes the marketplace recognizes
+// only its fee as revenue (an agent), which this file describes in the Revenue metric.
 
+  rateCompare: {
+    caption:
+      "Two marketplaces can facilitate the same value of transactions and still earn very different revenue, because the share they keep is not the same.",
+    unit: "$",
+    base: 1000,
+    baseLabel: "Gross merchandise volume (GMV)",
+    rateLabel: "Take rate",
+    resultLabel: "Revenue for the period",
+    cases: [
+      { title: "Marketplace A", ratePct: 10 },
+      { title: "Marketplace B", ratePct: 5 },
+    ],
+    summary: {
+      title: "the revenue from the same {base} of GMV",
+      text: "The higher take rate is {high} and the lower is {low}. GMV is the value traded on the platform, not the company's revenue.",
+    },
+    note:
+      "Illustration only. The marketplaces and take rates are made up, and they are not real companies. Real take rates depend on what the platform provides and how it recognizes revenue. This leaves out refunds, promotions, and costs.",
+  },
   moneyGoes: {
     sub: "What a marketplace needs to spend money on",
 

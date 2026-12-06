@@ -1,0 +1,535 @@
+{
+  "_sources": {
+    "note": "Updated Dec 6, 2026 for Q3 FY27. Numbers for the latest quarter come from NVIDIA’s own documents: the Nov 17, 2026 earnings release and CFO commentary (Form 8-K) and the Dec 4, 2026 Form 12b-25. Numbers carried over from the FY26 10-K and earlier releases were not re-checked against the filings (to confirm). Check every typed number with review-company nvidia --list.",
+    "GUIDE_REV, GUIDE_BAND, GUIDE_GM_LOW, GUIDE_GM_HIGH, GUIDE_OPEX": "NVIDIA Q3 FY27 earnings release (Form 8-K, Nov 17, 2026), outlook for Q4 FY27: revenue $130.0B plus or minus 3%, gross margin 71.0% to 72.0% (GAAP and non-GAAP), GAAP operating expenses about $11.0B. The quarter has an additional week.",
+    "GM_LATEST, DC_LATEST, DC_QOQ, DIV_Q, RETURNED_Q, BUYBACK_LEFT": "NVIDIA Q3 FY27 earnings release (Form 8-K, Nov 17, 2026): GAAP gross margin 74.8%, Data Center revenue $107.6B (up 21% from the previous quarter), next quarterly dividend $0.25 per share, $28.1B returned to shareholders in the quarter, $227.3B of buyback authorization left.",
+    "HYPER_LATEST, ACIE_LATEST, SUPPLY_COMMIT, SUPPLY_COMMIT_PREV, TOTAL_COMMIT, GUARANTEES": "NVIDIA Q3 FY27 CFO commentary (Form 8-K Exhibit 99.2, Nov 17, 2026), read in the copy published by Publicnow on MarketScreener: Hyperscale $60.1B and AI Clouds, Industrial & Enterprise $47.5B; supply commitments $390B (from $279B), total future commitments $518B; maximum gross exposure from guarantees $118.0B.",
+    "NON_US, NON_US_PRIOR, CUST_A, CUST_B, CUST_A_PRIOR, CUST_B_PRIOR, RND": "NVIDIA FY26 Form 10-K (to confirm against the filing)"
+  },
+  "meta": {
+    "ticker": "NVDA",
+    "shortName": "NVIDIA",
+    "kind": "chip and software",
+    "template": "standard",
+    "priceDate": "2026-12-04",
+    "updated": "2026-12-06",
+    "latestQuarterName": "Q3 FY27",
+    "latestReportDate": "2026-11-17"
+  },
+  "numbers": {
+    "GUIDE_REV": 130,
+    "GUIDE_BAND": 3,
+    "GUIDE_GM_LOW": 71,
+    "GUIDE_GM_HIGH": 72,
+    "GUIDE_OPEX": 11,
+    "GM_LATEST": 74.8,
+    "DC_LATEST": 107.6,
+    "DC_QOQ": 21,
+    "HYPER_LATEST": 60.1,
+    "ACIE_LATEST": 47.5,
+    "SUPPLY_COMMIT": 390,
+    "SUPPLY_COMMIT_PREV": 279,
+    "TOTAL_COMMIT": 518,
+    "GUARANTEES": 118,
+    "DIV_Q": 0.25,
+    "RETURNED_Q": 28.1,
+    "BUYBACK_LEFT": 227.3,
+    "NON_US": 31,
+    "NON_US_PRIOR": 41,
+    "CUST_A": 22,
+    "CUST_B": 14,
+    "CUST_A_PRIOR": 12,
+    "CUST_B_PRIOR": 11,
+    "RND": 18.5
+  },
+  "oneTimeItems": [],
+  "balanceLatest": {
+    "asOf": "2026-10-25",
+    "cashB": 53.512,
+    "debtB": 32.371,
+    "dilutedSharesB": 24.186,
+    "source": "NVIDIA Q3 FY27 earnings release (Nov 17, 2026), balance sheet at Oct 25, 2026 and Q3 income statement. Cash is cash and cash equivalents ($29.089B) plus marketable debt securities ($24.423B), which is NVIDIA’s own $53.5B figure. Publicly held equity stakes ($44.2B) and non-marketable securities ($65.5B) are not counted as cash. Debt is long-term debt ($32.371B, no short-term debt). Diluted shares are the Q3 weighted average (24.186B). Unaudited: the Q3 10-Q was not filed when this page was updated."
+  },
+  "data": {
+    "regionsPeriod": "lastFiscalYear",
+    "productsPeriod": "lastFiscalYear",
+    "regions": [
+      { "name": "United States", "current": "{{a.revLast * (100 - n.NON_US) / 100}}", "prior": "{{a.revPrev * (100 - n.NON_US_PRIOR) / 100}}" },
+      { "name": "Other countries", "current": "{{a.revLast * n.NON_US / 100}}", "prior": "{{a.revPrev * n.NON_US_PRIOR / 100}}" }
+    ],
+    "products": [
+      { "name": "Data Center", "valueB": 193.7, "yoy": 68, "note": "AI chips, networking and systems sold for data centers" },
+      { "name": "Gaming", "valueB": 16.0, "yoy": 41, "note": "GeForce graphics cards and game consoles" },
+      { "name": "Professional Visualization", "valueB": 3.2, "yoy": 70, "note": "Workstation graphics for designers and engineers" },
+      { "name": "Automotive", "valueB": 2.3, "yoy": 39, "note": "Chips and software for cars and driving systems" }
+    ]
+  },
+  "calc": {
+    "dcShare": "n.DC_LATEST / q.rev.4 * 100",
+    "hyperShare": "n.HYPER_LATEST / q.rev.4 * 100",
+    "hyperOfDc": "n.HYPER_LATEST / n.DC_LATEST * 100",
+    "revAdded": "q.rev.4 - q.rev.0",
+    "guideGrowth": "(n.GUIDE_REV / q.rev.1 - 1) * 100",
+    "guideGrowthLow": "(n.GUIDE_REV * (1 - n.GUIDE_BAND / 100) / q.rev.1 - 1) * 100",
+    "guideGrowthHigh": "(n.GUIDE_REV * (1 + n.GUIDE_BAND / 100) / q.rev.1 - 1) * 100",
+    "guideGrowth13": "(n.GUIDE_REV * 13 / 14 / q.rev.1 - 1) * 100",
+    "gmMid": "(n.GUIDE_GM_LOW + n.GUIDE_GM_HIGH) / 2",
+    "guideOpm": "c.gmMid - n.GUIDE_OPEX / n.GUIDE_REV * 100",
+    "dividendYield": "n.DIV_Q * 4 / price * 100",
+    "dividendPayoutQ": "6.026 / q.ni.4 * 100"
+  },
+  "scoreInputs": {
+    "topProductShare": { "value": "{{c.dcShare}}", "label": "Data Center, {{dates.qName}}" }
+  },
+  "dcf": {
+    "cases": [
+      { "g1": 0, "g2": 0.03, "gt": 0.025, "r": 0.09 },
+      { "g1": 0.2, "g2": 0.08, "gt": 0.03, "r": 0.08 },
+      { "g1": 0.35, "g2": 0.12, "gt": 0.035, "r": 0.08 }
+    ]
+  },
+  "formulaOverrides": {
+    "Net margin": "GAAP net income. It includes gains on stakes in other companies, which NVIDIA leaves out of its adjusted figure.",
+    "Net cash": "Positive means net cash. The Score input uses the FY26 year-end balance sheet from the data feed, which counts publicly held equity stakes as short-term investments. The text and the fair value use the Oct 25, 2026 balance sheet, where cash is cash plus marketable debt securities as NVIDIA defines it, and stakes in other companies are not counted as cash."
+  },
+  "scoringNoteExtra": "For {{co.short}}, the valuation inputs compare today’s multiples with a 5-year average that is lifted by years of low profit, so they look more favorable than the price alone would suggest.",
+  "sections": {
+    "hero": {
+      "name": "NVIDIA Corporation",
+      "sector": "Technology",
+      "logo": "/logos/nvidia-svgrepo-com.svg",
+      "description": "A chip and computing company whose graphics processors (GPUs) and software have become the main engine of AI, sold mostly to the cloud giants that build AI data centers.",
+      "source": "Financials from {{co.short}}’s {{fy.last}} Form 10-K (fiscal year ended {{fy.endDate}}) and the {{dates.qName}} earnings release (quarter ended {{dates.qEnd}}, reported {{dates.report}}). The Form 10-Q for that quarter had not been filed when this page was updated. Market data as of {{priceDate}}. Next report: late February 2027, date not yet confirmed."
+    },
+    "summary": {
+      "title": "{{co.short}} in 30 seconds",
+      "label": "AI summary",
+      "text": "{{co.short}} designs the chips and software that train and run AI. Cloud giants and AI companies buy them in huge numbers, so sales more than doubled in the latest quarter and {{co.short}} kept about ${{opMarginLtm|0}} of every $100 as operating profit. The risks are on the other side of the same coin: about {{c.dcShare|1}}% of sales come from data centers, and two customers made up {{n.CUST_A + n.CUST_B}}% of {{fy.last}} revenue. Since November the board has also opened an independent investigation, the CEO resigned and was reinstated, and {{co.short}} has reported material weaknesses in its internal controls and filed its latest quarterly report late.",
+      "highlight": {
+        "eyebrow": "Where the sales come from",
+        "value": "{{c.dcShare|1}}%",
+        "caption": "from Data Center, {{dates.qName}}",
+        "segments": [
+          { "label": "Data Center · cloud giants", "share": "{{c.hyperShare|1}}" },
+          { "label": "Data Center · other customers", "share": "{{(n.DC_LATEST - n.HYPER_LATEST) / q.rev.4 * 100|1}}" },
+          { "label": "Edge Computing", "share": "{{(q.rev.4 - n.DC_LATEST) / q.rev.4 * 100|1}}" }
+        ]
+      }
+    },
+    "scoreReasons": {
+      "takeaway": "NVIDIA scores top marks for growth, scale and profit, and a high mark for valuation because its P/E is far below its own 5-year average. Quality and risk hold the score back: margins swung a lot over five years, and almost all sales come from one business.",
+      "reasons": [
+        { "name": "Quality", "value": "{{profit.roic}}%", "label": "return on invested capital in {{fy.last}}, but the operating margin swung between {{a.opMarginMin|1}}% and {{a.opMarginMax|1}}% in five years", "href": "#history" },
+        { "name": "Scale", "value": "{{mcap}}", "label": "market cap, with ${{revLtm|0}}B of revenue in the last 12 months", "href": "#competitors" },
+        { "name": "Profitability", "value": "{{opMarginLtm|pct1}}", "label": "operating margin in the last 12 months, and {{fcfMarginRep|0}}% of sales kept as free cash flow", "href": "#highlights" },
+        { "name": "Revenue growth", "value": "{{ttmGrowth|signed}}", "label": "growth in the last 12 months, and {{a.revCagr|0}}% a year from {{fy.first}} to {{fy.last}}", "href": "#latest" },
+        { "name": "Risk", "value": "{{c.dcShare|1}}%", "label": "of {{dates.qName}} sales from Data Center, offset by net cash of {{bal.netCash|money}}", "href": "#strengths-risks" },
+        { "name": "Valuation", "value": "{{pe|1}}×", "label": "P/E, against its own 5-year average of {{peAvg|1}}×, which is inflated by years of low profit", "href": "#valuation" }
+      ]
+    },
+    "spotlight": {
+      "title": "NVIDIA’s boom rests on a few big buyers: two customers made up {{n.CUST_A + n.CUST_B}}% of its sales in {{fy.last}}",
+      "lead": "NVIDIA sells the chips, networking and software behind AI, mostly to the cloud giants that build AI data centers. Those buyers more than doubled their spending in a year, which is why NVIDIA’s sales did too. The other side of the same coin is that a handful of customers now carry a very large share of its sales, and chip demand has fallen hard before.",
+      "labels": [],
+      "chart": {
+        "kind": "stacked-share",
+        "title": "Share of NVIDIA’s revenue from its two largest direct customers, {{fy.prev}} and {{fy.last}}",
+        "howToRead": "Each bar adds up to 100% of NVIDIA’s revenue that year. Customers A and B are its two largest direct customers, the ones that pay NVIDIA directly. NVIDIA does not name them. The {{n.CUST_A_PRIOR + n.CUST_B_PRIOR}}% and {{n.CUST_A + n.CUST_B}}% totals are added up by Scope from the percentages NVIDIA reports.",
+        "legend": [
+          { "name": "Customer A", "color": "#76b900" },
+          { "name": "Customer B", "color": "#4c7a00" },
+          { "name": "Everyone else", "color": "#d4d4d8" }
+        ],
+        "rows": [
+          { "label": "{{fy.prev}}", "tag": "Top two customers: {{n.CUST_A_PRIOR + n.CUST_B_PRIOR}}%", "costs": { "revenue": 100, "parts": ["{{n.CUST_A_PRIOR}}", "{{n.CUST_B_PRIOR}}", "{{100 - n.CUST_A_PRIOR - n.CUST_B_PRIOR}}"] } },
+          { "label": "{{fy.last}}", "tag": "Top two customers: {{n.CUST_A + n.CUST_B}}%", "costs": { "revenue": 100, "parts": ["{{n.CUST_A}}", "{{n.CUST_B}}", "{{100 - n.CUST_A - n.CUST_B}}"] } }
+        ],
+        "callout": "Two direct customers bought {{n.CUST_A + n.CUST_B}}% of NVIDIA’s revenue in {{fy.last}}, up from {{n.CUST_A_PRIOR + n.CUST_B_PRIOR}}% a year earlier."
+      },
+      "numbers": [
+        { "value": "{{n.CUST_A + n.CUST_B}}%", "label": "of {{fy.last}} revenue from two direct customers ({{n.CUST_A}}% and {{n.CUST_B}}%)", "tone": "negative" },
+        { "value": "{{c.hyperShare|0}}%", "label": "of {{dates.qName}} sales from hyperscalers, the largest cloud providers", "tone": "neutral" },
+        { "value": "{{q.yoy.4|signed}}", "label": "revenue growth in {{dates.qName}}, to {{q.rev.4|money}}", "tone": "positive" },
+        { "value": "${{n.SUPPLY_COMMIT}}B", "label": "supply commitments, up from ${{n.SUPPLY_COMMIT_PREV}}B a quarter earlier", "tone": "neutral" }
+      ],
+      "wins": [
+        { "title": "Big buyers keep spending more", "detail": "Hyperscalers spent ${{n.HYPER_LATEST|1}}B in {{dates.qName}}, up 23% from the quarter before and 71% from a year earlier. Customers beyond the biggest clouds grew even faster, up 195% to ${{n.ACIE_LATEST|1}}B." },
+        { "title": "A new product cycle is ramping", "detail": "NVIDIA calls Vera Rubin its fastest architecture ramp ever. Vera Rubin NVL72 racks are running at partners including CoreWeave, Google Cloud, Microsoft Azure, Oracle Cloud Infrastructure and Nebius." }
+      ],
+      "breaks": [
+        { "title": "A few buyers can change everything", "detail": "If one big customer cuts spending or builds its own chips, sales fall fast. The list of top customers has narrowed, not widened." },
+        { "title": "Booms have ended before", "detail": "Revenue growth fell to {{a.revG.0|1}}% in {{fy.list.1}} after the gaming boom ended, and the operating margin dropped to {{a.opMarginLow|1}}%, against {{a.opMarginMax|1}}% in {{fy.list.3}}. The current boom is far bigger, so a pause would hit harder." }
+      ],
+      "watch": {
+        "title": "Next report: does growth hold near {{c.guideGrowth|0}}% with the same big buyers?",
+        "text": "NVIDIA guides ${{n.GUIDE_REV|0}}B for the January quarter, about +{{c.guideGrowth|0}}% against {{q.rev.1|money}} a year ago, with a gross margin of {{n.GUIDE_GM_LOW|0}}% to {{n.GUIDE_GM_HIGH|0}}%. The quarter has an extra week, so without it growth would be about +{{c.guideGrowth13|0}}% (a Scope estimate). The report expected in late February 2027 (date not yet confirmed) shows whether sales keep growing this fast while a few customers carry so much of them.",
+        "href": "#signals",
+        "hrefLabel": "See all signals to watch"
+      },
+      "source": "Sources: NVIDIA FY26 Form 10-K (direct customers and sales by platform, to confirm against the filing) and the Q3 FY27 earnings release and CFO commentary (Form 8-K, Nov 17, 2026) for hyperscale and other customers, the outlook, the commitments and the Vera Rubin ramp. NVIDIA does not name its direct customers. The {{fy.prev}} and {{fy.last}} totals for the top two customers are calculated by Scope."
+    },
+    "whatChanged": {
+      "title": "Sales grew {{q.yoy.4|0}}% to {{q.rev.4|money}}, and NVIDIA guides ${{n.GUIDE_REV|0}}B for a 14-week quarter while its gross margin dips",
+      "lead": "What changed since the last report: {{dates.qName}}, the quarter ended {{dates.qEnd}} (reported {{dates.report}}). NVIDIA had not filed the Form 10-Q for the quarter when this page was updated (see the first item under What to watch). The next report, Q4 FY27, is expected in late February 2027.",
+      "metricList": [
+        "Revenue",
+        "Operating income",
+        "Net income",
+        {
+          "label": "Data Center revenue",
+          "value": "${{n.DC_LATEST|1}}B",
+          "change": "+110% vs a year ago",
+          "tone": "positive",
+          "series": [51.2, 62.3, 75.2, 89.0, 107.6],
+          "note": "Up {{n.DC_QOQ}}% from the quarter before. Hyperscalers were ${{n.HYPER_LATEST|1}}B of it, and AI clouds, industrial and enterprise customers ${{n.ACIE_LATEST|1}}B, up 195% from a year ago."
+        }
+      ],
+      "metricNotes": {
+        "Revenue": "Data Center added about $56B of the extra ${{c.revAdded|1}}B. Growth was {{q.yoy.3|1}}% a quarter earlier and {{q.yoy.4|1}}% now.",
+        "Operating income": "The operating margin was {{q.opm.4|1}}%, up from {{q.opm.0|1}}% a year ago.",
+        "Net income": "GAAP profit. NVIDIA’s adjusted figure is $64.9B, because it leaves out gains and losses on stakes in other companies. Those added $1.8B in the quarter and about $25.5B over the first nine months of FY27."
+      },
+      "growth": {
+        "bars": [
+          { "quarter": "Q4", "fy": "FY25", "yoy": 78 },
+          { "quarter": "Q1", "fy": "FY26", "yoy": 69 },
+          { "quarter": "Q2", "fy": "FY26", "yoy": 56 },
+          { "quarter": "Q3", "fy": "FY26", "yoy": 62.5 },
+          { "quarter": "Q4", "fy": "FY26", "yoy": 73.2 },
+          { "quarter": "Q1", "fy": "FY27", "yoy": 85.2 },
+          { "quarter": "Q2", "fy": "FY27", "yoy": 105.9 },
+          { "quarter": "Q3", "fy": "FY27", "yoy": 103.2 }
+        ],
+        "verdictLabel": { "if": "q.yoy.4 - q.yoy.3", "then": "Accelerating", "else": "Easing" },
+        "verdict": {
+          "if": "q.yoy.4 - q.yoy.3",
+          "then": "Sales growth sped up to {{q.yoy.4|0}}% from {{q.yoy.3|0}}% a quarter earlier.",
+          "else": "Sales growth eased to {{q.yoy.4|0}}% from {{q.yoy.3|0}}% a quarter earlier, after four quarters of faster growth. It is still more than double a year ago."
+        },
+        "watch": "Next is the January quarter, which has 14 weeks instead of 13. NVIDIA guides ${{n.GUIDE_REV|0}}B, plus or minus {{n.GUIDE_BAND}}%, which is about +{{c.guideGrowth|0}}% against {{q.rev.1|money}} a year ago (about +{{c.guideGrowth13|0}}% without the extra week, a Scope estimate), so growth is expected to slow from {{q.yoy.4|0}}%."
+      },
+      "estimates": [
+        { "label": "Revenue", "unit": "B", "actual": "{{q.rev.4|2}}", "estimate": 109.0 }
+      ],
+      "good": [
+        { "title": "Data Center more than doubled", "detail": "${{n.DC_LATEST|1}}B, +110% vs a year ago", "meaning": "Data Center is {{c.dcShare|1}}% of NVIDIA’s sales, so its growth sets the pace for the whole company. It rose {{n.DC_QOQ}}% from the quarter before, driven by the Vera Rubin ramp, which NVIDIA calls its fastest ever." },
+        { "title": "Customers beyond the biggest clouds grew fastest", "detail": "AI clouds, industrial and enterprise ${{n.ACIE_LATEST|1}}B (+195%), against hyperscale ${{n.HYPER_LATEST|1}}B (+71%)", "meaning": "Hyperscalers, the largest cloud providers, were {{c.hyperOfDc|0}}% of Data Center sales, down from 69% a year earlier (a Scope calculation from NVIDIA’s two groups). Other buyers are growing faster, which widens the base." },
+        { "title": "Profit kept pace with sales", "detail": "{{q.opm.4|1}}% operating margin, up from {{q.opm.0|1}}%", "meaning": "NVIDIA kept about ${{q.opm.4|0}} of every $100 sold after running the business, the highest of the last five quarters." }
+      ],
+      "watch": [
+        { "title": "The report is late and controls are under review", "detail": "Form 10-Q not filed on time · material weaknesses in internal controls", "meaning": "On Dec 4 NVIDIA said it needs more time to file its 10-Q because of the board’s investigation, material weaknesses in its internal controls and a re-evaluation of certain shipments to Taiwan. It said earlier financial statements were not misstated. The {{dates.qName}} figures on this page come from the Nov 17 earnings release, not from a filed 10-Q." },
+        { "title": "Gross margin is guided down", "detail": "{{n.GM_LATEST}}% now → {{n.GUIDE_GM_LOW|0}}% to {{n.GUIDE_GM_HIGH|0}}% guided for Q4 FY27", "meaning": "The margin edged down this quarter as the Vera Rubin ramp began, and NVIDIA guides it lower again. Operating expenses are guided up to about ${{n.GUIDE_OPEX|0}}B, so the operating margin is expected to fall to about {{c.guideOpm|0}}% (a Scope calculation)." },
+        { "title": "Commitments and guarantees keep growing", "detail": "Supply commitments ${{n.SUPPLY_COMMIT}}B, up from ${{n.SUPPLY_COMMIT_PREV}}B · guarantees of up to ${{n.GUARANTEES|0}}B", "meaning": "NVIDIA is locking in supply, mostly memory, and backing some customers’ data center buildouts. That protects growth if demand holds, but it is a large bill if demand slows. NVIDIA says it has made no payments on its guarantees so far." }
+      ],
+      "source": "Sources: NVIDIA Q3 FY27 earnings release and CFO commentary (Form 8-K, Nov 17, 2026) for the results, the outlook, hyperscale and other customers, the commitments and the guarantees; NVIDIA Form 12b-25 (Dec 4, 2026) for the late filing, the control weaknesses and the shipment review; earlier NVIDIA releases for the Data Center figures of Q4 FY26 ($62.3B) and Q1 FY27 ($75.2B) and for the year-ago growth of the first four bars (rounded). The revenue estimate is an approximate consensus figure from press reports (about $109.0B, which differs slightly between data providers). Hyperscale’s share of Data Center sales, and the operating margin guide, are calculated by Scope."
+    },
+    "signalsToWatch": {
+      "title": "Next report: growth has to land near {{c.guideGrowth|0}}% in a 14-week quarter, and the gross margin has to stay in the guided {{n.GUIDE_GM_LOW|0}}% to {{n.GUIDE_GM_HIGH|0}}% range",
+      "lead": "Three numbers will show whether NVIDIA’s January quarter is good or not. Each one shows where last quarter, a year ago and NVIDIA’s own guidance sit, and what counts as strong or weak.",
+      "next": {
+        "date": "Late February 2027 (tentative)",
+        "note": "Q4 FY27, a 14-week quarter ending in late January. NVIDIA reported its January quarter on Feb 25 last year, but has not confirmed this year’s date."
+      },
+      "signals": [
+        {
+          "name": "Revenue growth",
+          "question": "Does growth hold near the guided ${{n.GUIDE_REV|0}}B, about +{{c.guideGrowth|0}}% against last year’s {{q.rev.1|money}}? The extra week is worth about 8% of the quarter’s sales by itself.",
+          "guidance": "${{n.GUIDE_REV|0}}B, plus or minus {{n.GUIDE_BAND}}%, or about +{{c.guideGrowthLow|0}}% to +{{c.guideGrowthHigh|0}}%. The quarter has an extra week.",
+          "format": "signedPercent",
+          "range": [40, 120],
+          "weakBelow": 86,
+          "strongFrom": 95,
+          "yearAgo": "{{q.yoy.1|1}}",
+          "lastQuarter": "{{q.yoy.4|1}}"
+        },
+        {
+          "name": "Gross margin",
+          "question": "Does the margin stay inside the guided {{n.GUIDE_GM_LOW|0}}% to {{n.GUIDE_GM_HIGH|0}}% range after the Vera Rubin ramp?",
+          "guidance": "{{n.GUIDE_GM_LOW|1}}% to {{n.GUIDE_GM_HIGH|1}}%, GAAP and non-GAAP",
+          "format": "percent",
+          "range": [68, 77],
+          "weakBelow": 71,
+          "strongFrom": 72,
+          "yearAgo": 75.0,
+          "lastQuarter": "{{n.GM_LATEST}}"
+        },
+        {
+          "name": "Operating margin",
+          "question": "Does the operating margin stay near {{c.guideOpm|0}}% as spending rises to about ${{n.GUIDE_OPEX|0}}B a quarter?",
+          "guidance": "About {{c.guideOpm|1}}%, calculated by Scope from the middle of the guided gross margin range, the guided revenue and the guided GAAP expenses",
+          "format": "percent",
+          "range": [55, 70],
+          "weakBelow": 62.5,
+          "strongFrom": 63.5,
+          "yearAgo": "{{q.opm.1|1}}",
+          "lastQuarter": "{{q.opm.4|1}}"
+        }
+      ],
+      "source": "Sources: NVIDIA Q3 FY27 earnings release and CFO commentary (Form 8-K, Nov 17, 2026) for the guidance, and the Q4 FY26 earnings release (Feb 25, 2026) for the year-ago gross margin (GAAP 75.0%). The operating margin guide is calculated by Scope: the middle of the {{n.GUIDE_GM_LOW}}% to {{n.GUIDE_GM_HIGH}}% gross margin minus ${{n.GUIDE_OPEX}}B of GAAP expenses on ${{n.GUIDE_REV}}B of revenue. The next report date is tentative. Red and green zones are Scope’s own thresholds and are not a forecast."
+    },
+    "whereMoneyComes": {
+      "title": "Nearly nine tenths of sales come from Data Center, and it earns far more of each dollar than the rest",
+      "lead": "{{a.revLast|money}} of revenue in {{fy.last}} (year ended {{fy.endDate}}), split by product line, by profit and by region. In FY27 NVIDIA changed how it reports: Data Center and Edge Computing, shown in the summary at the top.",
+      "labels": ["From {{fy.last}} 10-K"],
+      "periodLabel": "{{fy.last}}",
+      "comparedWith": "{{fy.prev}}",
+      "palette": ["#4D7C0F", "#76B900"],
+      "donutHowToRead": "Each slice is a product line, sized by its share of NVIDIA’s sales. Hover or tap a slice or a row to see its dollars. The pill shows growth versus {{fy.prev}}. The remaining {{(a.revLast - prod.0.value - prod.1.value - prod.2.value - prod.3.value) / a.revLast * 100|1}}% is OEM and other.",
+      "profit": {
+        "title": "Compute & Networking is 90% of sales but 93% of segment profit",
+        "explain": "Segment operating profit is revenue minus the costs of that business. NVIDIA keeps $67.30 of every $100 of Compute & Networking sales (the chips and networking sold to data centers) but only $40.80 of every $100 of Graphics sales (gaming and workstation cards). NVIDIA reports these two segments, not each product line, so the products are shown as two groups. The figures leave out a cost group called All Other.",
+        "revenueTotal": "{{a.revLast|money}}",
+        "profitTotal": "$139.3B",
+        "groupNames": { "a": "Graphics", "b": "Compute & Networking" },
+        "profitLabel": "segment operating profit",
+        "revenueShareA": 10.4,
+        "revenueShareB": 89.6,
+        "profitShareA": 6.6,
+        "profitShareB": 93.4,
+        "marginA": "40.8%",
+        "marginB": "67.3%",
+        "historyTitleB": "Compute & Networking share of NVIDIA’s sales",
+        "historyB": [
+          { "year": "{{fy.prev}}", "share": 89.0 },
+          { "year": "{{fy.last}}", "share": 89.6 }
+        ]
+      },
+      "regions": {
+        "title": "Seven in ten dollars come from the United States, and sales outside it fell from {{reg.1.priorShare|0}}% to {{reg.1.share|0}}% of the total",
+        "lead": "Where the revenue was earned in {{fy.last}}, by where the customer is headquartered, and how each area changed versus {{fy.prev}}. NVIDIA gives only the share outside the US, so the dollars are calculated by Scope from rounded percentages.",
+        "focus": {
+          "name": "Other countries",
+          "value": "{{reg.1.value|1}}",
+          "yoy": "{{reg.1.yoy|1}}",
+          "historyTitle": "Share of NVIDIA’s sales",
+          "history": [
+            { "year": "{{fy.prev}}", "share": "{{reg.1.priorShare|0}}" },
+            { "year": "{{fy.last}}", "share": "{{reg.1.share|0}}" }
+          ],
+          "note": "The fall reflects fast growth in the US and the loss of most China data center sales after US export limits. Revenue is assigned by where the customer is headquartered, not where the chips end up."
+        },
+        "howToRead": "Each box’s area is the area’s share of {{fy.last}} sales. The pill shows growth versus {{fy.prev}}, calculated by Scope."
+      },
+      "source": "Source: NVIDIA FY26 Form 10-K (year ended Jan 25, 2026) and the Q4 FY26 earnings release: revenue by market platform, the segment note, and the share of revenue outside the US. FY25 platform dollars were not available, so growth rates are as NVIDIA reports them. Shares are calculated by Scope and rounded to one decimal. Segment profit totals exclude All Other. These annual figures change only with the next 10-K."
+    },
+    "financialHighlights": {
+      "title": "Sales are up {{a.revUp}}% since {{fy.first}}, and margins are near record highs",
+      "lead": "The year ended {{fy.endDate}} ({{fy.last}}) compared with {{fy.prev}} and the four years before it.",
+      "notes": {
+        "Revenue": "Total sales for the year. Up {{a.revUp}}% since {{fy.first}}.",
+        "Net income": "Final profit after all costs and tax. {{fy.last}} includes gains on stakes in other companies, so operating income is the cleaner measure.",
+        "Earnings per share": "Diluted profit per share. Share count fell from 25.35B to 24.51B in four years because NVIDIA buys back shares.",
+        "Free cash flow": "Operating cash flow ({{a.ocfLast|money}}) minus spending on equipment and buildings ({{a.capexLast|money}}). NVIDIA needs very little capital for its own operations because other companies build its chips.",
+        "Operating margin": "NVIDIA keeps about ${{a.opMarginLast|0}} of every $100 sold after running the business, before tax.",
+        "Net margin": "NVIDIA keeps ${{a.niLast / a.revLast * 100|1}} of every $100 sold as final profit."
+      },
+      "source": "Source: NVIDIA Form 10-K for {{fy.last}} (year ended {{fy.endDate}}), income statement and cash flow statement. In its Dec 4, 2026 Form 12b-25 NVIDIA said that management’s and its auditor’s conclusions on internal control over financial reporting in that 10-K should no longer be relied on, and that the weaknesses did not misstate its earlier financial statements. Free cash flow is calculated by Scope as operating cash flow minus capital spending."
+    },
+    "valuation": {
+      "title": {
+        "above": "{{co.short}} trades about {{val.premiumAbs}}% above our base-case fair value, and {{peGapPct}}% {{peDir}} its own 5-year average P/E",
+        "below": "{{co.short}} trades about {{val.premiumAbs}}% below our base-case fair value, and {{peGapPct}}% {{peDir}} its own 5-year average P/E"
+      },
+      "lead": "Is the share price high or low compared with what {{co.short}}’s future cash is worth, what it used to trade at, and what analysts expect?",
+      "field": {
+        "howToRead": "Each bar is the range of value per share from one reference point, and the dot is its middle estimate. The dashed line is today’s price: where it sits to the right of the dot, the price looks high by that measure, and to the left, low."
+      },
+      "implied": {
+        "title": "To justify ${{price|0}}, free cash flow must grow only about {{val.needed|0}}% a year for five years, far below its pace since {{fy.first}}",
+        "text": "That is {{val.needed|1}}% a year for the next 5 years, then 6% a year for 5 more and 3% after that, discounted at 8% a year. Free cash flow grew {{val.fcfGrowth|1}}% a year from {{val.fcfGrowthLabel}}, but from a very low base of {{a.fcfFirst|money}}, and it will be hard to repeat at today’s size.",
+        "note": "About {{val.terminalSharePct}}% of the base-case value comes from after year 10, so a small change in growth or the discount rate moves the answer a lot. That is why there are three cases, and why the bear case assumes free cash flow stops growing. All three start from {{val.fcfBase|money}} of free cash flow in the last twelve months, add {{bal.netCash|money}} of net cash (as of {{bal.asOf}}, unaudited) and divide by {{bal.sharesB|2}}B diluted shares. Important limit: NVIDIA’s cash flow has swung more than Apple’s or Microsoft’s, it depends on a few customers, and the open board investigation and control weaknesses add uncertainty that this model does not price."
+      },
+      "history": {
+        "title": "NVIDIA’s P/E of {{pe|1}}× is {{peGapPct}}% {{peDir}} its own 5-year average, because profit grew faster than the share price",
+        "peHowToRead": "P/E is the price you pay for each $1 of yearly profit. The blue bar is now, and the dashed line is the average of the five fiscal year ends before it. The average is high because profit was very low in {{fy.list.0}} and {{fy.list.1}}.",
+        "multiplesHowToRead": "The bar shows how far NVIDIA’s P/E is above or below its own 5-year average, taken at fiscal year ends. A full bar means 50% or more away from it. The average is lifted by years when profit was small, and the last-12-month profit includes gains on stakes in other companies."
+      },
+      "source": "Sources: share price ${{price|2}} ({{priceDate}} close), fiscal-year-end multiples and analyst targets from Financial Modeling Prep (price targets: low ${{val.targetLow}}, high ${{val.targetHigh}}, average ${{val.targetAvg}}); NVIDIA {{fy.last}} Form 10-K and {{dates.qName}} earnings release (net cash and diluted shares as of {{bal.asOf}}, last-twelve-month revenue and EPS). The {{dates.qName}} figures are unaudited and NVIDIA had not filed its 10-Q for the quarter. P/E history uses trailing earnings, so it looks high when earnings were small. Fair value is Scope’s own discounted cash flow estimate under the assumptions shown, not a price target or investment advice."
+    },
+    "profitHistory": {
+      "title": "Sales grew {{a.revCagr|0}}% a year and operating profit {{a.opCagr|0}}% a year, starting from a flat {{fy.list.1}}",
+      "lead": "Five years of results, {{fy.first}} to {{fy.last}}: how fast {{co.short}} grew, how much profit it keeps from each sale, and how well it uses its money.",
+      "growth": {
+        "title": "One flat year in {{fy.list.1}}, then growth of {{a.revG.1|0}}%, {{a.revG.2|0}}% and {{a.revG.3|0}}%",
+        "note": "Sales grew only {{a.revG.0|1}}% in {{fy.list.1}} when demand for gaming cards fell, then AI demand lifted them {{a.revG.1|0}}% in {{fy.list.2}}, {{a.revG.2|0}}% in {{fy.list.3}} and {{a.revG.3|0}}% in {{fy.list.4}}. Profit swings more than sales: the operating margin fell to {{a.opMarginLow|1}}% in {{a.opMarginLowYear}} and rose to {{a.opMarginMax|1}}% in {{fy.list.3}}."
+      },
+      "margins": {
+        "title": "Operating margin is up {{a.opMarginChangeAbs|1}} points since {{fy.first}}, but gross margin dipped to 71.1% in {{fy.last}}",
+        "howToRead": "Each line is one margin over five years, with the ring on {{fy.last}}. The pill is the change in percentage points since {{fy.first}}. Gross margin fell from 75.0% to 71.1% in {{fy.last}}, recovered to {{n.GM_LATEST}}% in {{dates.qName}}, and NVIDIA guides it to {{n.GUIDE_GM_LOW|0}}% to {{n.GUIDE_GM_HIGH|0}}% for the next quarter."
+      },
+      "returns": {
+        "title": "NVIDIA earns far more on its money than the money costs, with returns that have risen sharply",
+        "note": "ROIC is operating profit after tax divided by average shareholders’ equity plus debt. Cost of capital (8%) is Scope’s own assumption, the same as the base case in the valuation. ROIC was 100.6% in {{fy.prev}} and {{profit.roic|1}}% in {{fy.last}} as equity grew faster than profit. ROE is about 102% (the {{fy.prev}} ROIC and the ROE are to confirm)."
+      },
+      "source": "Source: NVIDIA Form 10-K for {{fy.first}} to {{fy.last}} (income statement, balance sheet and cash flow statement). Fiscal years end in late January. Margins, growth rates, free cash flow and returns are calculated by Scope. The Q4 FY26 earnings release gives the gross margins of {{fy.last}} (71.1%) and the year before (75.0%)."
+    },
+    "cashAndReturns": {
+      "title": "{{co.short}} returned {{cash.returnedLastPct}}% of its {{fy.last}} free cash flow and holds more cash than debt",
+      "lead": "How much cash NVIDIA makes, how much it gives back through buybacks and dividends, and whether it still holds more cash than debt. In {{dates.qName}} NVIDIA returned ${{n.RETURNED_Q|1}}B, and ${{n.BUYBACK_LEFT|1}}B of buyback authorization was left.",
+      "returned": {
+        "title": "In five years {{co.short}} returned {{cash.returned5|money}}, about {{cash.returned5Pct}}% of the {{cash.fcf5y|money}} of free cash flow it earned",
+        "howToRead": "Each year has two bars: the free cash flow {{co.short}} earned and what it paid out as dividends and buybacks. The pill is payout as a share of free cash flow, and turns dark blue above 100%.",
+        "fcfNote": "Free cash flow is cash from operations ({{a.ocfLast|money}} in {{fy.last}}) minus spending on equipment and buildings ({{a.capexLast|money}}), which leaves {{a.fcfLast|money}}."
+      },
+      "how": {
+        "title": "{{cash.buyLast / cash.returnedLast * 100|0}}% of what NVIDIA returned in {{fy.last}} was buybacks, and the share count is falling slowly",
+        "stats": [
+          { "label": "Returned in {{fy.last}}", "value": "{{cash.returnedLast|money}}", "note": "{{cash.returnedLastPct}}% of free cash flow" },
+          { "label": "Dividend per share", "value": "${{n.DIV_Q}} a quarter", "note": "Paid since Oct 1, 2026, against $0.04 for the whole of {{fy.last}}. The next payment is on Dec 23, 2026." },
+          { "label": "Dividend yield", "value": "{{c.dividendYield|1}}%", "note": "${{n.DIV_Q}} × 4 divided by the share price in the valuation section (a Scope calculation)" },
+          { "label": "Payout ratio in {{dates.qName}}", "value": "{{c.dividendPayoutQ|0}}%", "note": "of net income: $6.0B of dividends paid against {{q.ni.4|money}} of profit, so there is a lot of room to raise it" }
+        ]
+      },
+      "cushion": {
+        "title": "{{co.short}} still holds more cash than debt, but the cushion is down to about {{bal.netCash|money}} on {{bal.asOf}}",
+        "currentRatioNote": "A ratio above 1 means current assets cover bills due within a year. At the end of {{fy.last}} the ratio was about {{cur.ratio|1}}. On {{bal.asOf}} current assets were $222.0B against $54.4B of current liabilities, a ratio of 4.1 (a Scope calculation).",
+        "howToRead": "Net cash is cash and short-term investments minus interest-bearing debt. The charts use the year-end balance sheets ({{fy.last}}: {{fy.endDate}}), which do not show the 2026 borrowing. On {{bal.asOf}} NVIDIA held ${{bal.cashB|1}}B of cash and marketable debt securities against ${{bal.debtB|1}}B of debt, after raising $24.9B of new debt in the first nine months of FY27, so net cash was about {{bal.netCash|money}}. Stakes in other companies ($44.2B publicly held and $65.5B not publicly traded on {{bal.asOf}}) are not counted as cash."
+      },
+      "source": "Sources: NVIDIA Form 10-K for {{fy.first}} to {{fy.last}} (cash flow statement and balance sheet; {{fy.last}} as of {{fy.endDate}}); NVIDIA Q3 FY27 earnings release (Form 8-K, Nov 17, 2026) for the balance sheet at {{bal.asOf}}, the nine-month cash flow statement, the dividend and the buyback authorization. The {{dates.qName}} figures are unaudited and the 10-Q had not been filed. Buybacks are the cash paid in the year, so they can differ from the amount NVIDIA reports as repurchased. Debt is short-term plus long-term debt, without leases. Free cash flow is calculated by Scope. Dividend yield uses the share price in the valuation section."
+    },
+    "strengthsRisks": {
+      "title": "NVIDIA’s strengths are exceptional, but its sales depend on a few customers, its board is investigating its CEO, and booms like this have ended before",
+      "strengths": [
+        { "icon": "ti-shield-check", "name": "Competitive advantage", "finding": "Its chips, networking and CUDA software work together, so customers who build on them find it hard to switch.", "evidence": [{ "value": "${{n.RND|1}}B", "label": "R&D in {{fy.last}}, up 43% and {{n.RND / a.revLast * 100|1}}% of sales (to confirm)" }, { "value": "{{n.GM_LATEST|1}}%", "label": "gross margin in {{dates.qName}}" }], "why": "Keeps customers building on NVIDIA and supports premium prices." },
+        { "icon": "ti-chart-bar", "name": "Strong profitability", "finding": "NVIDIA keeps far more of each dollar than almost any large company, and the share keeps rising.", "evidence": [{ "value": "{{opMarginLtm|1}}%", "label": "operating margin, last 12 months" }, { "value": "{{q.opm.4|1}}%", "label": "operating margin in {{dates.qName}}, up from {{q.opm.0|1}}% a year earlier" }], "why": "More profit left to reinvest and return to shareholders." },
+        { "icon": "ti-rocket", "name": "Growth", "finding": "AI demand is lifting sales faster than for any other company of this size.", "evidence": [{ "value": "{{ttmGrowth|signed}}", "label": "revenue growth, last 12 months" }, { "value": "{{q.yoy.4|signed}}", "label": "revenue growth in {{dates.qName}}" }], "why": "Fast growth at this scale is rare, and it makes up for a high price." },
+        { "icon": "ti-building-factory-2", "name": "Demand", "finding": "NVIDIA’s fastest product ramp ever, Vera Rubin, is shipping, and the cloud giants keep spending.", "evidence": [{ "value": "${{n.HYPER_LATEST|1}}B", "label": "from cloud giants (hyperscalers) in {{dates.qName}}, {{c.hyperShare|0}}% of sales" }, { "value": "${{n.SUPPLY_COMMIT}}B", "label": "supply commitments, up from ${{n.SUPPLY_COMMIT_PREV}}B a quarter earlier" }], "why": "Customers are still adding capacity, and NVIDIA is buying supply years ahead to meet it." },
+        { "icon": "ti-flag", "name": "Market position", "finding": "The leader in chips for AI data centers.", "evidence": [{ "value": "{{mcap}}", "label": "market cap on {{priceDate}}" }, { "value": "{{revLtm|money}}", "label": "revenue in the last 12 months, more than 6 times AMD’s" }], "why": "Scale lowers costs and attracts the best software developers." },
+        { "icon": "ti-coin", "name": "Financial strength", "finding": "NVIDIA holds more cash than debt and produces a lot of free cash.", "evidence": [{ "value": "+{{bal.netCash|money}}", "label": "net cash on {{bal.asOf}}" }, { "value": "{{fcfRep|money}}", "label": "free cash flow, last 12 months" }], "why": "NVIDIA can fund research, supply deals and buybacks without needing outside money, though it has borrowed in 2026." }
+      ],
+      "risks": [
+        { "icon": "ti-scale", "name": "Governance and internal controls", "level": 3, "finding": "The board is investigating the CEO’s conduct, NVIDIA reports material weaknesses in its internal controls, and its latest quarterly report is late.", "evidence": [{ "value": "Dec 4, 2026", "label": "NVIDIA told the SEC it needs more time to file its Q3 Form 10-Q, citing control weaknesses and a re-evaluation of certain shipments to Taiwan" }, { "value": "Nov 12 to 23", "label": "the CEO resigned after the board opened an independent investigation on Nov 8, and was reinstated on Nov 23. The investigation continues" }], "why": "NVIDIA says the weaknesses did not misstate earlier financial statements, but management’s and its auditor’s earlier conclusions on internal controls should no longer be relied on. The investigation covers the CEO’s relationships, a former sales executive and possible export-control violations. Outcomes such as leadership changes, fines or revised figures could affect the shares. The {{dates.qName}} figures on this page are from the earnings release, not from a filed 10-Q." },
+        { "icon": "ti-users", "name": "Customer concentration", "level": 3, "finding": "A handful of customers buy most of the chips.", "evidence": [{ "value": "{{n.CUST_A}}% and {{n.CUST_B}}%", "label": "of {{fy.last}} revenue from two direct customers, up from {{n.CUST_A_PRIOR}}% and {{n.CUST_B_PRIOR}}%" }, { "value": "{{c.hyperShare|0}}%", "label": "of {{dates.qName}} sales from hyperscalers" }], "why": "If one big customer cuts its spending or builds its own chips, sales fall fast. The list of top customers has narrowed, not widened." },
+        { "icon": "ti-activity", "name": "Boom and bust risk", "level": 3, "finding": "Chip demand has gone up and down hard before.", "evidence": [{ "value": "{{a.revG.0|signed}}", "label": "revenue growth in {{fy.list.1}}, after the gaming boom ended" }, { "value": "{{a.opMarginLow|1}}%", "label": "operating margin in {{a.opMarginLowYear}}, against {{a.opMarginMax|1}}% in {{fy.list.3}}" }], "why": "The current boom is far bigger, so a pause in AI spending could hit profit much harder than it did in {{fy.list.1}}." },
+        { "icon": "ti-arrows-exchange", "name": "Commitments and customer financing", "level": 3, "finding": "NVIDIA has promised to buy a great deal of supply and backs some customers’ buildouts.", "evidence": [{ "value": "${{n.SUPPLY_COMMIT}}B", "label": "supply commitments on {{bal.asOf}}, up from ${{n.SUPPLY_COMMIT_PREV}}B a quarter earlier and mostly multi-year memory purchases. Total future commitments are ${{n.TOTAL_COMMIT}}B" }, { "value": "${{n.GUARANTEES|1}}B", "label": "maximum gross exposure from guarantees for customers’ data center buildouts. NVIDIA says it has made no payments so far" }], "why": "If demand slows, NVIDIA still owes suppliers and landlords. Most of the guarantee exposure ($105B at most) is credit support for a campus leased to OpenAI under 20-year leases, and it takes effect building by building, starting in fiscal 2029. Receivables also rose to $81.0B, or 64 days of sales (60 a quarter earlier), partly because of longer payment terms on large multi-quarter agreements." },
+        { "icon": "ti-world", "name": "China and export rules", "level": 2, "finding": "US rules limit what NVIDIA can sell in China, and NVIDIA is re-checking some of its own shipments for compliance.", "evidence": [{ "value": "$2.4B", "label": "of Data Center Hopper products shipped to China in {{dates.qName}}, while the Q4 outlook assumes $0 of Data Center compute revenue from China" }, { "value": "{{reg.1.share|0}}%", "label": "of {{fy.last}} sales from outside the US, down from {{reg.1.priorShare|0}}%" }], "why": "NVIDIA has already lost most of that business. On Dec 4 it said it is re-evaluating certain shipments of controlled products in Taiwan, and that possible fines or penalties for any noncompliance are a risk." },
+        { "icon": "ti-swords", "name": "Competition", "level": 2, "finding": "Rivals and NVIDIA’s own customers are building alternative chips.", "evidence": [{ "value": "$45.4B", "label": "AMD revenue in the last 12 months, against NVIDIA’s {{revLtm|money}}" }, { "value": "{{c.dcShare|1}}%", "label": "of NVIDIA’s {{dates.qName}} sales from one business, Data Center" }], "why": "Custom chips from cloud giants and chip designers such as Broadcom aim at the same spending. NVIDIA’s lead is wide today, but its margin is the prize everyone wants to share." }
+      ],
+      "source": "Sources: NVIDIA {{fy.last}} 10-K; the {{dates.qName}} earnings release and CFO commentary (Form 8-K, Nov 17, 2026) for hyperscalers, commitments, guarantees, receivables and China shipments; the CEO transition and reinstatement announcements (Forms 8-K, Nov 12 and Nov 23, 2026); the Form 12b-25 filed Dec 4, 2026; AMD data from Financial Modeling Prep; Scope’s valuation. All risk ratings are Scope’s own."
+    },
+    "moatEcosystem": {
+      "title": "NVIDIA’s moat is wide because developers build on its software, and the biggest threat is its own customers",
+      "lead": "Why rivals struggle to take NVIDIA’s customers, how the loop keeps them building, and who NVIDIA depends on in return.",
+      "sources": [
+        { "name": "Switching costs", "score": 9, "weight": 30, "test": "Would a customer lose something by leaving?", "answer": "Yes. AI software is written for NVIDIA’s CUDA tools, so moving to another chip means rewriting and retesting code.", "evidence": { "value": "{{n.GM_LATEST|1}}%", "label": "gross margin in {{dates.qName}}, even with rising customer spending" }, "wear": "Cloud giants are building their own chips and software layers that reduce the need for CUDA.", "trend": "eroding" },
+        { "name": "Intangible assets", "score": 9, "weight": 25, "test": "Does NVIDIA own things rivals cannot copy?", "answer": "Yes. Years of chip design, software and networking know-how are protected by patents and secrecy.", "evidence": { "value": "${{n.RND|1}}B", "label": "R&D spending in {{fy.last}}, up 43% (to confirm)" }, "wear": "AI chips are a fast-moving field, so today’s lead must be earned again every product cycle.", "trend": "stable" },
+        { "name": "Network effects", "score": 7, "weight": 15, "test": "Does the product get better as more people join?", "answer": "Partly. More developers on CUDA bring more tools and trained engineers, which attracts more developers.", "evidence": { "value": "${{n.HYPER_LATEST|1}}B", "label": "from hyperscalers in {{dates.qName}}, who build the platforms others use" }, "wear": "Open software standards could let developers move more easily.", "trend": "stable" },
+        { "name": "Cost advantage", "score": 6, "weight": 15, "test": "Can NVIDIA make or buy things cheaper than rivals?", "answer": "Somewhat. Large orders give buying power for chips and memory, but NVIDIA depends on others to build its chips.", "evidence": { "value": "${{n.SUPPLY_COMMIT}}B", "label": "supply commitments, which lock in supply" }, "wear": "Memory costs are rising, and one manufacturing region carries much of the supply.", "trend": "eroding" },
+        { "name": "Brand power", "score": 6, "weight": 15, "test": "Can NVIDIA charge more because of its name?", "answer": "Partly. Buyers choose it as the safe choice for AI, but business buyers judge mainly on speed and cost.", "evidence": { "value": "{{opMarginLtm|1}}%", "label": "operating margin, last 12 months" }, "wear": "Big customers negotiate hard and can switch part of their orders.", "trend": "stable" }
+      ],
+      "notCounted": { "name": "Efficient scale", "text": "Not counted. The AI chip market is large and growing, with well-funded rivals, so market size alone does not protect NVIDIA." },
+      "narrowing": "Customers building their own chips and software layers could narrow the moat, and export rules limit where NVIDIA can sell.",
+      "loop": {
+        "title": "Why developers keep building on NVIDIA",
+        "steps": [
+          { "title": "Buy the chips", "text": "Cloud providers and AI companies buy NVIDIA systems to train and run AI." },
+          { "title": "Write code for them", "text": "Developers use NVIDIA’s CUDA tools, so their software runs fastest on NVIDIA hardware." },
+          { "title": "Libraries and skills grow", "text": "More tools, tutorials and trained engineers appear around CUDA." },
+          { "title": "Switching feels costly", "text": "Moving to another chip means rewriting code, retraining staff and retesting results." },
+          { "title": "Buy the next generation", "text": "The customer stays and buys the next generation of NVIDIA systems." }
+        ],
+        "note": "This is a loop that can happen, not a result that is guaranteed."
+      },
+      "reliance": {
+        "rows": [
+          { "group": "Customers", "level": 3, "who": "Cloud giants, AI labs, enterprises and governments", "gives": "Money and large, repeat orders", "gets": "AI chips, networking and software", "note": "Two direct customers were {{n.CUST_A + n.CUST_B}}% of {{fy.last}} revenue, so a few buyers carry a lot of weight." },
+          { "group": "Suppliers", "level": 3, "who": "Chip manufacturers, memory makers and packaging firms", "gives": "Chip manufacturing and parts", "gets": "Very large, steady orders", "note": "NVIDIA designs its chips but others build them, and few can be swapped quickly. Memory is the pinch point now: supply commitments reached ${{n.SUPPLY_COMMIT}}B on {{bal.asOf}}, mostly multi-year memory purchases." },
+          { "group": "Partners", "level": 2, "who": "Server makers, cloud providers, financing partners", "gives": "Systems, reach and capital", "gets": "Priority access to chips and shared growth", "note": "Useful but replaceable, as long as NVIDIA keeps its own software and systems." },
+          { "group": "Developers", "level": 2, "who": "Software engineers, research labs, open-source projects", "gives": "Code, tools and trained users", "gets": "Free tools and a large base to build for", "note": "Developers lock NVIDIA in, but they can also move if a good alternative appears." },
+          { "group": "Competitors", "level": 2, "who": "AMD, Broadcom, Intel and the cloud giants’ own chips", "gives": "Pressure on price and features", "gets": "A rival to beat, sometimes a customer", "note": "Some rivals are also customers. A cloud giant can buy NVIDIA chips today and design its own tomorrow.", "rival": true },
+          { "group": "Distributors", "level": 1, "who": "System integrators, resellers and PC makers", "gives": "Local reach and support", "gets": "A margin on each sale", "note": "NVIDIA sells most data center systems directly or through large partners, which limits how much it needs them." }
+        ]
+      },
+      "source": "Sources: NVIDIA {{fy.last}} 10-K, {{dates.qName}} earnings release and CFO commentary. Scores, weights and reliance ratings are Scope’s own judgement, not measured figures."
+    },
+    "competitors": {
+      "title": "NVIDIA is far bigger, faster growing and more profitable than AMD or Intel, but its biggest rivals may be its own customers",
+      "lead": "Who NVIDIA competes with, how it compares with AMD and Intel on the same basis, and where its revenue stands against theirs.",
+      "overviewIntro": "Rivals split by how they compete for NVIDIA’s customers.",
+      "shares": {
+        "title": "Revenue of three chip makers, last 12 months, share of the combined total",
+        "memberNoun": "chip makers",
+        "measureLabel": "share of the three chip makers’ revenue",
+        "items": [
+          { "name": "NVIDIA", "value": 77.5, "self": true },
+          { "name": "Intel", "value": 12.8 },
+          { "name": "AMD", "value": 9.7 }
+        ],
+        "note": "Share of the combined revenue of these three companies only, not a market share. It is not measured in units shipped or in AI chips alone. Intel and AMD sell many products besides data center chips. Scope calculated the shares on Dec 6, 2026 from each company’s last-12-month revenue in the saved data: NVIDIA $361.8B, Intel $59.9B and AMD $45.4B."
+      },
+      "companies": [
+        { "peer": "NVDA", "id": "nvda", "kind": "self", "desc": "AI chips, networking and software" },
+        { "peer": "AMD", "id": "amd", "kind": "direct", "desc": "Data center, PC and gaming chips" },
+        { "peer": "INTC", "id": "intc", "kind": "direct", "desc": "PC and server processors, and chip manufacturing" },
+        { "id": "avgo", "name": "Broadcom", "ticker": "AVGO", "kind": "indirect", "desc": "Networking chips and custom AI chips for cloud giants", "chartNote": "Not in the charts: its figures were not available from Scope’s data source." },
+        { "id": "goog", "name": "Alphabet", "ticker": "GOOGL", "kind": "indirect", "desc": "Cloud, search and its own AI chips (TPUs)", "chartNote": "Not in the charts: it is mainly a customer, and its own chips compete only for part of its AI needs." },
+        { "id": "msft", "name": "Microsoft", "ticker": "MSFT", "kind": "future", "desc": "Cloud giant that buys AI chips and is building its own" }
+      ],
+      "compareIntro": "One card per measure, one bar per company, best first. Blue is NVIDIA, grey bars are AMD and Intel.",
+      "caveatTickers": ["NVDA", "AMD", "INTC"],
+      "source": "Sources: NVIDIA, AMD and Intel filings via Financial Modeling Prep, loaded from the saved API data. NVIDIA’s data was refreshed on Dec 6, 2026 and the AMD and Intel data on an earlier day. Growth compares with the same 12 months a year earlier. Free cash flow is operating cash flow minus capital spending. Broadcom and Alphabet are described in words because comparable figures were not loaded."
+    },
+    "sourcesMethod": {
+      "sources": [
+        { "title": "SEC filings", "topic": "Reported financials", "text": "Annual (10-K) and quarterly (10-Q) reports and event reports (8-K) for NVIDIA, AMD and Intel, and NVIDIA’s late-filing notice (Form 12b-25). The primary source for financial figures." },
+        { "title": "Company investor relations", "topic": "Outlook and guidance", "text": "Earnings releases, CFO commentary and slides published by the company. Management’s guidance and commitments come from here." },
+        { "title": "Market data providers", "topic": "Share price, market cap, estimates and price targets", "text": "Share price, market cap, analyst targets and fiscal-year-end multiples from Financial Modeling Prep. Prices are closing prices, and Scope shows the date." },
+        { "title": "News coverage", "topic": "Industry and news context", "text": "Press reports used for the approximate analyst consensus and for context. Where a figure comes only from the press, Scope says so." }
+      ],
+      "documents": [
+        { "name": "{{fy.last}} annual report", "date": "Feb 2026", "type": "10-K", "source": "SEC filings", "use": "Business, risks, segments, customers and annual financials" },
+        { "name": "Q4 FY26 earnings release", "date": "Feb 2026", "type": "8-K", "source": "SEC filings", "use": "Product-line revenue for {{fy.last}} and year-ago margins" },
+        { "name": "{{dates.qName}} earnings release", "date": "{{dates.report}}", "type": "8-K", "source": "SEC filings", "use": "Headline results, Data Center revenue, balance sheet, cash flow and guidance" },
+        { "name": "{{dates.qName}} CFO commentary", "date": "{{dates.report}}", "type": "8-K exhibit", "source": "Company investor relations", "use": "Hyperscale and other customers, commitments, guarantees and China shipments" },
+        { "name": "Late filing notice for the {{dates.qName}} 10-Q", "date": "Dec 4, 2026", "type": "12b-25", "source": "SEC filings", "use": "Internal control weaknesses, the board investigation and the shipment review" },
+        { "name": "CEO transition and reinstatement", "date": "Nov 12 and Nov 23, 2026", "type": "8-K", "source": "SEC filings", "use": "Leadership changes during the board investigation" },
+        { "name": "AMD and Intel financials", "date": "Nov 2026", "type": "Data feed", "source": "Market data providers", "use": "Rival financials, each on its own latest 12 months" },
+        { "name": "Analyst consensus and price targets", "date": "Dec 2026", "type": "Estimates", "source": "Market data providers", "use": "Price targets and the approximate revenue consensus for the quarter" }
+      ],
+      "methods": [
+        { "name": "Discounted cash flow", "what": "Estimates value per share from future free cash flow under three stated cases, starting from the last 12 months. This sets the fair value (${{val.fair}} in the base case).", "limit": "The result moves a lot when assumptions change. About {{val.terminalSharePct}}% of the value comes from after year 10, and NVIDIA’s cash flow is harder to predict than most." },
+        { "name": "Historical multiples", "what": "Compares today’s P/E with NVIDIA’s own range over the last five fiscal year ends.", "limit": "The past P/Es are high because profit was small, so they say little about what is fair today." },
+        { "name": "Analyst price targets", "what": "Shows the range and average of published targets from analysts who follow NVIDIA.", "limit": "Targets are opinions, usually for 12 months ahead, and they often follow the share price." }
+      ],
+      "freshness": [
+        { "dataset": "Income statement", "period": "{{dates.qName}} (ended {{dates.qEnd}})", "sourceDate": "{{dates.report}}", "updated": "{{updated}}", "status": "Pending", "limit": "From the earnings release. NVIDIA had not filed its 10-Q for the quarter on {{updated}} and said it intends to file within the five-day extension, so the figures are unaudited. GAAP basis. Annual figures use {{fy.last}} (ended {{fy.endDate}}). Last-12-month figures add the last four quarters." },
+        { "dataset": "Balance sheet", "period": "{{fy.endDate}} (annual) and {{bal.asOf}} (text and fair value)", "sourceDate": "Feb 2026 and {{dates.report}}", "updated": "{{updated}}", "status": "Pending", "limit": "Charts and the Score use the year-end snapshot. The text and the fair value use the {{bal.asOf}} balance sheet from the earnings release, which is unaudited." },
+        { "dataset": "Cash flow", "period": "{{fy.last}} plus the latest quarters", "sourceDate": "{{dates.report}}", "updated": "{{updated}}", "status": "Pending", "limit": "Last-12-month free cash flow adds the last four quarters. Quarterly figures come from subtracting year-to-date totals and are unaudited for the latest quarter." },
+        { "dataset": "Share price and market cap", "period": "Not applicable", "sourceDate": "{{priceDate}} close", "updated": "{{updated}}", "status": "Verified", "limit": "Closing price only, and it will move before the next report." },
+        { "dataset": "Analyst estimates and targets", "period": "Next 12 months", "sourceDate": "Dec 2026", "updated": "{{updated}}", "status": "Pending", "limit": "Consensus differs between providers and changes before earnings. Shown only as analyst view." },
+        { "dataset": "Rival financials", "period": "Each company’s latest 12 months", "sourceDate": "Nov 2026", "updated": "{{updated}}", "status": "Verified", "limit": "Each company is on its own latest 12 months and latest fiscal year-end balance sheet, so the dates differ slightly. The exact dates are in the note under the Competitors charts. Broadcom is not in the charts." },
+        { "dataset": "Controls and investigation", "period": "As of Dec 4, 2026", "sourceDate": "Dec 4, 2026", "updated": "{{updated}}", "status": "Pending", "limit": "The board’s investigation is ongoing and its outcome is not known. Scope reports only what NVIDIA has disclosed." },
+        { "dataset": "Customer counts", "period": "Not applicable", "sourceDate": "Not applicable", "updated": "Not applicable", "status": "Unavailable", "limit": "NVIDIA does not name its largest customers, so Scope shows their share of revenue ({{n.CUST_A}}% and {{n.CUST_B}}% in {{fy.last}}) instead." }
+      ],
+      "source": "Sources: NVIDIA, AMD and Intel filings and earnings materials, Financial Modeling Prep market data and press coverage, as of {{updated}}. The score, fair value and ratings are Scope’s own methods, shown in full above."
+    },
+    "bottomLine": {
+      "title": "An exceptional business, but one that depends on a few big customers, a boom that has ended before, and a board investigation that is not finished",
+      "scoreSummary": "Top grades for growth, scale and profit, held back by swinging margins and sales that depend on one business.",
+      "items": [
+        { "icon": "ti-briefcase", "label": "The business", "verdict": "Exceptional", "tone": "positive", "text": "{{profit.roic}}% return on invested capital, a {{opMarginLtm|0}}% operating margin and sales that more than doubled last quarter. The moat is built on software that customers find hard to leave.", "href": "#moat", "hrefLabel": "See the moat" },
+        {
+          "icon": "ti-tag",
+          "label": "The price",
+          "verdict": { "above": "Above our estimate", "below": "Below our estimate" },
+          "tone": { "above": "negative", "below": "positive" },
+          "text": {
+            "above": "A P/E of {{pe|1}}× against {{peAvg|1}}× on average, and about {{val.premiumAbs}}% above our base-case fair value of ${{val.fair}}. The estimate depends on growth holding for years.",
+            "below": "A P/E of {{pe|1}}× against {{peAvg|1}}× on average, and about {{val.premiumAbs}}% below our base-case fair value of ${{val.fair}}. The estimate depends on growth holding for years, and it does not price the open investigation."
+          },
+          "href": "#valuation",
+          "hrefLabel": "See the valuation"
+        },
+        { "icon": "ti-alert-triangle", "label": "What to watch", "verdict": "Controls and concentration", "tone": "negative", "text": "NVIDIA reported material weaknesses in its internal controls, its latest 10-Q is late and the board’s investigation continues. Two customers were {{n.CUST_A + n.CUST_B}}% of {{fy.last}} sales, and {{c.dcShare|0}}% of sales come from Data Center. The gross margin is guided down to {{n.GUIDE_GM_LOW|0}}% to {{n.GUIDE_GM_HIGH|0}}%.", "href": "#strengths-risks", "hrefLabel": "See the risks" }
+      ],
+      "note": "This is Scope’s summary of the evidence above, not a call to buy or sell. A great business can still be a poor purchase at the wrong price, and a low price can reflect real risk."
+    },
+    "closing": {
+      "companies": [
+        { "name": "Microsoft", "ticker": "MSFT", "reason": "A cloud giant that spends $115.9B a year on data centers, much of it on AI chips.", "href": "/company/microsoft", "logo": "/logos/microsoft-svgrepo-com.svg" },
+        { "name": "Apple", "ticker": "AAPL", "reason": "The other giant that designs its own chips, selling them inside devices instead of to data centers.", "href": "/company/apple", "logo": "/logos/apple-logo-svgrepo-com.svg" },
+        { "name": "Alphabet", "ticker": "GOOGL", "reason": "A big NVIDIA customer that also builds its own AI chips, called TPUs.", "href": "/company/google", "logo": "/logos/google-svgrepo-com.svg" }
+      ]
+    }
+  }
+}

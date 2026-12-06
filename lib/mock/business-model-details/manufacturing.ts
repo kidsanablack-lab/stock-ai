@@ -61,7 +61,83 @@ export const MANUFACTURING_DETAIL: BusinessModelDetail = {
       "The central business challenge is to produce goods that customers want at a price that can cover the full cost of serving those customers and provide an adequate return on the resources invested in the business.",
     ],
   },
+// Paste inside MANUFACTURING_DETAIL in lib/mock/business-model-details/manufacturing.ts,
+// right after the `whatIsIt: { ... },` block.
+// It shows UNDER What Is It because placement is "whatIsIt". No code or CSS change is needed
+// (uses the `routes` type already added for Semiconductors, Telecom and Cloud).
+// Positions come from the text of this file: a company may "design, manufacture, and sell its
+// own branded products"; brand owners may "outsource much of their production to external
+// manufacturing partners" (Apple, AMD); TSMC "manufactures chips designed by customers";
+// a component supplier "may make only one part of a product". TSMC is not named as Apple's
+// partner because this file does not say so.
 
+  routes: {
+    placement: "whatIsIt",
+    caption:
+      "Manufacturing does not always mean one company does everything. The same product can come from one company or several.",
+    lanes: [
+      {
+        title: "Brand owner that makes its own products: one company",
+        stops: [
+          {
+            title: "Manufacturer with its own brand",
+            text: "Designs, manufactures, and sells its own branded products",
+            tone: "main",
+            wide: true,
+          },
+          {
+            title: "Customers",
+            text: "Consumers, retailers, and distributors",
+            tone: "plain",
+          },
+        ],
+      },
+      {
+        title: "Brand owner that outsources production: several companies",
+        stops: [
+          {
+            title: "Brand owner or designer",
+            text: "Owns the design and relies on external manufacturers. Apple, AMD",
+            tone: "main",
+          },
+          {
+            title: "External manufacturer",
+            text: "Makes products to the customer's design. TSMC makes chips designed by its customers",
+            tone: "deep",
+          },
+          {
+            title: "Customers",
+            text: "Consumers, retailers, and distributors",
+            tone: "plain",
+          },
+        ],
+      },
+      {
+        title: "Component supplier: one part of a bigger product",
+        stops: [
+          {
+            title: "Component maker",
+            text: "Makes one part of a product",
+            tone: "main",
+          },
+          {
+            title: "Other manufacturer",
+            text: "Uses the part in a larger product",
+            tone: "deep",
+          },
+          {
+            title: "Customers",
+            text: "Consumers, retailers, and distributors",
+            tone: "plain",
+          },
+        ],
+      },
+    ],
+    callout:
+      "Manufacturing does not always mean owning every factory involved. Product design, supplier relationships, manufacturing execution, and brand ownership may sit with different companies.",
+    note:
+      "Simplified. Positions are read from the descriptions on this page, and real companies can mix models.",
+  },
   flow: {
     sub:
       "The typical journey from product requirements to a delivered product and eventual payment.",
@@ -287,7 +363,44 @@ export const MANUFACTURING_DETAIL: BusinessModelDetail = {
       },
     ],
   },
+// Paste inside MANUFACTURING_DETAIL in lib/mock/business-model-details/manufacturing.ts,
+// right after the `moneyGoes: { ... },` block.
+// It shows at the TOP of Where the Money Goes. No code or CSS change is needed
+// (uses the `moneyBridge` type already added for Energy, Telecom and Hardware).
+// Numbers: 100 - 45 - 15 - 10 = 30 gross profit (the same 70% cost of goods sold as the
+// example in How It Works). 30 - 12 - 8 - 5 = 5 free cash flow.
+// The page adds the lines up itself, so only the lines are typed here. {start}, {mid} and
+// {end} print the calculated amounts ($100, $30, $5). Do not type those numbers by hand.
+// Line names come from this file's own text: materials and components, production labor,
+// factory overhead, selling and administration, R&D, inventory, and capital expenditure.
 
+  moneyBridge: {
+    caption:
+      "Revenue, profit, and cash flow are different measures. Here is how {start} of revenue becomes free cash flow.",
+    unit: "$",
+    start: 100,
+    stages: [
+      { title: "Revenue", sub: "what was sold" },
+      { title: "Gross profit", sub: "after production costs" },
+      { title: "Free cash flow", sub: "what is left in cash" },
+    ],
+    steps: [
+      [
+        { label: "Materials and components", value: -45 },
+        { label: "Production labor", value: -15 },
+        { label: "Factory overhead", value: -10 },
+      ],
+      [
+        { label: "Selling, administration, and R&D", value: -12 },
+        { label: "Inventory built up", value: -8 },
+        { label: "Capital spending", value: -5 },
+      ],
+    ],
+    callout:
+      "{start} of revenue left {mid} of gross profit, but only {end} of free cash flow. Operating costs, inventory built ahead of demand, and capital spending all take cash that gross profit does not show.",
+    note:
+      "Illustration only. The numbers are made up. This treats every cost as paid in cash and leaves out taxes, financing, and customer payment timing, and real manufacturers differ by product and business model.",
+  },
   growth: {
     drivers: {
       title: "What can drive growth?",

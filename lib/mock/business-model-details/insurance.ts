@@ -38,9 +38,9 @@ export const INSURANCE_DETAIL: BusinessModelDetail = {
     ],
   },
 
-  flow: {
+   flow: {
     sub: "From assessing risk to paying claims and managing financial obligations.",
-
+ 
     steps: [
       {
         title: "Assess the risk",
@@ -48,18 +48,18 @@ export const INSURANCE_DETAIL: BusinessModelDetail = {
           "Evaluate the applicant, the type of coverage requested, the likelihood of a claim, and the potential cost of that claim.",
         icon: "ti-shield-check",
         examples: [
-          "An auto insurer evaluates driving and vehicle risk.",
-          "A life insurer assesses factors relevant to mortality risk.",
+          "Driving and vehicle risk",
+          "Mortality risk factors",
         ],
       },
       {
         title: "Price the policy",
         text:
-          "Set a premium intended to cover expected claims, operating expenses, risk uncertainty, and an appropriate return while remaining competitive.",
+          "Set a premium intended to cover expected claims, expenses, risk uncertainty, and an appropriate return while remaining competitive.",
         icon: "ti-calculator",
         examples: [
-          "Higher expected claim costs may require higher premiums.",
-          "Policy deductibles and coverage limits affect the insurer's exposure.",
+          "Higher expected claims, higher premium",
+          "Deductibles and coverage limits",
         ],
       },
       {
@@ -68,8 +68,8 @@ export const INSURANCE_DETAIL: BusinessModelDetail = {
           "Receive payments according to the policy's terms. Premium cash received is not automatically the same as revenue earned during that period.",
         icon: "ti-cash",
         examples: [
-          "A customer pays for auto coverage.",
-          "A business pays for property or liability coverage.",
+          "Auto coverage payments",
+          "Property or liability coverage",
         ],
       },
       {
@@ -78,8 +78,8 @@ export const INSURANCE_DETAIL: BusinessModelDetail = {
           "Investigate claims, determine coverage, pay eligible claims or benefits, and estimate amounts that remain payable in the future.",
         icon: "ti-file-invoice",
         examples: [
-          "An insurer pays for covered vehicle damage.",
-          "A life insurer pays a death benefit when policy conditions are satisfied.",
+          "Covered vehicle damage",
+          "Life insurance death benefit",
         ],
       },
       {
@@ -88,8 +88,8 @@ export const INSURANCE_DETAIL: BusinessModelDetail = {
           "Invest assets while considering the timing and uncertainty of future claims, liquidity needs, investment risks, and regulatory requirements.",
         icon: "ti-chart-line",
         examples: [
-          "An insurer holds liquid assets for expected claim payments.",
-          "Investment portfolios are managed in light of future obligations.",
+          "Liquid assets for expected claims",
+          "Portfolio managed around obligations",
         ],
       },
     ],
@@ -242,7 +242,47 @@ export const INSURANCE_DETAIL: BusinessModelDetail = {
       },
     ],
   },
+// Paste inside INSURANCE_DETAIL in lib/mock/business-model-details/insurance.ts,
+// right after the `moneyGoes: { ... },` block.
+// Numbers: premium base 100. Lower claims year: 65 + 5 + 12 + 11 = 93 -> 93%, +$7 kept.
+// Higher claims year: 75 + 5 + 12 + 11 = 103 -> 103%, -$3. The page adds these up itself,
+// so only the rows are typed here.
 
+  moneySplit: {
+    caption:
+      "Out of every $100 of earned premium, most pays claims. What is left is the underwriting result.",
+    unit: "$",
+    base: 100,
+    ratioLabel: "combined ratio",
+    resultLabels: {
+      gain: "underwriting profit",
+      loss: "underwriting loss",
+    },
+    cases: [
+      {
+        title: "Lower claims year",
+        rows: [
+          { label: "Claims and policy benefits", value: 65 },
+          { label: "Claims administration", value: 5 },
+          { label: "Distribution and acquisition", value: 12 },
+          { label: "Operating expenses", value: 11 },
+        ],
+      },
+      {
+        title: "Higher claims year",
+        rows: [
+          { label: "Claims and policy benefits", value: 75 },
+          { label: "Claims administration", value: 5 },
+          { label: "Distribution and acquisition", value: 12 },
+          { label: "Operating expenses", value: 11 },
+        ],
+      },
+    ],
+    callout:
+      "Above 100% means costs exceeded premium, an underwriting loss. The combined ratio leaves out investment income, so it is not the whole earnings picture.",
+    note:
+      "Illustration only. The numbers are made up. This shows a property and casualty insurer before investment income, reserve changes, reinsurance and catastrophe years. Life and health insurers are measured differently.",
+  },
   growth: {
     drivers: {
       title: "What Drives Growth?",
@@ -398,69 +438,66 @@ export const INSURANCE_DETAIL: BusinessModelDetail = {
     ],
   },
 
-  metrics: {
+   metrics: {
     sub:
       "These metrics help explain insurance economics, but definitions and usefulness differ by insurance type and company reporting practices.",
-
+ 
     items: [
       {
         label: "Premiums Written",
         fullName: "Gross or Net Premiums Written",
         text:
-          "The premiums associated with policies issued or renewed during a period. Gross premiums are measured before certain reinsurance effects; net premiums written reflect the relevant reinsurance adjustments. This measures insurance business produced, not necessarily revenue earned during the same period or cash collected.",
+          "What it measures: the premiums associated with policies issued or renewed during a period. Gross premiums are measured before certain reinsurance effects; net premiums written reflect the relevant reinsurance adjustments. Why it matters: it shows how much insurance business was produced. Limitation: it is not necessarily revenue earned during the same period or cash collected.",
         icon: "ti-file-invoice",
       },
       {
         label: "Premiums Earned",
         fullName: "Earned Premiums",
         text:
-          "The portion of premiums recognized as relating to insurance coverage provided during a period. Premiums may be collected before all the related coverage has been provided, so premiums earned and cash received are not the same measure.",
+          "What it measures: the portion of premiums recognized as relating to insurance coverage provided during a period. Why it matters: it matches premiums to the coverage actually provided in that period. Limitation: premiums may be collected before all the related coverage has been provided, so premiums earned and cash received are not the same measure.",
         icon: "ti-calendar",
       },
       {
         label: "Loss Ratio",
-        fullName: "Loss Ratio",
         text:
-          "Generally, incurred claims and related loss-adjustment expenses divided by earned premiums, subject to the company's definition. A lower ratio can indicate better claims experience relative to premiums, but it should be interpreted alongside pricing, reserve development, and coverage mix.",
+          "What it measures: generally, incurred claims and related loss-adjustment expenses divided by earned premiums, subject to the company's definition. Why it matters: a lower ratio can indicate better claims experience relative to premiums. Limitation: interpret it alongside pricing, reserve development, and coverage mix.",
         icon: "ti-chart-pie",
       },
       {
         label: "Expense Ratio",
-        fullName: "Expense Ratio",
         text:
-          "Generally, underwriting or operating expenses associated with acquiring and servicing policies divided by a specified premium measure. Definitions vary, so comparisons require checking whether companies use the same expense categories and premium denominator.",
+          "What it measures: generally, underwriting or operating expenses associated with acquiring and servicing policies divided by a specified premium measure. Why it matters: it shows the cost of acquiring and servicing policies relative to premiums. Limitation: definitions vary, so check whether companies use the same expense categories and premium denominator.",
         icon: "ti-receipt",
       },
       {
         label: "Combined Ratio",
-        fullName: "Combined Ratio",
         text:
-          "For property and casualty insurance, the combined ratio generally combines the loss ratio and expense ratio. Below 100% usually indicates an underwriting profit; above 100% usually indicates an underwriting loss, under the relevant definitions. It does not include investment income and is not a universal performance measure for every type of insurer.",
+          "What it measures: for property and casualty insurance, the loss ratio and expense ratio combined. Why it matters: below 100% usually indicates an underwriting profit and above 100% usually indicates an underwriting loss, under the relevant definitions. Limitation: it does not include investment income and is not a universal performance measure for every type of insurer.",
         icon: "ti-chart-bar",
       },
       {
         label: "Underwriting Profit",
         fullName: "Underwriting Result",
         text:
-          "The result from insurance operations before investment results and other items excluded by the company's definition. It helps distinguish the economics of accepting insurance risk from returns earned on invested assets.",
+          "What it measures: the result from insurance operations before investment results and other items excluded by the company's definition. Why it matters: it helps distinguish the economics of accepting insurance risk from returns earned on invested assets. Limitation: the excluded items depend on the company's definition, so check it before comparing companies.",
         icon: "ti-report-money",
       },
       {
         label: "Investment Income",
         fullName: "Investment Income and Returns",
         text:
-          "Income or returns generated by invested assets, depending on the reported measure. Interest and dividends are different from realized or unrealized investment gains and losses, so the exact definition matters when comparing companies.",
+          "What it measures: income or returns generated by invested assets, depending on the reported measure. Why it matters: it is a source of earnings separate from underwriting. Limitation: interest and dividends are different from realized or unrealized investment gains and losses, so the exact definition matters when comparing companies.",
         icon: "ti-chart-line",
       },
       {
         label: "Claims Reserves",
         fullName: "Claims Liabilities and Reserves",
         text:
-          "Estimates of amounts needed to settle claims and related obligations. These estimates are uncertain and may change as more information becomes available. A large reserve balance is not automatically a sign of weakness; it must be assessed relative to the insurer's business, claims exposure, and assumptions.",
+          "What it measures: estimates of amounts needed to settle claims and related obligations. Why it matters: it shows how much the insurer expects to need for claims it has not yet fully paid. Limitation: the estimates are uncertain and may change as more information becomes available. A large reserve balance is not automatically a sign of weakness; assess it relative to the insurer's business, claims exposure, and assumptions.",
         icon: "ti-building-bank",
       },
     ],
-
+ 
     callout:
       "Do not compare insurance companies using one metric alone. Product mix, accounting definitions, reinsurance arrangements, reserve assumptions, and investment portfolios can materially affect reported results. The combined ratio is especially useful for many property and casualty insurers, but it should not be treated as a universal measure across life, health, and reinsurance businesses.",
   },

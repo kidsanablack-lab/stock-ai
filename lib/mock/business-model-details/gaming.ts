@@ -47,9 +47,9 @@ export const gamingDetail: BusinessModelDetail = {
           "A development team designs the gameplay, builds the software, creates visual and audio content, and tests the experience. Development time and costs depend on the game's scope and complexity.",
         icon: "ti-device-gamepad-2",
         examples: [
-          "Designing gameplay and game mechanics.",
-          "Creating characters, environments, and sound.",
-          "Testing performance and fixing software problems.",
+          "Gameplay and mechanics design",
+          "Characters, environments, sound",
+          "Testing and bug fixing",
         ],
       },
       {
@@ -58,9 +58,9 @@ export const gamingDetail: BusinessModelDetail = {
           "The game reaches players through a publisher, digital storefront, console ecosystem, mobile app store, or another distribution channel.",
         icon: "ti-world",
         examples: [
-          "Launching a premium game on a digital storefront.",
-          "Releasing a mobile game through an app store.",
-          "Publishing a game on a console platform.",
+          "Premium game on a digital store",
+          "Mobile game in an app store",
+          "Game on a console platform",
         ],
       },
       {
@@ -69,9 +69,9 @@ export const gamingDetail: BusinessModelDetail = {
           "The company attempts to reach its intended audience through marketing, community building, reviews, partnerships, and other distribution activities.",
         icon: "ti-users",
         examples: [
-          "Promoting a new game before launch.",
-          "Building a community around a game franchise.",
-          "Using updates to encourage players to return.",
+          "Pre-launch promotion",
+          "Community around a franchise",
+          "Updates that bring players back",
         ],
       },
       {
@@ -80,9 +80,9 @@ export const gamingDetail: BusinessModelDetail = {
           "Depending on the business model, players may buy the game, purchase optional content, pay for subscriptions, or view advertisements.",
         icon: "ti-cash",
         examples: [
-          "Selling a premium game.",
-          "Offering optional cosmetic items.",
-          "Charging a recurring subscription fee.",
+          "Premium game sale",
+          "Optional cosmetic items",
+          "Recurring subscription fee",
         ],
       },
       {
@@ -91,9 +91,9 @@ export const gamingDetail: BusinessModelDetail = {
           "Some games require continuing updates, customer support, online infrastructure, and new content to maintain engagement and support future revenue.",
         icon: "ti-refresh",
         examples: [
-          "Releasing new gameplay content.",
-          "Fixing bugs and addressing security problems.",
-          "Improving online services and player support.",
+          "New gameplay content",
+          "Bug and security fixes",
+          "Online services and player support",
         ],
       },
     ],
@@ -138,7 +138,66 @@ export const gamingDetail: BusinessModelDetail = {
     outro:
       "These roles can overlap. One company may develop, publish, and distribute its own games, while another may specialize in only one part of the value chain. Revenue-sharing arrangements also vary by contract.",
   },
+// Paste inside gamingDetail in lib/mock/business-model-details/gaming.ts,
+// right after the `howItWorks: { ... },` block (any top-level spot works; order does not matter).
+// It shows at the TOP of How It Works (placement: "howItWorks"), above the "The example" card.
+// No numbers. Every box is read from this file's own text: the five chain items in How It Works
+// (Developers, Publishers, Platforms and Stores, Players) and its outro, which says one company
+// may develop, publish, and distribute its own games while another specializes in one part.
+// Revenue sharing is not drawn, because this file says it varies by contract.
 
+  routes: {
+    placement: "howItWorks",
+    caption:
+      "A game can pass through several companies, or stay inside one.",
+    lanes: [
+      {
+        title: "Separate roles: several companies",
+        stops: [
+          {
+            title: "Developer",
+            text: "Creates the software, mechanics, visuals, and audio",
+            tone: "main",
+          },
+          {
+            title: "Publisher",
+            text: "May fund development, market the game, and manage distribution",
+            tone: "deep",
+          },
+          {
+            title: "Platform or store",
+            text: "Helps players find, buy, download, or access the game",
+            tone: "soft",
+          },
+          {
+            title: "Players",
+            text: "Buy the game, pay for extras, subscribe, or play with ads",
+            tone: "plain",
+          },
+        ],
+      },
+      {
+        title: "Combined roles: one company",
+        stops: [
+          {
+            title: "Developer, publisher, and distributor",
+            text: "One company may develop, publish, and distribute its own games",
+            tone: "main",
+            wide: true,
+          },
+          {
+            title: "Players",
+            text: "Buy the game, pay for extras, subscribe, or play with ads",
+            tone: "plain",
+          },
+        ],
+      },
+    ],
+    callout:
+      "These roles can overlap. The company that develops a game is not necessarily the company that distributes it or receives everything the player pays.",
+    note:
+      "Simplified. Positions are read from the descriptions on this page, and real companies can mix models. How revenue is shared varies by contract and is not shown.",
+  },
   whoPays: {
     sub: "Gaming businesses can earn money from players and other commercial customers.",
     items: [

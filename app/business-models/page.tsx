@@ -56,6 +56,13 @@ const GROUPS: Group[] = [
     slugs: ["payments", "marketplace", "advertising", "financial-services"],
   },
   {
+  key: "services",
+  title: "Service-Based Businesses",
+  description:
+    "Businesses that generate revenue through specialized expertise, consulting, and professional services.",
+  slugs: ["professional-services", "logistics", "healthcare"],
+},
+  {
     key: "consumer",
     title: "Consumer / Demand-Driven",
     description:
@@ -64,8 +71,6 @@ const GROUPS: Group[] = [
       "e-commerce",
       "gaming",
       "consumer-brands",
-      "healthcare",
-      "logistics",
     ],
   },
 ];

@@ -1,16 +1,25 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 // Pulls raw numbers for one company from FMP, saves them, and computes the Scope Score inputs.
 // It does NOT change any page. It prints a comparison with the numbers currently in lib/scope-score/inputs.ts.
 //
 // Run:  npx tsx --env-file=.env.local scripts/fetch-company-data.ts AAPL
 //       npx tsx --env-file=.env.local scripts/fetch-company-data.ts MSFT
+//       npx tsx --env-file=.env.local scripts/fetch-company-data.ts AAPL --force     (save even when a call failed)
+//
+// Safety: when a call that the page needs fails (an error from the API, or an empty answer), NOTHING is saved and the old
+// files stay as they are. The price targets and the analyst estimates are optional: a company can have none of them.
+// Before saving, the script prints what changes against the file that is already saved (newest quarter, price).
+// Commit data/raw and data/computed before you fetch, so a bad fetch can always be undone.
 
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { appleScore, microsoftScore } from "../lib/scope-score/inputs";
 import type { RawInputs } from "../lib/scope-score/calculate";
 import { CASH_INCLUDES_LONG_TERM_INVESTMENTS } from "../lib/company-data/policy";
 
 const KEY = process.env.FMP_API_KEY;
-const ticker = (process.argv[2] ?? "").toUpperCase();
+const cliArgs = process.argv.slice(2);
+const force = cliArgs.includes("--force");
+const ticker = (cliArgs.find((a) => !a.startsWith("--")) ?? "").toUpperCase();
 if (!KEY) throw new Error("FMP_API_KEY not found in .env.local");
 if (!ticker) throw new Error("Give a ticker, for example: AAPL");
 
@@ -18,6 +27,9 @@ const CURRENT: Record<string, RawInputs> = { AAPL: appleScore.raw, MSFT: microso
 
 type Row = Record<string, unknown>;
 const warnings: string[] = [];
+const failedLabels: string[] = [];
+// A company may have no price target or no analyst estimates. Everything else is needed by the page.
+const OPTIONAL_PREFIXES = ["price target", "analyst estimates"];
 
 async function get(label: string, path: string): Promise<Row[]> {
   try {
@@ -25,11 +37,13 @@ async function get(label: string, path: string): Promise<Row[]> {
     const body = await res.json();
     if (!Array.isArray(body)) {
       warnings.push(`${label}: HTTP ${res.status} ${JSON.stringify(body).slice(0, 120)}`);
+      failedLabels.push(label);
       return [];
     }
     return body as Row[];
   } catch (e) {
     warnings.push(`${label}: ${(e as Error).message}`);
+    failedLabels.push(label);
     return [];
   }
 }
@@ -72,11 +86,49 @@ async function main() {
     get("analyst estimates", `analyst-estimates?symbol=${s}&period=annual&page=0&limit=10`),
   ]);
 
+  const rawFile = `data/raw/${s}.json`;
+  const computedFile = `data/computed/${s}.json`;
+  const fetchedAt = new Date().toISOString();
+
+  // What changes against the file that is already saved.
+  let prev: any = null;
+  if (existsSync(rawFile)) {
+    try { prev = JSON.parse(readFileSync(rawFile, "utf8")); } catch { prev = null; }
+  }
+  const newest = (rows: Row[] | undefined) => (rows ?? []).map((r) => String(r.date)).sort().pop() ?? null;
+  const newQ = newest(incQ), newFy = newest(incA), newPrice = n(quote[0], "price");
+  console.log(`\nChange against the saved file${prev ? ` (fetched ${prev.fetchedAt})` : ": there is none, this is the first fetch"}:`);
+  if (prev) {
+    const oldQ = newest(prev.incQ), oldFy = newest(prev.incA), oldPrice = n((prev.quote ?? [])[0], "price");
+    console.log(`  newest quarter   ${oldQ ?? "-"} -> ${newQ ?? "-"}${newQ && oldQ && newQ > oldQ ? "   NEW QUARTER" : ""}`);
+    console.log(`  fiscal year end  ${oldFy ?? "-"} -> ${newFy ?? "-"}${newFy && oldFy && newFy > oldFy ? "   NEW FISCAL YEAR (the 10-K is in)" : ""}`);
+    console.log(`  price            ${oldPrice ?? "-"} -> ${newPrice ?? "-"}`);
+  } else {
+    console.log(`  newest quarter ${newQ ?? "-"}, fiscal year end ${newFy ?? "-"}, price ${newPrice ?? "-"}`);
+  }
+
+  // Do not overwrite good files with a broken answer.
+  const needed: [string, Row[]][] = [
+    ["quote", quote], ["income annual", incA], ["income quarterly", incQ], ["balance annual", balA],
+    ["cash flow annual", cfA], ["cash flow quarterly", cfQ], ["ratios", ratios], ["key metrics", metrics],
+  ];
+  const problems: string[] = [];
+  for (const l of failedLabels) if (!OPTIONAL_PREFIXES.some((o) => l.startsWith(o))) problems.push(`the call "${l}" failed`);
+  for (const [l, rows] of needed) if (rows.length === 0 && !failedLabels.some((f) => f === l || f.startsWith(l + " "))) problems.push(`"${l}" came back empty`);
+  if (incQ.length < 5) problems.push(`only ${incQ.length} quarters of income statements came back (the page needs at least 5)`);
+
+  if (problems.length > 0 && !force) {
+    console.error(`\nNOT SAVED. ${s}: ${problems.join("; ")}.`);
+    if (warnings.length) console.error("Warnings:\n" + warnings.map((w) => " - " + w).join("\n"));
+    console.error(`The old files data/raw/${s}.json and data/computed/${s}.json were not touched. Run again later, or use --force to save anyway.`);
+    process.exit(1);
+  }
+  if (problems.length > 0) console.log(`\n--force: saving although ${problems.join("; ")}.`);
+
   // Save everything as received, so later steps never need to call the API again.
   mkdirSync("data/raw", { recursive: true });
   mkdirSync("data/computed", { recursive: true });
-  const fetchedAt = new Date().toISOString();
-  writeFileSync(`data/raw/${s}.json`, JSON.stringify({ ticker: s, fetchedAt, quote, incA, incQ, balA, cfA, cfQ, ratios, metrics, target, estimates }, null, 1));
+  writeFileSync(rawFile, JSON.stringify({ ticker: s, fetchedAt, quote, incA, incQ, balA, cfA, cfQ, ratios, metrics, target, estimates }, null, 1));
 
   // Newest first in every list.
   const q4 = (rows: Row[], f: (r: Row) => number | null, from = 0) => { const part = rows.slice(from, from + 4); return part.length === 4 ? sum(part.map(f)) : null; };
@@ -154,7 +206,7 @@ async function main() {
     evEbitdaVsAvg: r2(evEbitda && evAvg ? evEbitda / evAvg : null),
     fcfYield: r2(marketCap && fcfTtm !== null ? (fcfTtm / marketCap) * 100 : null),
   };
-  writeFileSync(`data/computed/${s}.json`, JSON.stringify({ ticker: s, fetchedAt, computed, extra: { price, pe, peAvg, evEbitda, evAvg, epsTtm, fiscalYearEnd: lastFyDate, latestQuarter: incQ[0]?.date, targetConsensus: n(target[0], "targetConsensus"), targetHigh: n(target[0], "targetHigh"), targetLow: n(target[0], "targetLow") } }, null, 1));
+  writeFileSync(computedFile, JSON.stringify({ ticker: s, fetchedAt, computed, extra: { price, pe, peAvg, evEbitda, evAvg, epsTtm, fiscalYearEnd: lastFyDate, latestQuarter: incQ[0]?.date, targetConsensus: n(target[0], "targetConsensus"), targetHigh: n(target[0], "targetHigh"), targetLow: n(target[0], "targetLow") } }, null, 1));
 
   console.log(`\n${s}: latest fiscal year ${lastFyDate}, latest quarter ${incQ[0]?.date}, price ${price}, ${incQ.length} quarters received`);
   console.log("Input".padEnd(18), "From API".padStart(10), "In inputs.ts".padStart(14), "  Note");
@@ -178,5 +230,9 @@ async function main() {
   for (const k of ["marketCap", "enterpriseValue", "evToEBITDA", "returnOnInvestedCapital"]) { const v = n(km, k); console.log("  " + k.padEnd(28), v === null ? "-" : k === "marketCap" || k === "enterpriseValue" ? (v / B).toFixed(1) : v.toFixed(2)); }
   console.log("  " + "ebitda (income statement)".padEnd(28), ebitdaFy === null ? "-" : (ebitdaFy / B).toFixed(1));
   console.log(`\nSaved: data/raw/${s}.json and data/computed/${s}.json`);
+  console.log("Next: npx tsx --env-file=.env.local scripts/status.ts, then scripts/update-company.ts <slug> for each company that shows STALE.");
 }
-main();
+main().catch((e) => {
+  console.error((e as Error).message);
+  process.exit(1);
+});

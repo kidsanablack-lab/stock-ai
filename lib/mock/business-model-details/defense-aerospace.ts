@@ -104,6 +104,7 @@ export const defenseAerospaceDetail: BusinessModelDetail = {
 
   howItWorks: {
     sub: "Four business models explain much of the industry's different economics.",
+    variant: "options",
     intro:
       "Companies can participate in several of these activities at once. The examples below describe different ways businesses earn revenue; they are not mutually exclusive categories.",
 
@@ -269,7 +270,32 @@ export const defenseAerospaceDetail: BusinessModelDetail = {
       },
     ],
   },
-
+  moneyBridge: {
+    caption:
+      "Cash flow can differ a lot from reported profit. Here is how {start} of revenue becomes cash from operations.",
+    unit: "$",
+    start: 100,
+    stages: [
+      { title: "Revenue", sub: "what was recognized" },
+      { title: "Profit", sub: "what the accounts show" },
+      { title: "Cash from operations", sub: "what is left in cash" },
+    ],
+    steps: [
+      [
+        { label: "Materials and components", value: -35 },
+        { label: "Manufacturing, labor, and testing", value: -25 },
+        { label: "R&D and program management", value: -15 },
+      ],
+      [
+        { label: "Customer payments not yet received", value: -12 },
+        { label: "Inventory spending", value: -8 },
+      ],
+    ],
+    callout:
+      "{start} of revenue left {mid} of profit, but only {end} of operating cash. Customers who pay at agreed milestones, and money spent on inventory, can hold cash back even when the work is real.",
+    note:
+      "Illustration only. The numbers are made up. This leaves out taxes, depreciation, contract cost changes, and financing, and real programs differ by contract type and customer.",
+  },
   growth: {
     drivers: {
       title: "What can drive growth?",
@@ -456,7 +482,7 @@ export const defenseAerospaceDetail: BusinessModelDetail = {
       },
       {
         label: "Funded Backlog",
-        fullName: "Funded Backlog",
+        fullName: "Portion of Backlog Supported by Funding",
         text:
           "This generally refers to the portion of backlog supported by funding under the company's reporting definition. It can help distinguish funded work from work that still depends on additional funding. Definitions vary, and funded status does not guarantee profitable execution, immediate cash collection, or freedom from contract changes.",
         icon: "ti-file-dollar",
@@ -491,21 +517,21 @@ export const defenseAerospaceDetail: BusinessModelDetail = {
       },
       {
         label: "Free Cash Flow",
-        fullName: "Free Cash Flow",
+        fullName: "Operating Cash Flow Less Capital Expenditures",
         text:
           "A commonly used calculation subtracts capital expenditures from operating cash flow. It can help show cash remaining after the selected capital spending, but companies may define or adjust this measure differently. It does not automatically account for every financing obligation or future investment need. Check the company's calculation and reconciliation.",
         icon: "ti-chart-line",
       },
       {
         label: "Program Cost Performance",
-        fullName: "Program Cost Performance",
+        fullName: "Program Losses, Cost Growth, and Contract Adjustments",
         text:
           "Companies may disclose estimated program losses, contract adjustments, cost growth, or changes in expected completion costs. These items help investors understand execution risk on complex projects. Reporting is not standardized across all companies, so examine the specific contract, accounting treatment, and explanation rather than assuming every disclosure is directly comparable.",
         icon: "ti-report-analytics",
       },
       {
         label: "Delivery Performance",
-        fullName: "Delivery Performance",
+        fullName: "Delivery Against Required Schedules",
         text:
           "Delivery performance tracks whether products or contracted work are delivered according to required schedules. It can indicate operational execution and customer reliability, but definitions may vary, and on-time delivery alone does not establish profitability or product quality.",
         icon: "ti-calendar-check",

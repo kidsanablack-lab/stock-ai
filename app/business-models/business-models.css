@@ -13,7 +13,6 @@
   padding: 32px 12px 64px;
 }
 
-.bm-detail-hero h1,
 .bm-h2,
 .bm-panel-head h2 {
   font-family: var(--bm-serif, Georgia, "Times New Roman", serif);
@@ -21,20 +20,12 @@
 
 
 /* ---------- Grids ---------- */
-.bm-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .bm-grid-4 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .bm-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-
-.bm-metrics {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
 
 .bm-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 
 @media (max-width: 900px) {
-  .bm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bm-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -43,16 +34,8 @@
   .bm-grid-2 { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 768px) {
-  .bm-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
 @media (max-width: 560px) {
-  .bm-grid, .bm-grid-4 { grid-template-columns: 1fr; }
-}
-
-@media (max-width: 480px) {
-  .bm-metrics { grid-template-columns: 1fr; }
+  .bm-grid-4 { grid-template-columns: 1fr; }
 }
 /* ---------- Business model card (list page + Related) ---------- */
 .bm-card {
@@ -159,87 +142,8 @@
    ===================================================================== */
 
 /* ---------- Detail hero ---------- */
-.bm-detail-hero {
-  background: var(--bm-tint, #f1efe8);
-  border-radius: 20px;
-  padding: 22px 28px 26px;
-}
-.bm-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  color: color-mix(in srgb, var(--bm-accent, #2f4a32) 55%, #444);
-  text-decoration: none;
-  margin-bottom: 18px;
-}
-.bm-back:hover { color: color-mix(in srgb, var(--bm-accent, #2f4a32) 40%, #000); }
-.bm-detail-row { display: flex; align-items: center; gap: 22px; }
-.bm-detail-icon {
-  width: 80px;
-  height: 80px;
-  border-radius: 22px;
-  background: #ffffff;
-  color: var(--bm-accent, #2f4a32);
-  border: 0.5px solid color-mix(in srgb, var(--bm-accent, #2f4a32) 22%, #fff);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 40px;
-  flex-shrink: 0;
-}
-.bm-detail-hero h1 {
-  font-size: 48px;
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -1px;
-  color: color-mix(in srgb, var(--bm-accent, #2f4a32) 30%, #111);
-  margin: 0;
-}
-.bm-detail-hero p {
-  font-size: 15px;
-  line-height: 1.6;
-  color: color-mix(in srgb, var(--bm-accent, #2f4a32) 55%, #444);
-  margin: 0;
-  max-width: 460px;
-}
-.bm-jump { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 22px; }
-.bm-jump a {
-  font-size: 12px;
-  color: color-mix(in srgb, var(--bm-accent, #2f4a32) 65%, #222);
-  background: #ffffff;
-  border: 0.5px solid color-mix(in srgb, var(--bm-accent, #2f4a32) 22%, #fff);
-  border-radius: 999px;
-  padding: 5px 12px;
-  text-decoration: none;
-  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
-}
-.bm-jump a:hover {
-  background: var(--bm-accent, #2f4a32);
-  border-color: var(--bm-accent, #2f4a32);
-  color: #ffffff;
-}
-@media (max-width: 560px) {
-  .bm-detail-hero { padding: 20px; }
-  .bm-detail-row { flex-direction: column; align-items: flex-start; gap: 16px; }
-  .bm-detail-hero h1 { font-size: 38px; }
-}
 
 /* ---------- Business Characteristics ---------- */
-.bm-characteristics {
-  margin-top: 36px;
-  background: #fafcfe;
-  border: 0.5px solid #dce8f5;
-  border-radius: 16px;
-  padding: 20px 24px 22px;
-}
-
-.bm-characteristics-head {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 14px;
-}
 
 .bm-characteristics-title {
   font-family: var(--bm-serif, Georgia, "Times New Roman", serif);
@@ -252,61 +156,10 @@
   white-space: nowrap;
 }
 
-
-.bm-characteristics-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.bm-characteristics-tag {
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: 0.01em;
-  color: color-mix(in srgb, var(--bm-accent, #185fa5) 70%, #111);
-  background: color-mix(in srgb, var(--bm-accent, #185fa5) 8%, #fff);
-  border: 0.5px solid color-mix(in srgb, var(--bm-accent, #185fa5) 28%, #fff);
-  border-radius: 999px;
-  padding: 10px 16px;
-  white-space: nowrap;
-  transition: background-color 180ms ease, border-color 180ms ease,
-    transform 180ms ease;
-}
-
-.bm-characteristics-tag:hover {
-  background: color-mix(in srgb, var(--bm-accent, #185fa5) 14%, #fff);
-  border-color: color-mix(in srgb, var(--bm-accent, #185fa5) 45%, #fff);
-  transform: translateY(-1px);
-}
-
-.bm-characteristics-note {
-  font-size: 13px;
-  line-height: 1.6;
-  color: #6b6b68;
-  margin: 14px 0 0;
-  max-width: 560px;
-}
-
 @media (max-width: 560px) {
-  .bm-characteristics {
-    padding: 18px 16px 18px;
-  }
 
   .bm-characteristics-title {
     font-size: 18px;
-  }
-
-  .bm-characteristics-list {
-    gap: 8px;
-  }
-
-  .bm-characteristics-tag {
-    font-size: 12.5px;
-    padding: 9px 14px;
   }
 }
 /* ---------- Section headers ---------- */
@@ -322,9 +175,6 @@
 .bm-sub { font-size: 13px; color: #6b6b68; margin: 0 0 16px; }
 
 /* ---------- Text block + callout ---------- */
-.bm-note {background: #Fafcfe; border: 0.5px solid #DCE8F5; border-radius: 16px; padding: 22px 26px; }
-.bm-note p { font-size: 15px; line-height: 1.7; color: #3a3a36; margin: 0 0 10px; max-width: 680px; }
-.bm-note p:last-child { margin: 0; }
 .bm-callout {
   margin-top: 14px;
   border-left: 3px solid var(--bm-accent, #2f4a32);
@@ -336,37 +186,6 @@
 
 
 /* ---------- Vertical flow (Business Model in One Minute) ---------- */
-.bm-flow-card { background: #Fafcfe; border: 0.5px solid #DCE8F5; border-radius: 16px; padding: 32px 24px 16px; }
-.bm-flow { max-width: 520px; margin: 0 auto; }
-.bm-step { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 18px; }
-.bm-rail { display: flex; flex-direction: column; align-items: center; }
-.bm-rail-dot {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: var(--bm-tint, #ffffff);
-  color: var(--bm-accent, #2f5233);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 22px;
-  flex-shrink: 0;
-}
-.bm-step.is-last .bm-rail-dot { background: var(--bm-accent, #2f4a32); color: #ffffff; }
-.bm-rail-line { flex: 1; width: 2px; min-height: 18px; background: #dcdcd6; margin-top: 6px; }
-.bm-rail-arrow { font-size: 14px; color: #9a9a96; margin: 2px 0 6px; }
-.bm-step-body { padding-bottom: 20px; min-width: 0; }
-.bm-step-body h3 { font-size: 16px; font-weight: 600; color: #1a1a18; margin: 11px 0 4px; }
-.bm-step-body p { font-size: 13px; line-height: 1.55; color: #6b6b68; margin: 0 0 10px; }
-.bm-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.bm-chip {
-  font-size: 12px;
-  color: #4a4a46;
-  background: #ffffff;
-  border: 0.5px solid #e5e5e2;
-  border-radius: 999px;
-  padding: 3px 10px;
-}
 
 /* ---------- Mini cards (Who Pays, Strong, Risks, Make Money) ---------- */
 .bm-mini {
@@ -473,19 +292,6 @@
 }
 
 /* ---------- Row list (Where the Money Goes) ---------- */
-.bm-rows { background: #ffffff; border: 0.5px solid #e5e5e2; border-radius: 16px; overflow: hidden; }
-.bm-row { display: flex; gap: 14px; align-items: center; padding: 16px 20px; border-top: 0.5px solid #eeeeea; }
-.bm-row:first-child { border-top: none; }
-.bm-row .bm-mini-icon {
-  width: 38px;
-  height: 38px;
-  font-size: 19px;
-  margin: 0;
-  background: #e6f1fb;
-  color: #185fa5;
-}
-.bm-row h3 { font-size: 14px; font-weight: 600; color: #1a1a18; margin: 0 0 2px; }
-.bm-row p { font-size: 13px; line-height: 1.5; color: #6b6b68; margin: 0; }
 
 /* ---------- Panels (Growth / Opportunity / Compete / Hard) ---------- */
 .bm-panel { background: #ffffff; border: 0.5px solid #e5e5e2; border-radius: 16px; padding: 22px 24px 10px; }
@@ -514,213 +320,2232 @@
 }
 
 /* ---------- Metrics ---------- */
-.bm-metric {
-  background: #f7f7f5;
-  border-radius: 12px;
-  padding: 16px;
-  min-width: 0;
-}
-
-.bm-metric-ic {
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
-  background: #ffffff;
-  color: var(--bm-accent, #2f4a32);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 17px;
-  flex-shrink: 0;
-}
-
-.bm-metric h3 {
-  font-size: 13px;
-  font-weight: 600;
-  color: #1a1a18;
-  margin: 0;
-  line-height: 1.35;
-}
-
-.bm-metric p {
-  font-size: 12px;
-  line-height: 1.5;
-  color: #6b6b68;
-  margin: 12px 0 0;
-}
 
 /* Icon and title on the same row */
-.bm-metric {
-  display: grid;
-  grid-template-columns: 32px minmax(0, 1fr);
-  align-items: center;
-  column-gap: 12px;
-}
-
-.bm-metric-ic {
-  grid-column: 1;
-  grid-row: 1;
-}
-
-.bm-metric h3 {
-  grid-column: 2;
-  grid-row: 1;
-}
-
-.bm-metric p {
-  grid-column: 1 / -1;
-}
 /* ---------- Company list ---------- */
-.bm-company-list { background: #ffffff; border: 0.5px solid #e5e5e2; border-radius: 16px; overflow: hidden; }
-.bm-company-row {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 16px 20px;
-  text-decoration: none;
-  color: inherit;
-  border-top: 0.5px solid #eeeeea;
-  transition: background-color 180ms ease;
-}
-.bm-company-row:first-child { border-top: none; }
-.bm-company-row:hover { background: #fafaf7; transform: none; }
-.bm-company-logo {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: #f7f7f5;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-.bm-company-main { flex: 1; min-width: 0; }
-.bm-company-name { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #1a1a18; }
-.bm-company-role { font-size: 13px; color: #6b6b68; margin: 2px 0 0; line-height: 1.5; }
-.bm-company-row > i { font-size: 16px; color: #9a9a96; flex-shrink: 0; transition: transform 180ms ease; }
-.bm-company-row:hover > i { transform: translateX(3px); color: #2f4a32; }
-
-.bm-disclaimer { text-align: center; font-size: 13px; color: #8a8a86; margin: 48px 0 0; }
-.bm-metric-full {
-  display: block;
-  font-size: 11px;
-  font-weight: 400;
-  line-height: 1.35;
-  color: #8a8a86;
-  margin-top: 2px;
-}
 
 /* ---------- How It Works (intro + numbered steps + tags) ---------- */
-.bm-how {
-  background: #fafcfe;
-  border: 0.5px solid #dce8f5;
-  border-radius: 16px;
-  padding: 28px 32px;
-}
 
-.bm-how-intro {
-  background: var(--bm-tint, #e6f1fb);
-  border-radius: 12px;
-  padding: 18px 22px;
-  margin-bottom: 28px;
-}
-.bm-how-intro p {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.65;
-  color: color-mix(in srgb, var(--bm-accent, #185fa5) 35%, #111);
-  max-width: 760px;
-}
+/* =====================================================================
+   Business Models detail, redesign step 1 (Hero + Characteristics).
+   NEW BLOCK: append to the END of app/business-models/business-models.css.
+   Old .bm-detail-* and .bm-characteristics* rules are left in place.
+   Delete them later only after grep shows nothing uses them.
+   ===================================================================== */
 
-.bm-how-steps { list-style: none; margin: 0; padding: 0; }
-.bm-how-step {
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) auto;
-  column-gap: 20px;
+/* ---------- Hero ---------- */
+.bm2-hero {
+  background: var(--color-primary);
+  color: var(--color-bg);
+  border-radius: var(--radius-panel-lg);
+  padding: 36px 48px 40px;
 }
-.bm-how-rail { display: flex; flex-direction: column; align-items: center; }
-.bm-how-num {
-  width: 44px;
-  height: 44px;
-  box-sizing: border-box;
+.bm2-hero-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--color-bg);
+  text-decoration: none;
+  opacity: 0.92;
+}
+.bm2-hero-back:hover { opacity: 1; text-decoration: underline; }
+
+.bm2-hero-row {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-top: 22px;
+}
+.bm2-hero-icon {
+  width: 96px;
+  height: 96px;
   border-radius: 50%;
+  background: var(--color-bg);
+  color: var(--color-primary);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 16px;
-  font-weight: 600;
-  background: var(--bm-tint, #e6f1fb);
-  color: var(--bm-accent, #185fa5);
-  border: 0.5px solid color-mix(in srgb, var(--bm-accent, #185fa5) 28%, #fff);
+  font-size: 44px;
+  flex-shrink: 0;
 }
-.bm-how-step.is-last .bm-how-num {
-  background: var(--bm-accent, #185fa5);
-  border-color: var(--bm-accent, #185fa5);
-  color: #ffffff;
-}
-.bm-how-line {
-  flex: 1;
-  width: 2px;
-  min-height: 12px;
-  margin: 6px 0;
-  background: color-mix(in srgb, var(--bm-accent, #185fa5) 22%, #fff);
-}
-
-.bm-how-body { padding: 8px 0 20px; min-width: 0; }
-.bm-how-step.is-last .bm-how-body { padding-bottom: 0; }
-.bm-how-body h3 {
-  font-size: 16px;
-  font-weight: 600;
-  color: #1a1a18;
-  margin: 0 0 4px;
-}
-.bm-how-body p {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.55;
-  color: #5f5f5b;
-  max-width: 560px;
-}
-
-.bm-how-tag {
-  align-self: start;
-  margin-top: 10px;
-  font-size: 12px;
+.bm2-hero-title {
+  font-family: var(--bm-serif, var(--font-serif));
+  font-size: 72px;
   font-weight: 500;
-  white-space: nowrap;
-  color: color-mix(in srgb, var(--bm-accent, #185fa5) 75%, #111);
-  background: #ffffff;
-  border: 0.5px solid color-mix(in srgb, var(--bm-accent, #185fa5) 28%, #fff);
+  line-height: 1;
+  letter-spacing: var(--tracking-title);
+  color: var(--color-bg);
+  margin: 0;
+}
+.bm2-hero-lead {
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--color-bg);
+  margin: 0;
+  max-width: 520px;
+}
+
+.bm2-hero-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 30px;
+}
+.bm2-hero-jump a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-bg);
+  border: 1.5px solid var(--color-bg);
+  border-radius: 999px;
+  padding: 9px 18px;
+  text-decoration: none;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+.bm2-hero-jump a:hover {
+  background: var(--color-bg);
+  color: var(--color-primary-ink);
+}
+
+/* ---------- Business Characteristics ---------- */
+.bm2-char {
+  margin-top: 24px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+.bm2-char-head {
+  font-family: var(--bm-serif, var(--font-serif));
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--color-bg);
+  background: var(--color-primary-ink);
+  margin: 0;
+  padding: 18px 32px;
+}
+.bm2-char-body { padding: 28px 32px 30px; }
+.bm2-char-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.bm2-char-tag {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-primary-ink);
+  background: var(--color-primary-soft);
+  border-radius: 999px;
+  padding: 9px 18px;
+}
+.bm2-char-note {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--color-ink-muted);
+  margin: 20px 0 0;
+  max-width: 780px;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+  .bm2-hero { padding: 24px 20px 28px; }
+  .bm2-hero-row { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .bm2-hero-icon { width: 72px; height: 72px; font-size: 34px; }
+  .bm2-hero-title { font-size: 56px; }
+  .bm2-hero-lead { font-size: 17px; }
+  .bm2-char-head { padding: 16px 20px; font-size: 20px; }
+  .bm2-char-body { padding: 20px 20px 22px; }
+}
+
+/* =====================================================================
+   Redesign step 2: What Is It (design B) + One Minute (same layout, new colors).
+   NEW BLOCK: append to the END of app/business-models/business-models.css,
+   after the bm2-hero.css block. Old .bm-note / .bm-flow* rules stay in place.
+   ===================================================================== */
+
+/* ---------- What Is It ---------- */
+.bm2-wi-title {
+  font-family: var(--bm-serif, var(--font-serif));
+  font-size: clamp(34px, 5vw, 52px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: var(--tracking-title);
+  color: var(--color-ink);
+  margin: 0;
+}
+.bm2-wi-sub {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+  max-width: 860px;
+  margin: 12px 0 28px;
+}
+.bm2-wi-card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+.bm2-wi-row {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 16px;
+  padding: 26px 36px;
+  border-top: 1px solid var(--color-border);
+}
+.bm2-wi-row:first-child { border-top: none; }
+.bm2-wi-num {
+  font-family: var(--bm-serif, var(--font-serif));
+  font-size: 34px;
+  line-height: 1;
+  color: var(--color-primary);
+}
+.bm2-wi-row p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--color-ink-muted);
+  max-width: 900px;
+  margin: 0;
+}
+.bm2-wi-row:first-child p { font-size: 19px; color: var(--color-ink); }
+
+/* ---------- Business Model in One Minute (layout unchanged, colors on tokens) ---------- */
+.bm2-flow-card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+  padding: 32px 24px 16px;
+}
+.bm2-flow { max-width: 600px; margin: 0 auto; }
+.bm2-step { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 18px; }
+.bm2-rail { display: flex; flex-direction: column; align-items: center; }
+.bm2-rail-dot {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-primary-soft);
+  color: var(--color-primary-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.bm2-step.is-last .bm2-rail-dot { background: var(--color-primary); color: var(--color-bg); }
+.bm2-rail-line { flex: 1; width: 2px; min-height: 18px; background: var(--color-border); margin-top: 6px; }
+.bm2-rail-arrow { font-size: 14px; color: var(--color-ink-muted); margin: 2px 0 6px; }
+.bm2-step-body { padding-bottom: 20px; min-width: 0; }
+.bm2-step-body h3 {
+  font-family: var(--bm-serif, var(--font-serif));
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--color-ink);
+  margin: 10px 0 6px;
+}
+.bm2-step-body p { font-size: 15px; line-height: 1.65; color: var(--color-ink-muted); margin: 0 0 12px; }
+.bm2-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.bm2-chip {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-primary-ink);
+  background: var(--color-primary-soft);
   border-radius: 999px;
   padding: 5px 12px;
 }
 
-.bm-how-takeaway {
-  margin-top: 26px;
-  padding-top: 20px;
-  border-top: 0.5px solid #dce8f5;
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+  .bm2-wi-row { grid-template-columns: 1fr; gap: 8px; padding: 20px; }
+  .bm2-wi-row:first-child p { font-size: 17px; }
+  .bm2-flow-card { padding: 24px 16px 8px; }
 }
-.bm-how-takeaway small {
-  display: block;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--bm-accent, #185fa5);
-  margin-bottom: 6px;
-}
-.bm-how-takeaway p {
+/* =====================================================================
+   Redesign step 3: How It Works (design A, dark-blue takeaway from C).
+   NEW BLOCK: append to the END of app/business-models/business-models.css,
+   after the bm2-whatis-flow.css block. Old .bm-how* rules stay in place.
+   ===================================================================== */
+
+.bm2-hw-title {
+  font-family: var(--bm-serif, var(--font-serif));
+  font-size: clamp(30px, 4.5vw, 44px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: var(--tracking-title);
+  color: var(--color-ink);
   margin: 0;
-  font-size: 15px;
-  line-height: 1.7;
-  color: #3a3a36;
-  max-width: 760px;
+}
+.bm2-hw-sub {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+  max-width: 860px;
+  margin: 12px 0 28px;
 }
 
+.bm2-hw-card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+/* Example band */
+.bm2-hw-intro {
+  background: var(--color-primary);
+  color: var(--color-bg);
+  padding: 22px 36px;
+}
+.bm2-hw-intro h3 {
+  font-family: var(--bm-serif, var(--font-serif));
+  font-size: 22px;
+  font-weight: 500;
+  margin: 0 0 6px;
+}
+.bm2-hw-intro p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0;
+  max-width: 820px;
+}
+
+/* Steps */
+.bm2-hw-steps { list-style: none; margin: 0; padding: 32px 36px 28px; }
+.bm2-hw-step {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  column-gap: 22px;
+}
+.bm2-hw-rail { display: flex; flex-direction: column; align-items: center; }
+.bm2-hw-num {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--bm-serif, var(--font-serif));
+  font-size: 20px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary-ink);
+  flex-shrink: 0;
+}
+.bm2-hw-step.is-last .bm2-hw-num {
+  background: var(--color-primary);
+  color: var(--color-bg);
+}
+.bm2-hw-line {
+  flex: 1;
+  width: 2px;
+  min-height: 12px;
+  margin: 6px 0;
+  background: var(--color-border);
+}
+.bm2-hw-body { padding: 6px 0 22px; min-width: 0; }
+.bm2-hw-step.is-last .bm2-hw-body { padding-bottom: 0; }
+.bm2-hw-body h3 {
+  font-family: var(--bm-serif, var(--font-serif));
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--color-ink);
+  margin: 0 0 4px;
+}
+.bm2-hw-body p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+  max-width: 640px;
+  margin: 0;
+}
+.bm2-hw-tag {
+  align-self: start;
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--color-primary-ink);
+  background: var(--color-bg);
+  border: 1.5px solid var(--color-primary);
+  border-radius: 999px;
+  padding: 5px 13px;
+}
+
+/* Key takeaway: dark blue, white text */
+.bm2-hw-takeaway {
+  background: var(--color-primary-ink);
+  color: var(--color-bg);
+  padding: 24px 36px 28px;
+}
+.bm2-hw-takeaway h3 {
+  font-family: var(--bm-serif, var(--font-serif));
+  font-size: 24px;
+  font-weight: 500;
+  margin: 0 0 8px;
+}
+.bm2-hw-takeaway p {
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 0;
+  max-width: 880px;
+}
+
+/* ---------- Mobile ---------- */
 @media (max-width: 640px) {
-  .bm-how { padding: 20px 16px; }
-  .bm-how-step { grid-template-columns: 44px minmax(0, 1fr); }
-  .bm-how-tag { grid-column: 2; justify-self: start; margin: 0 0 20px; }
-  .bm-how-step.is-last .bm-how-tag { margin-bottom: 0; }
-  .bm-how-body { padding-bottom: 8px; }
+  .bm2-hw-intro { padding: 20px; }
+  .bm2-hw-steps { padding: 24px 20px 20px; }
+  .bm2-hw-step { grid-template-columns: 44px minmax(0, 1fr); column-gap: 16px; }
+  .bm2-hw-num { width: 44px; height: 44px; }
+  .bm2-hw-tag { grid-column: 2; justify-self: start; margin: 0 0 20px; }
+  .bm2-hw-step.is-last .bm2-hw-tag { margin-bottom: 0; }
+  .bm2-hw-body { padding-bottom: 8px; }
+  .bm2-hw-takeaway { padding: 22px 20px 24px; }
+}
+/* =====================================================================
+   Redesign step 4: Who Pays + How They Make Money (original layout, restyled)
+   and the optional ecosystem diagram under What Is It (design A).
+   NEW BLOCK: append to the END of app/business-models/business-models.css,
+   after bm2-how.css. Old .bm-mini / .bm-grid-2 rules stay in place
+   (other sections still use them).
+   ===================================================================== */
+
+/* ---------- Who Pays / How They Make Money ---------- */
+.bm2-pay-title {
+  font-family: var(--bm-serif, var(--font-serif));
+  font-size: clamp(30px, 4.5vw, 44px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: var(--tracking-title);
+  color: var(--color-ink);
+  margin: 0;
+}
+.bm2-pay-sub {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+  max-width: 860px;
+  margin: 12px 0 28px;
+}
+.bm2-pay-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+/* An odd last card spans the full row, so no empty cell is left */
+.bm2-pay-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+.bm2-pay-card {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  box-shadow: var(--shadow-card);
+  padding: 24px;
+  min-width: 0;
+}
+.bm2-pay-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+.bm2-pay-card h3 {
+  font-family: var(--bm-serif, var(--font-serif));
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--color-ink);
+  margin: 2px 0 6px;
+}
+.bm2-pay-card p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--color-ink-muted);
+  margin: 0;
+}
+
+/* ---------- Ecosystem diagram ---------- */
+.bm2-eco {
+  margin-top: 24px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+  padding: 32px 36px 28px;
+}
+.bm2-eco-cap {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--color-ink);
+  margin: 0 0 24px;
+}
+.bm2-eco-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  border: 1.5px solid var(--color-primary);
+  border-radius: 20px;
+  padding: 14px 24px;
+}
+.bm2-eco-top-title {
+  font-family: var(--bm-serif, var(--font-serif));
+  font-size: 22px;
+  color: var(--color-ink);
+}
+.bm2-eco-top-text { font-size: 14px; color: var(--color-ink-muted); text-align: right; }
+.bm2-eco-arrow {
+  text-align: center;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--color-ink-muted);
+  margin: 8px 0;
+}
+.bm2-eco-layers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.bm2-eco-layer {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 300px) minmax(0, 1fr) auto;
+  column-gap: 18px;
+  align-items: center;
+  border-radius: 20px;
+  padding: 16px 24px;
+  color: var(--color-ink);
+}
+.bm2-eco-layer.is-dark { color: var(--color-bg); }
+.bm2-eco-num { font-family: var(--bm-serif, var(--font-serif)); font-size: 26px; }
+.bm2-eco-name { font-family: var(--bm-serif, var(--font-serif)); font-size: 22px; font-weight: 500; line-height: 1.2; }
+.bm2-eco-desc { font-size: 14.5px; line-height: 1.5; }
+.bm2-eco-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.bm2-eco-chip {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-primary-ink);
+  background: var(--color-bg);
+  border-radius: 999px;
+  padding: 5px 12px;
+}
+.bm2-eco-note {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+  max-width: 820px;
+  margin: 24px 0 0;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 760px) {
+  .bm2-pay-grid { grid-template-columns: 1fr; }
+  .bm2-pay-card { padding: 20px; gap: 14px; }
+  .bm2-eco { padding: 22px 18px 20px; }
+  .bm2-eco-top { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .bm2-eco-top-text { text-align: left; }
+  .bm2-eco-layer { grid-template-columns: 32px minmax(0, 1fr); row-gap: 6px; padding: 16px 18px; }
+  .bm2-eco-desc, .bm2-eco-chips { grid-column: 2; justify-content: flex-start; }
+}
+/* =====================================================================
+   Redesign step 5: Where the Money Goes (rows in one card),
+   Strength and Risks (check grid; Risks use purple marks).
+   NEW BLOCK: append to the END of app/business-models/business-models.css,
+   after bm2-pay-eco.css (it reuses .bm2-pay-title / .bm2-pay-sub / .bm2-pay-icon).
+   Old .bm-rows, .bm-row, .bm-mini.is-strong and .bm-mini.is-warn rules stay
+   in place until grep shows nothing uses them.
+   ===================================================================== */
+
+/* ---------- Where the Money Goes ---------- */
+.bm2-mg-card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+.bm2-mg-row {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  padding: 22px 32px;
+  border-top: 1px solid var(--color-border);
+}
+.bm2-mg-row:first-child { border-top: none; }
+.bm2-mg-row h3 {
+  font-family: var(--bm-serif, var(--font-serif));
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--color-ink);
+  margin: 2px 0 6px;
+}
+.bm2-mg-row p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--color-ink-muted);
+  margin: 0;
+}
+
+/* ---------- Strength / Risks: check grid ---------- */
+.bm2-chk-card {
+  --chk-mark: var(--color-primary);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+.bm2-chk-card.is-risk { --chk-mark: var(--cat-2); }
+
+.bm2-chk-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: -1px; /* hides the first row's top border */
+}
+.bm2-chk-cell {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 26px 32px;
+  border-top: 1px solid var(--color-border);
+  min-width: 0;
+}
+/* An odd last cell spans the full row */
+.bm2-chk-cell:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+.bm2-chk-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--chk-mark);
+  color: var(--color-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.bm2-chk-cell h3 {
+  font-family: var(--bm-serif, var(--font-serif));
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--color-ink);
+  margin: 0 0 6px;
+}
+.bm2-chk-cell p {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--color-ink-muted);
+  margin: 0;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 760px) {
+  .bm2-mg-row { padding: 18px 20px; gap: 14px; }
+  .bm2-chk-grid { grid-template-columns: 1fr; }
+  .bm2-chk-cell { padding: 20px; }
+}
+/* =====================================================================
+   Redesign step 6: Growth and Competition (band cards, equal height).
+   NEW BLOCK: append to the END of app/business-models/business-models.css,
+   after bm2-money-str-risk.css. The two cards stretch to the same height;
+   the last row of the shorter card grows so both bottoms line up.
+   Old .bm-split, .bm-panel*, .bm-li*, .bm-callout rules stay until grep shows
+   nothing uses them (extra "bullets" sections still use Panel).
+   ===================================================================== */
+
+.bm2-gc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.bm2-gc-card {
+  --gc-accent: var(--color-primary);
+  --gc-soft: var(--color-primary-soft);
+  --gc-ink: var(--color-primary-ink);
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+.bm2-gc-card.is-risk {
+  --gc-accent: var(--cat-2);
+  --gc-soft: color-mix(in srgb, var(--cat-2) 8%, #ffffff);
+  --gc-ink: var(--cat-2);
+}
+
+.bm2-gc-head {
+  font-family: var(--bm-serif, var(--font-serif));
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--color-bg);
+  background: var(--gc-accent);
+  margin: 0;
+  padding: 18px 28px;
+}
+
+.bm2-gc-row {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px 28px;
+  border-top: 1px solid var(--color-border);
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+}
+.bm2-gc-row:last-child { flex: 1 1 auto; }
+.bm2-gc-row b { font-weight: 600; color: var(--color-ink); }
+
+.bm2-gc-mark {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--gc-soft);
+  color: var(--gc-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Dark-blue callout, same family as the How It Works takeaway */
+.bm2-gc-callout {
+  background: var(--color-primary-ink);
+  color: var(--color-bg);
+  border-radius: var(--radius-panel);
+  padding: 26px 36px 30px;
+  margin-top: 24px;
+}
+.bm2-gc-callout p {
+  font-size: 17px;
+  line-height: 1.7;
+  margin: 0;
+  max-width: 960px;
+}
+
+/* ---------- Mobile: stacked cards ---------- */
+@media (max-width: 760px) {
+  .bm2-gc-grid { grid-template-columns: 1fr; }
+  .bm2-gc-row { padding: 14px 20px; }
+  .bm2-gc-head { padding: 16px 20px; font-size: 20px; }
+  .bm2-gc-callout { padding: 22px 20px 24px; }
+}
+/* =====================================================================
+   Redesign step 7: Metrics (table rows + dark callout) and
+   Companies (two-column cards).
+   NEW BLOCK: append to the END of app/business-models/business-models.css,
+   after bm2-growth-compete.css. Reuses .bm2-pay-title, .bm2-pay-sub and
+   .bm2-pay-icon from bm2-pay-eco.css.
+   Old .bm-metric*, .bm-company-* rules stay until grep shows nothing uses them.
+   Related is NOT changed yet.
+   ===================================================================== */
+
+/* ---------- Metrics ---------- */
+.bm2-me-card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+.bm2-me-row {
+  display: grid;
+  grid-template-columns: 48px 330px minmax(0, 1fr);
+  column-gap: 22px;
+  align-items: start;
+  padding: 22px 32px;
+  border-top: 1px solid var(--color-border);
+}
+.bm2-me-row:first-child { border-top: none; }
+.bm2-me-name h3 {
+  font-family: var(--bm-serif, var(--font-serif));
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--color-ink);
+  margin: 2px 0 4px;
+}
+.bm2-me-name span {
+  display: block;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--color-ink-muted);
+}
+.bm2-me-row p {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--color-ink-muted);
+  margin: 0;
+}
+.bm2-me-callout {
+  background: var(--color-primary-ink);
+  color: var(--color-bg);
+  border-radius: var(--radius-panel);
+  padding: 26px 36px 30px;
+  margin-top: 24px;
+}
+.bm2-me-callout p {
+  font-size: 17px;
+  line-height: 1.7;
+  margin: 0;
+  max-width: 960px;
+}
+
+/* ---------- Companies ---------- */
+.bm2-co-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+/* An odd last card spans the full row */
+.bm2-co-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+.bm2-co-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+  padding: 24px 28px 22px;
+  color: inherit;
+  text-decoration: none;
+  min-width: 0;
+  transition: border-color 180ms ease;
+}
+.bm2-co-card:hover { border-color: var(--color-primary); }
+
+.bm2-co-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.bm2-co-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-primary-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.bm2-co-head h3 {
+  font-family: var(--bm-serif, var(--font-serif));
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-ink);
+  margin: 0;
+}
+.bm2-co-pill {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-primary-ink);
+  background: var(--color-primary-soft);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+.bm2-co-role {
+  flex: 1;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--color-ink-muted);
+  margin: 0;
+}
+.bm2-co-go {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-primary-ink);
+}
+.bm2-co-card:hover .bm2-co-go i { transform: translateX(3px); }
+.bm2-co-go i { transition: transform 180ms ease; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 760px) {
+  .bm2-me-row { grid-template-columns: 48px minmax(0, 1fr); row-gap: 10px; padding: 18px 20px; }
+  .bm2-me-row p { grid-column: 1 / -1; }
+  .bm2-me-callout { padding: 22px 20px 24px; }
+  .bm2-co-grid { grid-template-columns: 1fr; }
+  .bm2-co-card { padding: 20px; }
+}
+/* =====================================================================
+   Redesign step 8: Related Business Models (cards are the main thing, plus
+   a strip of links to other pages) and the closing disclaimer.
+   NEW BLOCK: append to the END of app/business-models/business-models.css,
+   after bm2-metrics-companies.css. Reuses .bm2-pay-title / .bm2-pay-sub.
+   BusinessModelCard and .bm-card* are NOT touched (the list page uses them).
+   ===================================================================== */
+
+.bm2-rel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.bm2-rel-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  min-width: 0;
+  transition: border-color 180ms ease;
+}
+.bm2-rel-card:hover { border-color: var(--color-primary); }
+
+.bm2-rel-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--color-primary);
+  color: var(--color-bg);
+  padding: 20px 24px;
+}
+.bm2-rel-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--color-bg);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  flex-shrink: 0;
+}
+.bm2-rel-head h3 {
+  font-family: var(--bm-serif, var(--font-serif));
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.bm2-rel-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 22px 24px 22px;
+}
+.bm2-rel-desc {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--color-ink-muted);
+  margin: 0;
+}
+.bm2-rel-earn {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border);
+}
+.bm2-rel-earn > span {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  margin-bottom: 8px;
+}
+.bm2-rel-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.bm2-rel-chip {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--color-primary-ink);
+  background: var(--color-primary-soft);
+  border-radius: 999px;
+  padding: 4px 11px;
+}
+.bm2-rel-go {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 20px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-primary-ink);
+}
+.bm2-rel-go i { transition: transform 180ms ease; }
+.bm2-rel-card:hover .bm2-rel-go i { transform: translateX(3px); }
+
+/* Links to other pages */
+.bm2-rel-next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 28px;
+  padding: 24px 32px;
+  background: color-mix(in srgb, var(--color-primary) 6%, #ffffff);
+  border-radius: var(--radius-panel-lg);
+}
+.bm2-rel-next-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.bm2-rel-ghost,
+.bm2-rel-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 13px 24px;
+  text-decoration: none;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+.bm2-rel-ghost {
+  color: var(--color-primary-ink);
+  background: var(--color-bg);
+  border: 1.5px solid var(--color-primary);
+}
+.bm2-rel-ghost:hover { background: var(--color-primary-soft); }
+.bm2-rel-primary {
+  color: var(--color-bg);
+  background: var(--color-primary);
+  border: 1.5px solid var(--color-primary);
+}
+.bm2-rel-primary:hover {
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+/* ---------- Closing disclaimer ---------- */
+.bm2-disclaimer {
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+  max-width: 720px;
+  margin: 48px auto 0;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 760px) {
+  .bm2-rel-head { padding: 16px 20px; }
+  .bm2-rel-body { padding: 18px 20px 20px; }
+  .bm2-rel-next { padding: 20px; }
+  .bm2-rel-next-links, .bm2-rel-ghost, .bm2-rel-primary { width: 100%; }
+  .bm2-rel-ghost, .bm2-rel-primary { justify-content: center; }
+}
+/* =====================================================================
+   Redesign step 7: Metrics (table rows + dark callout) and
+   Companies (two-column cards).
+   NEW BLOCK: append to the END of app/business-models/business-models.css,
+   after bm2-growth-compete.css. Reuses .bm2-pay-title, .bm2-pay-sub and
+   .bm2-pay-icon from bm2-pay-eco.css.
+   Old .bm-metric*, .bm-company-* rules stay until grep shows nothing uses them.
+   Related is NOT changed yet.
+   ===================================================================== */
+
+/* ---------- Metrics ---------- */
+.bm2-me-card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+.bm2-me-row {
+  display: grid;
+  grid-template-columns: 48px 330px minmax(0, 1fr);
+  column-gap: 22px;
+  align-items: start;
+  padding: 22px 32px;
+  border-top: 1px solid var(--color-border);
+}
+.bm2-me-row:first-child { border-top: none; }
+.bm2-me-name h3 {
+  font-family: var(--bm-serif, var(--font-serif));
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--color-ink);
+  margin: 2px 0 4px;
+}
+.bm2-me-name span {
+  display: block;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--color-ink-muted);
+}
+.bm2-me-row > p,
+.bm2-me-text p {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--color-ink-muted);
+  margin: 0;
+}
+.bm2-me-text p + p { margin-top: 8px; }
+.bm2-me-text b { font-weight: 600; color: var(--color-ink); }
+.bm2-me-callout {
+  background: var(--color-primary-ink);
+  color: var(--color-bg);
+  border-radius: var(--radius-panel);
+  padding: 26px 36px 30px;
+  margin-top: 24px;
+}
+.bm2-me-callout p {
+  font-size: 17px;
+  line-height: 1.7;
+  margin: 0;
+  max-width: 960px;
+}
+
+/* ---------- Companies ---------- */
+.bm2-co-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+/* An odd last card spans the full row */
+.bm2-co-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+.bm2-co-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+  padding: 24px 28px 22px;
+  color: inherit;
+  text-decoration: none;
+  min-width: 0;
+  transition: border-color 180ms ease;
+}
+.bm2-co-card:hover { border-color: var(--color-primary); }
+
+.bm2-co-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.bm2-co-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-primary-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.bm2-co-head h3 {
+  font-family: var(--bm-serif, var(--font-serif));
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-ink);
+  margin: 0;
+}
+.bm2-co-pill {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-primary-ink);
+  background: var(--color-primary-soft);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+.bm2-co-role {
+  flex: 1;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--color-ink-muted);
+  margin: 0;
+}
+.bm2-co-go {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-primary-ink);
+}
+.bm2-co-card:hover .bm2-co-go i { transform: translateX(3px); }
+.bm2-co-go i { transition: transform 180ms ease; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 760px) {
+  .bm2-me-row { grid-template-columns: 48px minmax(0, 1fr); row-gap: 10px; padding: 18px 20px; }
+  .bm2-me-row > p,
+  .bm2-me-row > .bm2-me-text { grid-column: 1 / -1; }
+  .bm2-me-callout { padding: 22px 20px 24px; }
+  .bm2-co-grid { grid-template-columns: 1fr; }
+  .bm2-co-card { padding: 20px; }
+}
+/* =====================================================================
+   Redesign step 9: optional "money flow" diagram in How They Make Money
+   (first user: Banking, net interest income).
+   NEW BLOCK: append to the END of app/business-models/business-models.css,
+   after bm2-related.css. Models without `moneyFlow` are not affected.
+   ===================================================================== */
+
+.bm2-mf {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+  padding: 32px 36px 28px;
+  margin-bottom: 20px;
+}
+.bm2-mf-cap {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--color-ink);
+  margin: 0 0 24px;
+}
+
+.bm2-mf-row {
+  display: grid;
+  grid-template-columns: minmax(0, 200px) minmax(0, 1fr) minmax(0, 220px) minmax(0, 1fr) minmax(0, 200px);
+  align-items: center;
+  gap: 12px;
+}
+.bm2-mf-node {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  border: 1.5px solid var(--color-border);
+  border-radius: 24px;
+  padding: 26px 20px;
+  text-align: center;
+}
+.bm2-mf-node h3 {
+  font-family: var(--bm-serif, var(--font-serif));
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.2;
+  margin: 0;
+}
+.bm2-mf-node p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+  margin: 6px 0 0;
+}
+.bm2-mf-node.is-dark {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-bg);
+}
+.bm2-mf-node.is-dark p { color: var(--color-bg); }
+
+.bm2-mf-links { display: flex; flex-direction: column; gap: 4px; }
+.bm2-mf-link { text-align: center; padding: 6px 0; }
+.bm2-mf-link b {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink);
+  margin-top: 4px;
+}
+.bm2-mf-link span { display: block; font-size: 13px; color: var(--color-ink-muted); }
+.bm2-mf-arrow { display: block; font-size: 22px; line-height: 1; color: var(--color-ink-muted); }
+
+/* Result: the biggest thing in the diagram */
+.bm2-mf-result {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  background: var(--color-primary);
+  color: var(--color-bg);
+  border-radius: var(--radius-panel);
+  padding: 22px 32px;
+  margin-top: 24px;
+}
+.bm2-mf-value {
+  font-family: var(--bm-serif, var(--font-serif));
+  font-size: var(--text-num-xl, 68px);
+  line-height: 1;
+  white-space: nowrap;
+}
+.bm2-mf-result h3 { font-size: 18px; font-weight: 600; margin: 0; }
+.bm2-mf-result p { font-size: 15px; line-height: 1.5; margin: 4px 0 0; }
+
+.bm2-mf-note {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+  max-width: 820px;
+  margin: 24px 0 0;
+}
+
+/* ---------- Mobile: stack the three parties, arrows point down / up ---------- */
+@media (max-width: 900px) {
+  .bm2-mf { padding: 24px 20px 22px; }
+  .bm2-mf-row { grid-template-columns: 1fr; gap: 8px; }
+  .bm2-mf-links { flex-direction: row; justify-content: center; gap: 16px; }
+  .bm2-mf-link { flex: 1; }
+  .bm2-mf-arrow { transform: rotate(90deg); }
+  .bm2-mf-result { flex-direction: column; align-items: flex-start; gap: 12px; padding: 20px; }
+}
+/* =====================================================================
+   Redesign step 10: optional "where $100 goes" cases diagram at the top of
+   Where the Money Goes (first user: Insurance).
+   NEW BLOCK: append to the END of app/business-models/business-models.css,
+   after bm2-moneyflow.css. Models without `moneySplit` are not affected.
+   All numbers in the cards are calculated by the page from the data rows.
+   ===================================================================== */
+
+.bm2-ms { margin-bottom: 24px; }
+.bm2-ms-cap {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--color-ink);
+  margin: 0 0 20px;
+}
+
+.bm2-ms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.bm2-ms-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  min-width: 0;
+}
+
+/* Header: blue band, ratio is the biggest number */
+.bm2-ms-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--color-primary);
+  color: var(--color-bg);
+  padding: 18px 28px;
+}
+.bm2-ms-head h3 {
+  font-family: var(--bm-serif, var(--font-serif));
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.3;
+  margin: 0;
+}
+.bm2-ms-ratio { text-align: right; flex-shrink: 0; }
+.bm2-ms-pct {
+  display: block;
+  font-family: var(--bm-serif, var(--font-serif));
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 1;
+}
+.bm2-ms-ratio-label { display: block; font-size: 13px; line-height: 1.4; margin-top: 4px; }
+
+/* Rows: name, proportional bar, amount */
+.bm2-ms-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px 48px;
+  align-items: center;
+  column-gap: 14px;
+  padding: 12px 28px;
+  border-top: 1px solid var(--color-border);
+}
+.bm2-ms-name { font-size: 15px; line-height: 1.5; color: var(--color-ink-muted); }
+.bm2-ms-track { display: block; height: 10px; }
+.bm2-ms-fill {
+  display: block;
+  height: 10px;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+.bm2-ms-fill.is-0 { background: var(--color-stage-1); }
+.bm2-ms-fill.is-1 { background: var(--color-stage-2); }
+.bm2-ms-fill.is-2 { background: var(--color-stage-3); }
+.bm2-ms-fill.is-3 { background: var(--color-chart-4); border: 1.5px solid var(--color-chart-outline); }
+.bm2-ms-fill.is-4 { background: var(--color-chart-5); border: 1.5px solid var(--color-chart-outline); }
+.bm2-ms-amt {
+  text-align: right;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+/* Footer: what is left. Green only for a gain, red only for a loss */
+.bm2-ms-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding: 16px 28px;
+  border-top: 1px solid var(--color-border);
+  font-size: 15px;
+  font-weight: 600;
+}
+.bm2-ms-foot b {
+  font-family: var(--bm-serif, var(--font-serif));
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+.bm2-ms-foot.is-gain { background: var(--color-success-soft); color: var(--color-success); }
+.bm2-ms-foot.is-loss { background: var(--color-danger-soft); color: var(--color-danger); }
+
+/* Dark-blue callout, same family as the other takeaways */
+.bm2-ms-callout {
+  background: var(--color-primary-ink);
+  color: var(--color-bg);
+  border-radius: var(--radius-panel);
+  padding: 24px 36px;
+  margin-top: 24px;
+}
+.bm2-ms-callout p {
+  font-size: 17px;
+  line-height: 1.7;
+  margin: 0;
+  max-width: 960px;
+}
+.bm2-ms-note {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+  max-width: 820px;
+  margin: 20px 0 0;
+}
+
+/* ---------- Mobile: name on its own line, bar + amount below ---------- */
+@media (max-width: 760px) {
+  .bm2-ms-head { padding: 16px 20px; }
+  .bm2-ms-pct { font-size: 36px; }
+  .bm2-ms-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 6px;
+    padding: 12px 20px;
+  }
+  .bm2-ms-name { grid-column: 1 / -1; }
+  .bm2-ms-amt { min-width: 44px; }
+  .bm2-ms-foot { padding: 14px 20px; }
+  .bm2-ms-callout { padding: 22px 20px 24px; }
+}
+/* =====================================================================
+   Redesign step 11: optional "routes" diagram (who hands off to whom).
+   First users: Semiconductors (top of How It Works) and Telecom (under What Is It).
+   NEW BLOCK: append to the END of app/business-models/business-models.css,
+   after bm2-moneysplit.css. Models without `routes` are not affected.
+   ===================================================================== */
+
+.bm2-rt { margin: 24px 0; }
+/* At the top of How It Works the sub line already leaves a gap */
+.bm2-hw-sub + .bm2-rt { margin-top: 0; }
+
+.bm2-rt-cap {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--color-ink);
+  margin: 0 0 20px;
+}
+
+.bm2-rt-lane {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+  padding: 22px 28px 26px;
+  margin-bottom: 20px;
+}
+.bm2-rt-lane-title {
+  font-family: var(--bm-serif, var(--font-serif));
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--color-ink);
+  margin: 0 0 16px;
+}
+
+/* One row: boxes with an arrow between each pair. The arrow is centred on the row. */
+.bm2-rt-row {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+.bm2-rt-arrow {
+  align-self: center;
+  flex-shrink: 0;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--color-ink-muted);
+}
+
+.bm2-rt-stop {
+  flex: 1 1 0;
+  min-width: 0;
+  box-sizing: border-box;
+  border-radius: 24px;
+  padding: 18px 20px;
+  border: 1.5px solid transparent;
+}
+.bm2-rt-stop.is-wide { flex-grow: 3; }
+.bm2-rt-stop h4 {
+  font-family: var(--bm-serif, var(--font-serif));
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.2;
+  margin: 0;
+}
+.bm2-rt-stop p { font-size: 14px; line-height: 1.5; margin: 6px 0 0; }
+
+.bm2-rt-stop.is-main { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-bg); }
+.bm2-rt-stop.is-deep { background: var(--color-primary-ink); border-color: var(--color-primary-ink); color: var(--color-bg); }
+.bm2-rt-stop.is-soft { background: var(--color-primary-soft); border-color: var(--color-chart-outline); color: var(--color-primary-ink); }
+.bm2-rt-stop.is-plain { background: var(--color-bg); border-color: var(--color-border); color: var(--color-ink); }
+.bm2-rt-stop.is-plain p { color: var(--color-ink-muted); }
+
+/* Dark-blue callout, same family as the other takeaways */
+.bm2-rt-callout {
+  background: var(--color-primary-ink);
+  color: var(--color-bg);
+  border-radius: var(--radius-panel);
+  padding: 22px 36px;
+  margin-top: 22px;
+}
+.bm2-rt-callout p { font-size: 17px; line-height: 1.7; margin: 0; max-width: 960px; }
+.bm2-rt-note {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+  max-width: 820px;
+  margin: 18px 0 0;
+}
+
+/* ---------- Mobile: boxes stack, arrows point down ---------- */
+@media (max-width: 760px) {
+  .bm2-rt-lane { padding: 18px 18px 20px; }
+  .bm2-rt-row { flex-direction: column; gap: 8px; }
+  .bm2-rt-stop, .bm2-rt-stop.is-wide { flex: 0 0 auto; }
+  .bm2-rt-arrow { transform: rotate(90deg); }
+  .bm2-rt-callout { padding: 20px 20px 22px; }
+}
+/* =====================================================================
+   Redesign step 12: optional "money bridge" diagram at the top of Where the
+   Money Goes (first user: Energy, revenue -> profit -> free cash flow).
+   NEW BLOCK: append to the END of app/business-models/business-models.css,
+   after bm2-routes.css. Models without `moneyBridge` are not affected.
+   All stage amounts are calculated by the page from the data lines.
+   ===================================================================== */
+
+.bm2-br { margin-bottom: 24px; }
+.bm2-br-cap {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--color-ink);
+  margin: 0 0 20px;
+}
+
+/* Stage, lines, stage, lines, stage. The arrow is centred on the row. */
+.bm2-br-row { display: flex; align-items: stretch; gap: 10px; }
+
+.bm2-br-stage {
+  flex: 1 1 0;
+  min-width: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-panel);
+  padding: 26px 24px;
+}
+.bm2-br-stage h3 { font-size: 15px; font-weight: 600; line-height: 1.4; margin: 0; }
+.bm2-br-big {
+  display: block;
+  font-family: var(--bm-serif, var(--font-serif));
+  font-size: var(--text-num-xl, 64px);
+  font-weight: 500;
+  line-height: 1.1;
+  margin: 6px 0;
+}
+.bm2-br-stage p { font-size: 14px; line-height: 1.5; margin: 0; }
+
+.bm2-br-stage.is-plain { background: var(--color-bg); border-color: var(--color-border); color: var(--color-ink); }
+.bm2-br-stage.is-soft { background: var(--color-primary-soft); border-color: var(--color-chart-outline); color: var(--color-primary-ink); }
+.bm2-br-stage.is-main { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-bg); }
+
+.bm2-br-mid {
+  width: 230px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.bm2-br-lines { flex: 1; list-style: none; margin: 0; padding: 0; }
+.bm2-br-lines li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 3px 0;
+}
+.bm2-br-lines span { color: var(--color-ink-muted); }
+.bm2-br-lines b { font-weight: 600; color: var(--color-ink); white-space: nowrap; }
+.bm2-br-arrow { flex-shrink: 0; font-size: 28px; line-height: 1; color: var(--color-ink-muted); }
+
+/* Dark-blue callout, same family as the other takeaways */
+.bm2-br-callout {
+  background: var(--color-primary-ink);
+  color: var(--color-bg);
+  border-radius: var(--radius-panel);
+  padding: 22px 36px;
+  margin-top: 22px;
+}
+.bm2-br-callout p { font-size: 17px; line-height: 1.7; margin: 0; max-width: 960px; }
+.bm2-br-note {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+  max-width: 820px;
+  margin: 18px 0 0;
+}
+
+/* ---------- Narrow screens: stages stack, lists sit between, arrows point down ---------- */
+@media (max-width: 1000px) {
+  .bm2-br-row { flex-direction: column; gap: 8px; }
+  .bm2-br-mid { width: auto; flex-direction: column; align-items: stretch; gap: 4px; padding: 4px 8px; }
+  .bm2-br-arrow { align-self: center; transform: rotate(90deg); }
+  .bm2-br-callout { padding: 20px 20px 22px; }
+}
+/* =====================================================================
+   Redesign step 13: optional "customer economics" diagram at the top of
+   What to Look At (Metrics). First user: SaaS; also fits Telecom.
+   NEW BLOCK: append to the END of app/business-models/business-models.css,
+   after bm2-bridge.css. Models without `customerEconomics` are not affected.
+   Payback, lifetime, LTV and LTV / CAC are calculated by the page.
+   ===================================================================== */
+
+.bm2-ce { margin-bottom: 24px; }
+.bm2-ce-cap {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--color-ink);
+  margin: 0 0 20px;
+}
+
+.bm2-ce-card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+  padding: 28px 28px 22px;
+  overflow: hidden;
+}
+
+/* Plot: bars sit in the lower part, the upper part leaves room for the labels */
+.bm2-ce-plot {
+  --ce-h: 260px;
+  position: relative;
+  height: calc(var(--ce-h) + 120px);
+}
+.bm2-ce-bars {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--ce-h);
+  display: flex;
+}
+.bm2-ce-col { position: relative; flex: 1 1 0; min-width: 0; }
+.bm2-ce-bar {
+  position: absolute;
+  left: 17%;
+  right: 17%;
+  bottom: 0;
+  box-sizing: border-box;
+  border-radius: 6px 6px 0 0;
+}
+.bm2-ce-bar.is-early { background: var(--color-chart-4); border: 1.5px solid var(--color-chart-outline); border-bottom: none; }
+.bm2-ce-bar.is-paid { background: var(--color-primary); }
+.bm2-ce-bar.is-gone { background: var(--color-primary-soft); border: 1.5px solid var(--color-chart-outline); border-bottom: none; }
+
+/* The cost of winning the customer: dashed line across the bars */
+.bm2-ce-cac {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 2px dashed var(--color-ink);
+  pointer-events: none;
+}
+.bm2-ce-cac-label {
+  position: absolute;
+  left: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-ink);
+}
+
+/* Payback / customer leaves: labels above the bar of that month */
+.bm2-ce-pill {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: var(--color-bg);
+  border: 1.5px solid var(--color-primary);
+  border-radius: 14px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-primary-ink);
+}
+
+.bm2-ce-axis { display: flex; margin-top: 6px; }
+.bm2-ce-m {
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--color-ink-muted);
+}
+.bm2-ce-axis-note {
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+  margin: 4px 0 0;
+}
+/* Phone-only list that replaces the labels above the bars */
+.bm2-ce-marks { display: none; list-style: none; margin: 12px 0 0; padding: 0; }
+
+/* Result: the biggest numbers in the diagram */
+.bm2-ce-result {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  background: var(--color-primary);
+  color: var(--color-bg);
+  border-radius: var(--radius-panel);
+  padding: 22px 32px;
+  margin-top: 22px;
+}
+.bm2-ce-stat { min-width: 0; }
+.bm2-ce-big {
+  display: block;
+  font-family: var(--bm-serif, var(--font-serif));
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 1;
+}
+.bm2-ce-stat b { display: block; font-size: 17px; font-weight: 600; line-height: 1.4; margin-top: 6px; }
+.bm2-ce-stat p { font-size: 14px; line-height: 1.5; margin: 2px 0 0; }
+
+.bm2-ce-note {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+  max-width: 820px;
+  margin: 18px 0 0;
+}
+
+/* ---------- Mobile: shorter plot, month labels every 6, marks as a list ---------- */
+@media (max-width: 760px) {
+  .bm2-ce-card { padding: 20px 14px 18px; }
+  .bm2-ce-plot { --ce-h: 180px; height: calc(var(--ce-h) + 28px); }
+  .bm2-ce-bar { left: 12%; right: 12%; }
+  .bm2-ce-cac-label { font-size: 12px; }
+  .bm2-ce-pill { display: none; }
+  .bm2-ce-m:not(.is-tick) { visibility: hidden; }
+  .bm2-ce-marks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .bm2-ce-marks li {
+    background: var(--color-bg);
+    border: 1.5px solid var(--color-primary);
+    border-radius: 14px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-primary-ink);
+  }
+  .bm2-ce-result { grid-template-columns: 1fr; gap: 20px; padding: 20px; }
+  .bm2-ce-big { font-size: 44px; }
+}
+/* =====================================================================
+   Redesign step 14: How It Works as parallel options (no numbers, no line).
+   Used when `howItWorks.variant` is "options" (Semiconductors, Cybersecurity,
+   Real Estate). Models without it keep the numbered timeline.
+   NEW BLOCK: append to the END of app/business-models/business-models.css,
+   after bm2-customer-economics.css. It reuses .bm2-hw-card, .bm2-hw-intro and
+   .bm2-hw-takeaway from bm2-how.css, so those rules must stay.
+   ===================================================================== */
+
+.bm2-ho-list { list-style: none; margin: 0; padding: 0; }
+
+.bm2-ho-row {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  column-gap: 28px;
+  align-items: start;
+  padding: 24px 36px;
+  border-top: 1px solid var(--color-border);
+}
+.bm2-ho-row:first-child { border-top: none; }
+
+/* The tag is the label of the option, so it sits on the left in a soft-blue box */
+.bm2-ho-tag {
+  display: block;
+  background: var(--color-primary-soft);
+  color: var(--color-primary-ink);
+  border-radius: 18px;
+  padding: 14px 18px;
+  font-family: var(--bm-serif, var(--font-serif));
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.bm2-ho-body { min-width: 0; }
+.bm2-ho-body h3 {
+  font-family: var(--bm-serif, var(--font-serif));
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--color-ink);
+  margin: 0 0 4px;
+}
+.bm2-ho-body p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+  max-width: 640px;
+  margin: 0;
+}
+
+/* ---------- Mobile: tag on top, text below ---------- */
+@media (max-width: 760px) {
+  .bm2-ho-row { grid-template-columns: 1fr; row-gap: 12px; padding: 20px; }
+}
+/* =====================================================================
+   Redesign step 15: routes with more than 4 boxes wrap into two rows,
+   with a down arrow between the rows (first user: Payments, 6 boxes).
+   NEW BLOCK: append to the END of app/business-models/business-models.css,
+   after bm2-how-options.css. Routes with 4 boxes or fewer still show one row.
+   ===================================================================== */
+
+.bm2-rt-down {
+  display: block;
+  text-align: center;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--color-ink-muted);
+  padding: 10px 0 12px;
+}
+/* =====================================================================
+   Redesign step 16: optional "fee split" diagram at the top of How They
+   Make Money (first user: Payments). Models without `feeSplit` are not affected.
+   NEW BLOCK: append to the END of app/business-models/business-models.css,
+   after bm2-routes-rows.css. What the merchant keeps, the total fees and every
+   percentage are calculated by the page from the party amounts.
+   ===================================================================== */
+
+.bm2-fs { margin-bottom: 24px; }
+.bm2-fs-cap {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--color-ink);
+  max-width: 900px;
+  margin: 0 0 20px;
+}
+
+/* Payment volume -> what the merchant keeps */
+.bm2-fs-top {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.bm2-fs-box {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  box-sizing: border-box;
+  background: var(--color-bg);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  padding: 20px 26px;
+}
+.bm2-fs-box.is-kept {
+  background: var(--color-primary-soft);
+  border-color: var(--color-chart-outline);
+  color: var(--color-primary-ink);
+}
+.bm2-fs-big {
+  font-family: var(--bm-serif, var(--font-serif));
+  font-size: 52px;
+  font-weight: 500;
+  line-height: 1;
+}
+.bm2-fs-lab { font-size: 15px; line-height: 1.5; color: var(--color-ink-muted); }
+.bm2-fs-lab span { display: block; }
+.bm2-fs-box.is-kept .bm2-fs-lab { color: var(--color-primary-ink); }
+.bm2-fs-arrow {
+  align-self: center;
+  flex-shrink: 0;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--color-ink-muted);
+}
+
+/* One card per company */
+.bm2-fs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 20px;
+}
+.bm2-fs-card {
+  /* head + body share row heights with the neighbouring cards */
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  min-width: 0;
+}
+.bm2-fs-head {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 88px; /* room for a two-line title */
+  margin: 0;
+  padding: 16px 22px;
+  font-family: var(--bm-serif, var(--font-serif));
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--color-bg);
+}
+.bm2-fs-head.is-0 { background: var(--color-stage-1); }
+.bm2-fs-head.is-1 { background: var(--color-stage-2); }
+.bm2-fs-head.is-2 { background: var(--color-stage-3); }
+
+.bm2-fs-body { padding: 20px 22px 22px; }
+.bm2-fs-amt {
+  display: block;
+  font-family: var(--bm-serif, var(--font-serif));
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--color-ink);
+}
+.bm2-fs-sub { font-size: 14px; line-height: 1.5; color: var(--color-ink-muted); margin: 6px 0 0; }
+.bm2-fs-track {
+  display: block;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--color-primary-soft);
+  margin: 16px 0 8px;
+}
+.bm2-fs-fill { display: block; height: 10px; border-radius: 5px; }
+.bm2-fs-fill.is-0 { background: var(--color-stage-1); }
+.bm2-fs-fill.is-1 { background: var(--color-stage-2); }
+.bm2-fs-fill.is-2 { background: var(--color-stage-3); }
+.bm2-fs-pcts { font-size: 14px; line-height: 1.5; color: var(--color-ink); margin: 0; }
+.bm2-fs-pcts span { display: block; }
+.bm2-fs-pcts b { font-weight: 600; }
+
+/* Result band: the total fees */
+.bm2-fs-summary {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  background: var(--color-primary);
+  color: var(--color-bg);
+  border-radius: var(--radius-panel);
+  padding: 22px 32px;
+  margin-top: 22px;
+}
+.bm2-fs-sum-big {
+  font-family: var(--bm-serif, var(--font-serif));
+  font-size: var(--text-num-xl, 64px);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+.bm2-fs-summary h3 { font-size: 18px; font-weight: 600; margin: 0; }
+.bm2-fs-summary p { font-size: 15px; line-height: 1.5; margin: 4px 0 0; }
+
+.bm2-fs-note {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+  max-width: 820px;
+  margin: 18px 0 0;
+}
+
+/* ---------- Mobile: boxes stack, arrow points down ---------- */
+@media (max-width: 760px) {
+  .bm2-fs-top { flex-direction: column; }
+  .bm2-fs-box { padding: 18px 20px; gap: 14px; }
+  .bm2-fs-big { font-size: 40px; }
+  .bm2-fs-arrow { transform: rotate(90deg); }
+  .bm2-fs-head { min-height: 56px; }
+  .bm2-fs-summary { flex-direction: column; align-items: flex-start; gap: 12px; padding: 20px; }
+}
+/* =====================================================================
+   Redesign step 17: optional "rate compare" diagram at the top of How They
+   Make Money (first user: Financial Services). Models without `rateCompare`
+   are not affected.
+   NEW BLOCK: append to the END of app/business-models/business-models.css,
+   after bm2-fee-split.css. Each revenue, each bar length and the ratio in the
+   blue band are calculated by the page from the base and the rates.
+   ===================================================================== */
+
+.bm2-rc { margin-bottom: 24px; }
+.bm2-rc-cap {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--color-ink);
+  max-width: 900px;
+  margin: 0 0 20px;
+}
+
+/* One card per case. Cards share one row, so two or three cases line up. */
+.bm2-rc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 20px;
+}
+.bm2-rc-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+.bm2-rc-head {
+  margin: 0;
+  padding: 16px 24px;
+  font-family: var(--bm-serif, var(--font-serif));
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--color-bg);
+}
+.bm2-rc-head.is-0 { background: var(--color-stage-1); }
+.bm2-rc-head.is-1 { background: var(--color-stage-2); }
+.bm2-rc-head.is-2 { background: var(--color-stage-3); }
+
+.bm2-rc-body { padding: 22px 24px 26px; }
+.bm2-rc-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+  margin: 0 0 4px;
+}
+.bm2-rc-line b { font-weight: 600; color: var(--color-ink); white-space: nowrap; }
+.bm2-rc-rule { border-top: 1px solid var(--color-border); margin: 16px 0 14px; }
+.bm2-rc-lab { display: block; font-size: 15px; font-weight: 600; color: var(--color-ink); }
+.bm2-rc-amt {
+  display: block;
+  font-family: var(--bm-serif, var(--font-serif));
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--color-ink);
+  margin: 4px 0 12px;
+}
+.bm2-rc-track {
+  display: block;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--color-primary-soft);
+}
+.bm2-rc-fill { display: block; height: 10px; border-radius: 5px; }
+.bm2-rc-fill.is-0 { background: var(--color-stage-1); }
+.bm2-rc-fill.is-1 { background: var(--color-stage-2); }
+.bm2-rc-fill.is-2 { background: var(--color-stage-3); }
+
+/* Result band: the ratio is the biggest number */
+.bm2-rc-summary {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  background: var(--color-primary);
+  color: var(--color-bg);
+  border-radius: var(--radius-panel);
+  padding: 22px 32px;
+  margin-top: 22px;
+}
+.bm2-rc-sum-big {
+  font-family: var(--bm-serif, var(--font-serif));
+  font-size: var(--text-num-xl, 64px);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+.bm2-rc-summary h3 { font-size: 18px; font-weight: 600; line-height: 1.4; margin: 0; }
+.bm2-rc-summary p { font-size: 15px; line-height: 1.5; margin: 4px 0 0; }
+
+.bm2-rc-note {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+  max-width: 820px;
+  margin: 18px 0 0;
+}
+
+/* ---------- Mobile: band stacks, smaller numbers ---------- */
+@media (max-width: 760px) {
+  .bm2-rc-body { padding: 20px; }
+  .bm2-rc-amt { font-size: 44px; }
+  .bm2-rc-summary { flex-direction: column; align-items: flex-start; gap: 12px; padding: 20px; }
+}
+/* =====================================================================
+   Redesign step 18: optional "conversion funnel" diagram at the top of
+   What to Look At (Metrics). First user: Advertising; also fits E-commerce
+   and SaaS sign-ups. Models without `conversionFunnel` are not affected.
+   NEW BLOCK: append to the END of app/business-models/business-models.css,
+   after bm2-rate-compare.css. Every count, both money amounts, the return and
+   the cost of one result are calculated by the page from the inputs.
+   ===================================================================== */
+
+.bm2-cf { margin-bottom: 24px; }
+.bm2-cf-cap {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--color-ink);
+  max-width: 900px;
+  margin: 0 0 20px;
+}
+
+/* One white card per lane: boxes joined by links. The arrow sits on the middle of the row. */
+.bm2-cf-lane {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+  padding: 24px 28px 28px;
+  margin-bottom: 20px;
+}
+.bm2-cf-lane-title {
+  font-family: var(--bm-serif, var(--font-serif));
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--color-ink);
+  margin: 0 0 16px;
+}
+.bm2-cf-row { display: flex; align-items: stretch; gap: 10px; }
+
+.bm2-cf-box {
+  flex: 1 1 0;
+  min-width: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-panel);
+  padding: 20px 16px;
+}
+.bm2-cf-big {
+  display: block;
+  font-family: var(--bm-serif, var(--font-serif));
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+.bm2-cf-lab { display: block; font-size: 15px; font-weight: 600; line-height: 1.4; margin-top: 4px; }
+
+.bm2-cf-box.is-plain { background: var(--color-bg); border-color: var(--color-border); color: var(--color-ink); }
+.bm2-cf-box.is-soft { background: var(--color-primary-soft); border-color: var(--color-chart-outline); color: var(--color-primary-ink); }
+.bm2-cf-box.is-main { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-bg); }
+
+.bm2-cf-link {
+  width: 150px;
+  flex-shrink: 0;
+  align-self: center;
+  text-align: center;
+}
+.bm2-cf-link b { display: block; font-size: 15px; font-weight: 600; line-height: 1.3; color: var(--color-ink); }
+.bm2-cf-link span { display: block; font-size: 13px; line-height: 1.4; color: var(--color-ink-muted); }
+.bm2-cf-arrow { display: block; font-size: 26px; line-height: 1.2; color: var(--color-ink-muted); }
+
+/* Dark-blue callout, same family as the other takeaways */
+.bm2-cf-callout {
+  background: var(--color-primary-ink);
+  color: var(--color-bg);
+  border-radius: var(--radius-panel);
+  padding: 22px 36px;
+  margin-top: 22px;
+}
+.bm2-cf-callout p { font-size: 17px; line-height: 1.7; margin: 0; max-width: 960px; }
+.bm2-cf-note {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+  max-width: 820px;
+  margin: 18px 0 0;
+}
+
+/* ---------- Narrow screens: boxes stack, links sit between, arrows point down ---------- */
+@media (max-width: 1000px) {
+  .bm2-cf-lane { padding: 20px 16px 22px; }
+  .bm2-cf-row { flex-direction: column; gap: 6px; }
+  .bm2-cf-link { width: auto; padding: 4px 8px; }
+  .bm2-cf-arrow { transform: rotate(90deg); }
+  .bm2-cf-big { font-size: 40px; }
+  .bm2-cf-callout { padding: 20px 20px 22px; }
 }

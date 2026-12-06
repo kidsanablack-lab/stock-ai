@@ -4,27 +4,23 @@
 // the page route shows the new version when the database has a row for the slug, and the old version when it does not.
 //
 // Two sources, merged:
-//   1. legacyLoaders     the seven hand-written files. They stay exactly as they are.
+//   1. legacyLoaders     the hand-written files that are not yet moved to the generator. It is empty now: every company is generated.
 //   2. generatedLoaders  every content/companies/<slug>.json, found automatically (see lib/company-gen).
 //
-// If a slug is in BOTH, the hand-written one wins, so nothing changes until you remove its line from legacyLoaders.
-// That is how a company is switched to the generator: check it with scripts/build-company.ts, then delete its line here.
+// If a slug is in BOTH, the hand-written one wins, so a company is switched to the generator by removing its line from legacyLoaders
+// (check it with scripts/compare-company.ts first, which only works while the line exists).
 // A new company needs no edit in this file at all.
+//
+// netflix, meta, microsoft, google, nvidia, amazon and apple were moved to the generator. Their hand-written files
+// (lib/company-next/netflix.ts, meta.ts, microsoft.ts, google.ts, nvidia.ts, amazon.ts and apple.ts) are no longer imported. Keep them until the live pages are checked,
+// then they can be deleted. scripts/compare-company.ts cannot be used for them any more.
 //
 // Each company is loaded only when it is asked for, so a problem in one company file (for example a missing number)
 // does not stop another company from being saved.
 import type { CompanyPageData } from "./types";
 import { generatedLoaders } from "../company-gen/registry";
 
-export const legacyLoaders: Record<string, () => Promise<CompanyPageData>> = {
-  apple: async () => (await import("./apple")).applePage,
-  microsoft: async () => (await import("./microsoft")).microsoftPage,
-  google: async () => (await import("./google")).googlePage,
-  nvidia: async () => (await import("./nvidia")).nvidiaPage,
-  amazon: async () => (await import("./amazon")).amazonPage,
-  meta: async () => (await import("./meta")).metaPage,
-  netflix: async () => (await import("./netflix")).netflixPage,
-};
+export const legacyLoaders: Record<string, () => Promise<CompanyPageData>> = {};
 
 export { generatedLoaders };
 

@@ -86,33 +86,34 @@ export const CYBERSECURITY_DETAIL: BusinessModelDetail = {
 
   howItWorks: {
     sub: "Common ways cybersecurity businesses operate",
+    variant: "options",
     intro:
       "Cybersecurity companies can combine several business models. These categories describe common approaches, not mutually exclusive classifications.",
 
-    chain: [
+chain: [
       {
         title: "Subscription Software",
         text:
           "Customers pay recurring fees to use security software or access continuously updated protection. Pricing may depend on users, devices, workloads, features, or other contract terms.",
-        tag: "Recurring subscription revenue",
+        tag: "Subscription",
       },
       {
         title: "Hardware and Software Products",
         text:
           "Companies sell physical security appliances, software licenses, or other products. They may also earn additional revenue from subscriptions, maintenance, and support.",
-        tag: "Product sales and related services",
+        tag: "Products",
       },
       {
         title: "Managed Security Services",
         text:
           "Customers pay a provider to monitor systems, investigate suspicious activity, or help manage security operations. These services require people, processes, and supporting technology.",
-        tag: "Ongoing service contracts",
+        tag: "Services",
       },
       {
         title: "Consulting and Incident Response",
         text:
           "Specialists assess security weaknesses, investigate incidents, advise organizations, or help them respond to attacks. Revenue depends on the engagement and contractual arrangement.",
-        tag: "Professional services",
+        tag: "Consulting",
       },
     ],
 
@@ -413,8 +414,8 @@ export const CYBERSECURITY_DETAIL: BusinessModelDetail = {
         icon: "ti-users",
       },
       {
-        label: "Remaining Performance Obligations",
-        fullName: "RPO",
+         label: "RPO",
+        fullName: "Remaining Performance Obligations",
         text:
           "RPO represents contracted consideration allocated to performance obligations that have not yet been satisfied, subject to applicable accounting rules and disclosure policies. It can provide information about contracted future business, but it is not the same as cash on hand, and the timing of revenue recognition varies.",
         icon: "ti-file-description",

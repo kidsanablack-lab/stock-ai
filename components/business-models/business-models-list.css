@@ -209,15 +209,18 @@
   }
 }
 /* =====================================================================
-   Business Models — Groups (redesign, variation A)
-   New block only: paste at the END of your existing Business Models CSS
-   file (after the "bmh-" hero block). Classes are prefixed "bmg-".
+   Business Models list page — Groups (redesign, variation A refined)
+   REPLACE the existing "Groups (redesign, variation A)" block in
+   components/business-models/business-models-list.css with this one:
+   everything from the comment header "Business Models — Groups" down to
+   (not including) the comment header "Business Models — Closing".
+   Hero ("bmh-") and Closing ("bmc-") blocks stay as they are.
 
-   BusinessModelRow.tsx is a shared component and is NOT edited. Its look
-   is adjusted below by selectors scoped under ".bmg-list". These rules are
-   plain (un-layered) CSS, so they win over its Tailwind utility classes.
-   Row structure these selectors rely on (children of the row <a>):
-     1 icon <span>, 2 text <span>, 3 arrow <i>, 4 "Earns from" <span>.
+   BusinessModelRow.tsx and the list page.tsx are NOT edited. The row is
+   restyled by selectors scoped under ".bmg-list" (plain CSS, so it wins over
+   the Tailwind utility classes). Row structure these selectors rely on
+   (children of the row <a>): 1 icon <span>, 2 text <span>, 3 arrow <i>,
+   4 "Earns from" <span>.
    ===================================================================== */
 
 .bmg-card {
@@ -225,16 +228,17 @@
   border: 1px solid var(--color-border, #dce4ee);
   border-radius: 28px;
   background: #ffffff;
+  box-shadow: var(--shadow-card, 0 1px 2px rgba(23, 43, 77, 0.04), 0 8px 24px rgba(23, 43, 77, 0.06));
 }
 
 /* ---------- Blue band: name, description, count ---------- */
 .bmg-band {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 20px 32px;
-  padding: 24px 20px;
+  padding: 28px 20px;
   background: var(--color-primary, #2563eb);
   color: #ffffff;
 }
@@ -252,14 +256,15 @@
   font-family: var(--pl-serif, var(--font-serif, Georgia, "Times New Roman", serif));
   font-size: clamp(32px, 5vw, 44px);
   font-weight: 500;
-  line-height: 1.1;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
   color: #ffffff;
 }
 
 .bmg-description {
   margin: 0;
-  max-width: 520px;
-  font-size: 17px;
+  max-width: 620px;
+  font-size: 18px;
   line-height: 1.6;
   color: #ffffff;
 }
@@ -267,16 +272,17 @@
 .bmg-count {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: 12px;
   margin: 0;
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .bmg-count-number {
   font-family: var(--pl-serif, var(--font-serif, Georgia, "Times New Roman", serif));
-  font-size: 56px;
-  font-weight: 600;
+  font-size: 64px;
+  font-weight: 500;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
@@ -284,24 +290,23 @@
 /* ---------- List body (white) ---------- */
 .bmg-list {
   margin: 0;
-  padding: 8px 20px 12px;
+  padding: 4px 20px 8px;
   list-style: none;
 }
 
-/* Row (shared BusinessModelRow), restyled from here */
 .bmg-list > li:last-child > a {
   border-bottom: 0;
 }
 
 .bmg-list > li > a {
-  grid-template-columns: 52px minmax(0, 1fr) 36px;
-  padding: 20px 0;
+  grid-template-columns: 56px minmax(0, 1fr) 40px;
+  padding: 24px 0;
   border-bottom-color: var(--color-border, #dce4ee);
   column-gap: 16px;
   border-radius: 0;
 }
-/* No tinted background on hover. The title turns blue and the arrow button
-   fills (the title color comes from BusinessModelRow's own group-hover class). */
+/* No tinted background on hover. The name turns blue (from the component's
+   own group-hover class) and the arrow button fills. */
 .bmg-list > li > a:hover {
   background: transparent;
 }
@@ -310,71 +315,94 @@
   outline-offset: -3px;
 }
 
-/* 1 · icon */
+/* 1 · icon tile */
 .bmg-list > li > a > span:nth-child(1) {
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
 }
 .bmg-list > li > a > span:nth-child(1) i {
-  font-size: 26px;
+  font-size: 28px;
 }
 
-/* 2 · name + description */
+/* 2 · name (serif) + description */
 .bmg-list > li > a > span:nth-child(2) b {
-  font-size: 20px;
-  line-height: 1.25;
+  font-family: var(--pl-serif, var(--font-serif, Georgia, "Times New Roman", serif));
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
 }
 .bmg-list > li > a > span:nth-child(2) b + span {
-  margin-top: 4px;
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.6;
 }
 
-/* 3 · arrow becomes a round button */
+/* 3 · arrow: round button with a blue ring */
 .bmg-list > li > a > i.ti-arrow-right {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   margin-top: 0;
-  border: 1px solid var(--color-border, #dce4ee);
+  border: 1.5px solid var(--color-primary, #2563eb);
   border-radius: 50%;
   background: #ffffff;
   font-size: 18px;
-  color: var(--color-ink-muted, #52627a);
-  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  color: var(--color-primary, #2563eb);
+  transition: background-color 180ms ease, color 180ms ease;
 }
 .bmg-list > li > a:hover > i.ti-arrow-right {
-  border-color: var(--color-primary, #2563eb);
   background: var(--color-primary, #2563eb);
   color: #ffffff;
 }
 
-/* 4 · "Earns from" chips */
+/* 4 · "Earns from" label + soft-blue chips (same chips as the detail pages) */
 .bmg-list > li > a > span:nth-child(4) > span:first-child {
-  font-size: 13px;
   margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 600;
 }
 .bmg-list > li > a > span:nth-child(4) > span:last-child {
   gap: 8px;
 }
 .bmg-list > li > a > span:nth-child(4) > span:last-child > span {
   padding: 6px 14px;
-  font-size: 13.5px;
+  border-color: transparent;
+  background: var(--color-primary-soft, #dbeafe);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-primary-ink, #1e40af);
 }
 
 @media (min-width: 640px) {
+  .bmg-card {
+    border-radius: 36px;
+  }
   .bmg-band {
-    padding: 32px 40px;
+    padding: 36px 40px;
   }
   .bmg-list {
-    padding: 12px 40px 16px;
+    padding: 8px 40px 12px;
   }
 }
 
 @media (min-width: 768px) {
   .bmg-list > li > a {
-    grid-template-columns: 52px minmax(0, 1.5fr) minmax(0, 1.2fr) 36px;
+    grid-template-columns: 64px minmax(0, 1.5fr) minmax(0, 1.2fr) 40px;
     column-gap: 28px;
+    padding: 28px 0;
+  }
+  .bmg-list > li > a > span:nth-child(1) {
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+  }
+  .bmg-list > li > a > span:nth-child(1) i {
+    font-size: 32px;
+  }
+  .bmg-list > li > a > span:nth-child(2) b {
+    font-size: 26px;
   }
 }
 /* =====================================================================

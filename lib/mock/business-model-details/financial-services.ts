@@ -260,7 +260,35 @@ export const financialServicesDetail: BusinessModelDetail = {
       },
     ],
   },
+// Paste inside financialServicesDetail in lib/mock/business-model-details/financial-services.ts,
+// right after the `makeMoney: { ... },` block (any top-level spot works; order does not matter).
+// It shows at the TOP of How They Make Money.
+// Numbers: assets under management 1000. Manager 1 charges 0.5% -> revenue 5.
+// Manager 2 charges 0.25% -> revenue 2.5. Ratio 5 / 2.5 = 2x.
+// The page calculates every revenue, the bar lengths and the ratio, so only the base and the
+// two rates are typed here. {base}, {ratio}, {high} and {low} print $1,000, 2x, 0.5% and 0.25%.
+// NOTE: the two managers and both fee rates are made up (not from this file's own text, which
+// gives no fee rates). They are not real companies.
 
+  rateCompare: {
+    caption:
+      "Two asset managers can run the same amount of client money and still earn very different revenue, because the fee rate is not the same.",
+    unit: "$",
+    base: 1000,
+    baseLabel: "Assets under management",
+    rateLabel: "Fee rate",
+    resultLabel: "Revenue a year",
+    cases: [
+      { title: "Manager 1", ratePct: 0.5 },
+      { title: "Manager 2", ratePct: 0.25 },
+    ],
+    summary: {
+      title: "the revenue from the same {base} of assets",
+      text: "The higher fee rate is {high} and the lower is {low}. Assets under management are not the company's revenue.",
+    },
+    note:
+      "Illustration only. The managers and fee rates are made up, and they are not real companies. Real fees differ by client and strategy. This leaves out performance fees, costs, and changes in assets over time.",
+  },
   moneyGoes: {
     sub:
       "The main costs depend on whether a company primarily sells expertise, manages assets, facilitates transactions, or takes financial risk.",
@@ -509,14 +537,14 @@ export const financialServicesDetail: BusinessModelDetail = {
       },
       {
         label: "Assets Under Management",
-        fullName: "Assets Under Management (AUM)",
+        fullName: "Value of Assets a Firm Manages",
         text:
           "Measures the value of assets a firm manages according to its reported definition. AUM can help indicate the scale of an asset management business and may influence fee revenue. It is not company revenue or company-owned assets. Market movements, client inflows, withdrawals, and reporting definitions can affect comparisons.",
         icon: "ti-chart-pie",
       },
       {
         label: "Net New Assets",
-        fullName: "Net New Assets",
+        fullName: "Client Assets Added Less Withdrawn",
         text:
           "Measures the net assets clients add to or withdraw from a business over a period, based on the company's definition. It can help distinguish customer flows from changes caused by market performance. Companies may differ in which accounts, asset types, and movements they include.",
         icon: "ti-trending-up",
@@ -537,21 +565,21 @@ export const financialServicesDetail: BusinessModelDetail = {
       },
       {
         label: "Return on Equity",
-        fullName: "Return on Equity (ROE)",
+        fullName: "Net Income vs. Average Shareholders' Equity",
         text:
           "Generally measures net income relative to average shareholders' equity. It helps assess the profit generated from the equity base, but results can be affected by leverage, capital structure, buybacks, and unusual items. ROE is not directly comparable across all financial services business models.",
         icon: "ti-chart-bar",
       },
       {
         label: "Return on Tangible Common Equity",
-        fullName: "Return on Tangible Common Equity (ROTCE)",
+        fullName: "Earnings vs. Tangible Common Equity",
         text:
           "Measures a company's earnings relative to tangible common equity under its chosen calculation. Some financial institutions use it as a supplemental performance measure. Definitions may differ and the measure may be non-GAAP, so check the company's reconciliation and methodology before comparing results.",
         icon: "ti-calculator",
       },
       {
         label: "Assets Under Administration",
-        fullName: "Assets Under Administration",
+        fullName: "Value of Assets a Firm Administers",
         text:
           "Measures the value of assets for which a firm provides administrative or related services under its definition. The firm may not make investment decisions for all those assets. Do not treat assets under administration as equivalent to AUM or as revenue.",
         icon: "ti-folders",

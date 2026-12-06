@@ -26,6 +26,7 @@ import { healthcareDetail } from "./healthcare";
 import { gamingDetail } from "./gaming";
 import { consumerBrandsDetail } from "./consumer-brands";
 import { logisticsDetail } from "./logistics";
+import { professionalServicesDetail } from "./professional-services";
 import type { BusinessModelDetail, CompanyReference } from "./types";
 
 /** To add a model: create <slug>.ts, import it here, add it below, and remove its slug from NOT_IMPLEMENTED_SLUGS. */
@@ -53,6 +54,7 @@ export const BUSINESS_MODEL_DETAILS: readonly BusinessModelDetail[] = [
   gamingDetail,
   consumerBrandsDetail,
   logisticsDetail,
+    professionalServicesDetail,
 ];
 
 /** Catalog slugs that intentionally have no detail page yet. The validator checks this list. */

@@ -32,7 +32,46 @@ export const CLOUD_DETAIL: BusinessModelDetail = {
       "Cloud services still depend on physical data centers, servers, networking equipment, electricity, and people who operate the systems. The cloud provider manages some or much of this infrastructure, depending on the service, while customers retain responsibilities that vary by service model.",
     ],
   },
+// Paste inside CLOUD_DETAIL in lib/mock/business-model-details/cloud.ts,
+// right after the `whatIsIt: { ... },` block.
+// It shows UNDER What Is It because placement is "whatIsIt".
+// Positions come from the text of this file (Companies section): NVIDIA supplies GPUs,
+// accelerated-computing platforms and networking; AWS, Azure, Google Cloud and Oracle
+// operate cloud platforms; customers are the groups listed in Who Pays.
+// It does NOT show which layer (servers, apps, data) the customer or provider manages in
+// IaaS / PaaS / SaaS, because this file does not say.
 
+  routes: {
+    placement: "whatIsIt",
+    caption:
+      "Cloud providers sit between the companies that supply the technology and the customers who rent it.",
+    lanes: [
+      {
+        title: "From technology supplier to customer",
+        stops: [
+          {
+            title: "Technology suppliers",
+            text: "Supply GPUs, accelerated-computing platforms, and networking technologies. NVIDIA",
+            tone: "deep",
+          },
+          {
+            title: "Cloud provider",
+            text: "Builds and runs the data centers and sells computing, storage, databases, and other services. Amazon (AWS), Microsoft (Azure), Google Cloud, Oracle",
+            tone: "main",
+          },
+          {
+            title: "Customers",
+            text: "Startups, large enterprises, developers, AI and data teams, and government organizations",
+            tone: "plain",
+          },
+        ],
+      },
+    ],
+    callout:
+      "NVIDIA is an important supplier to the cloud ecosystem, but selling these technologies is different from operating a general-purpose cloud platform such as AWS, Azure, or Google Cloud.",
+    note:
+      "Simplified. Positions are read from the company descriptions on this page.",
+  },
   flow: {
     sub:
       "The basic business model connects infrastructure investment, customer usage, and service payments.",

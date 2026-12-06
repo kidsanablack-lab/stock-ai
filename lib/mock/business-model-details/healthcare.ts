@@ -47,9 +47,9 @@ export const healthcareDetail: BusinessModelDetail = {
           "A patient, healthcare professional, or healthcare system identifies a need for prevention, diagnosis, treatment, or ongoing care.",
         icon: "ti-heart",
         examples: [
-          "A patient needs a medical examination.",
-          "A physician identifies a need for a medicine.",
-          "A healthcare system needs diagnostic equipment.",
+          "Patient needing an exam",
+          "Physician prescribing a medicine",
+          "Hospital needing diagnostic equipment",
         ],
       },
       {
@@ -58,9 +58,9 @@ export const healthcareDetail: BusinessModelDetail = {
           "A business develops a medicine or device, provides medical care, or creates a service that supports healthcare delivery.",
         icon: "ti-flask",
         examples: [
-          "A pharmaceutical company develops a medicine.",
-          "A hospital provides treatment.",
-          "A medical-technology company manufactures a diagnostic device.",
+          "Develop a medicine",
+          "Provide hospital treatment",
+          "Manufacture a diagnostic device",
         ],
       },
       {
@@ -69,9 +69,9 @@ export const healthcareDetail: BusinessModelDetail = {
           "The cost may be paid directly by the patient or covered partly or fully by an insurer, employer, government program, or another organization.",
         icon: "ti-credit-card",
         examples: [
-          "A patient pays for a consultation.",
-          "An insurer pays an eligible medical claim.",
-          "A hospital purchases equipment from a supplier.",
+          "Patient pays for a consultation",
+          "Insurer pays a medical claim",
+          "Hospital buys equipment",
         ],
       },
       {
@@ -80,9 +80,9 @@ export const healthcareDetail: BusinessModelDetail = {
           "The medicine, device, treatment, or support service reaches the patient or healthcare organization under the applicable arrangements.",
         icon: "ti-truck",
         examples: [
-          "A pharmacy dispenses prescribed medicine.",
-          "A clinician uses medical equipment.",
-          "A healthcare provider delivers a treatment.",
+          "Pharmacy dispenses medicine",
+          "Clinician uses equipment",
+          "Provider delivers treatment",
         ],
       },
       {
@@ -91,13 +91,14 @@ export const healthcareDetail: BusinessModelDetail = {
           "Businesses and healthcare systems assess service quality, patient outcomes, costs, and financial performance using measures appropriate to their activities.",
         icon: "ti-chart-line",
         examples: [
-          "A hospital monitors operating costs and patient outcomes.",
-          "An insurer reviews medical claims and expenses.",
-          "A pharmaceutical company tracks product sales and research spending.",
+          "Hospital tracks costs and outcomes",
+          "Insurer reviews claims and expenses",
+          "Pharma company tracks sales and R&D",
         ],
       },
     ],
   },
+ 
 
   howItWorks: {
     sub: "How the different parts of healthcare fit together",
@@ -414,7 +415,7 @@ export const healthcareDetail: BusinessModelDetail = {
     items: [
       {
         label: "Revenue Growth",
-        fullName: "Revenue Growth Rate",
+        fullName: "How Much Revenue Changed Over a Period",
         text:
           "Measures how revenue changes over a period. It helps show whether a business is expanding, but does not explain the source or quality of growth. Review product mix, pricing, acquisitions, and the relevant business segment.",
         icon: "ti-chart-line",
@@ -500,7 +501,7 @@ export const healthcareDetail: BusinessModelDetail = {
       "Explore business models that overlap with healthcare through insurance, scientific research, and specialized services.",
     slugs: [
       "insurance",
-      "biotechnology-pharmaceuticals",
+      "biotech-pharma",
       "financial-services",
     ],
   },

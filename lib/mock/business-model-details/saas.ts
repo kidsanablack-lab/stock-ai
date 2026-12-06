@@ -2,6 +2,27 @@ import type { BusinessModelDetail } from "./types";
 import { SCOPE_DISCLAIMER } from "./types";
 
 export const SAAS_DETAIL: BusinessModelDetail = {
+  // Paste inside SAAS_DETAIL in lib/mock/business-model-details/saas.ts,
+// right after the `metrics: { ... },` block (any top-level spot works; order does not matter).
+// It shows at the TOP of What to Look At (Metrics).
+// Numbers: price 100 x 80% = 80 gross profit a month. CAC 800 / 80 = payback in 10 months.
+// 5% monthly churn = 1 / 5% = 20 months. LTV = 80 x 20 = 1,600. LTV / CAC = 2.0.
+// The page calculates all of these itself, so only the five inputs are typed here.
+// Definitions follow the Metrics in this file: CAC, Gross Margin, LTV (gross profit and
+// retention, not total revenue), Churn Rate (customer churn, not revenue churn).
+
+  customerEconomics: {
+    caption:
+      "A subscription company pays to win a customer first, then earns the money back month by month until the customer leaves.",
+    unit: "$",
+    monthlyPrice: 100,
+    grossMarginPct: 80,
+    acquisitionCost: 800,
+    monthlyChurnPct: 5,
+    months: 24,
+    note:
+      "Illustration only. The numbers are made up. This uses average values for one customer, and real pricing, margins, and churn vary. It leaves out expansion, discounts, and the time value of money.",
+  },
   slug: "saas",
 
   headline:

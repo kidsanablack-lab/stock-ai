@@ -43,6 +43,44 @@ export const paymentsDetail: BusinessModelDetail = {
       "The central business question is how a company turns its role in the payment process into sustainable revenue while maintaining reliability, security, competitive pricing, and the trust of customers and partners.",
     ],
   },
+routes: {
+    placement: "whatIsIt",
+    caption:
+      "One online card payment can involve several companies, each with a different role.",
+    lanes: [
+      {
+        title: "An online card payment",
+        stops: [
+          { title: "Customer", text: "Pays online with a card", tone: "plain" },
+          { title: "Merchant", text: "Wants to accept the payment", tone: "plain" },
+          {
+            title: "Gateway",
+            text: "A gateway or processor handles the transaction information",
+            tone: "soft",
+          },
+          {
+            title: "Provider",
+            text: "The merchant's payment provider helps it accept payments and receive funds",
+            tone: "main",
+          },
+          {
+            title: "Card network",
+            text: "Connects the participants. Visa, Mastercard",
+            tone: "deep",
+          },
+          {
+            title: "Cardholder's bank",
+            text: "Approves or declines the transaction",
+            tone: "plain",
+          },
+        ],
+      },
+    ],
+    callout:
+      "Each company in the payment process performs a different role and earns revenue differently.",
+    note:
+      "Simplified. The exact arrangement depends on the payment method, providers, and countries involved.",
+  },
 
   flow: {
     sub:
@@ -249,7 +287,37 @@ export const paymentsDetail: BusinessModelDetail = {
       },
     ],
   },
+// Paste inside paymentsDetail in lib/mock/business-model-details/payments.ts,
+// right after the `makeMoney: { ... },` block.
+// It shows at the TOP of How They Make Money.
+// Numbers: purchase 1000. Fees 18 + 5 + 2 = 25 (2.5%). The merchant keeps 975.
+// The page adds the fees up itself, so only the three fee amounts are typed here. {base},
+// {kept}, {fees} and {feePct} print the calculated amounts ($1,000, $975, $25, 2.5%).
+//
+// NOTE: "Cardholder's bank" as a fee receiver is NOT in this file's own text (the file only
+// describes network fees and processing fees). It was added to make the picture realistic.
+// Remove that party if you want the diagram to use only what the file says.
 
+  feeSplit: {
+    caption:
+      "Payment volume is not revenue. Out of a {base} card purchase, the merchant keeps most of it, and each company in the path earns only its own small fee.",
+    unit: "$",
+    base: 1000,
+    volume: { label: "payment volume", sub: "what the customer pays" },
+    kept: "to the merchant",
+    parties: [
+      { label: "Cardholder's bank", value: 18 },
+      { label: "Payment provider and processor", value: 5 },
+      { label: "Card network", value: 2 },
+    ],
+    partyNote: "earned on a {base} payment",
+    summary: {
+      title: "shared by three companies",
+      text: "{feePct} of a {base} payment, split between them.",
+    },
+    note:
+      "Illustration only. The fees are made up. Real fees and who receives them vary by payment method, country, and contract. This leaves out refunds, chargebacks, and currency conversion.",
+  },
   moneyGoes: {
     sub:
       "Payment companies must fund reliable technology, security, customer support, and the relationships that allow their services to operate.",
@@ -479,7 +547,7 @@ export const paymentsDetail: BusinessModelDetail = {
       },
       {
         label: "Payment Volume",
-        fullName: "Payment Volume or Payments Volume",
+        fullName: "Value of Payments Covered by the Reported Definition",
         text:
           "Measures the value of payments covered by a company's reported definition. It helps show the scale of payment activity, but it is not the company's revenue or profit. Companies may define eligible transactions and included services differently.",
         icon: "ti-cash",
@@ -507,7 +575,7 @@ export const paymentsDetail: BusinessModelDetail = {
       },
       {
         label: "Free Cash Flow",
-        fullName: "Free Cash Flow",
+        fullName: "Operating Cash Flow Less Capital Expenditures",
         text:
           "Often calculated as operating cash flow minus capital expenditures, although company definitions can differ. It helps assess cash remaining after investment in long-lived assets, but it is not the same as profit and does not mean all remaining cash is available for shareholders.",
         icon: "ti-coins",

@@ -91,6 +91,7 @@ export const realEstateDetail: BusinessModelDetail = {
 
   howItWorks: {
     sub: "Different real estate businesses earn money in different ways.",
+    variant: "options",
     intro:
       "To understand a real estate company, first identify what it actually does. Owning a building, building a property, selling a home, and managing a building are not the same activity.",
 
@@ -232,7 +233,46 @@ export const realEstateDetail: BusinessModelDetail = {
       },
     ],
   },
+// Paste inside realEstateDetail in lib/mock/business-model-details/real-estate.ts,
+// right after the `moneyGoes: { ... },` block.
+// It shows at the TOP of Where the Money Goes. No code or CSS change is needed
+// (uses the `moneyBridge` type already added for Energy, Telecom, Hardware, Manufacturing).
+// Numbers: 100 - 5 - 30 = 65 net operating income. 65 - 25 - 15 - 10 = 15 cash left.
+// The page adds the lines up itself, so only the lines are typed here. {start}, {mid} and
+// {end} print the calculated amounts ($100, $65, $15). Do not type those numbers by hand.
+// Line names come from this file's own text: vacancies, property operating expenses, financing
+// costs (interest and principal), capital expenditures, and the NOI metric ("does not represent
+// the cash left after debt payments or all capital spending").
+//
+// ALSO (one-line edit by hand): in `metrics.items`, find the item with label "Occupancy Rate"
+// and DELETE its line  fullName: "Occupancy Rate",  (it repeats the label).
 
+  moneyBridge: {
+    caption:
+      "Rental income does not show how much the business keeps. Here is how {start} of rent becomes cash left.",
+    unit: "$",
+    start: 100,
+    stages: [
+      { title: "Rent at full occupancy", sub: "if every unit paid" },
+      { title: "Net operating income", sub: "after property costs" },
+      { title: "Cash left", sub: "after debt and repairs" },
+    ],
+    steps: [
+      [
+        { label: "Vacancies", value: -5 },
+        { label: "Property operating expenses", value: -30 },
+      ],
+      [
+        { label: "Interest", value: -25 },
+        { label: "Loan principal", value: -15 },
+        { label: "Major repairs and improvements", value: -10 },
+      ],
+    ],
+    callout:
+      "{start} of full rent left {mid} of net operating income, but only {end} of cash after debt payments and major repairs. NOI does not include financing costs or all capital spending.",
+    note:
+      "Illustration only. The numbers are made up. This shows a property owner that rents space, while developers, brokerages, and property managers earn money differently. It leaves out taxes and changes in property value.",
+  },
   growth: {
     drivers: {
       title: "What can drive growth?",

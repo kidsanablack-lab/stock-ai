@@ -33,6 +33,13 @@ const numsIn = (s: string) => (s.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number);
 const close = (a: number, b: number) => Math.abs(a - b) <= Math.max(0.051, 0.002 * Math.max(Math.abs(a), Math.abs(b)));
 const section = (p: string) => p.split(/[.[]/)[0];
 
+// One spotlight row, whatever the chart kind: stacked-share rows have "values", profit-vs-sales rows have "a" and "b".
+function spotlightRow(r: any): string {
+  if (Array.isArray(r?.values)) return r.values.join(", ");
+  if (typeof r?.a === "number" || typeof r?.b === "number") return `${r.a}, ${r.b}`;
+  return JSON.stringify(r);
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const slug = args.find((a) => !a.startsWith("--"));
@@ -114,15 +121,18 @@ async function main() {
   for (const r of g.scoreReasons.reasons) row(`  ${r.name}: grade and 0-10 score`, `${r.grade}  ${r.score}`);
   for (const f of g.hero.facts) row(`Hero: ${f.label}`, `${f.value}  (${f.note})`);
   row("Share price and date", `${g.valuation.price}  ${g.valuation.priceDate}`);
-  row("Fair value (base) and range", g.valuation.fair === null ? "none" : `${g.valuation.fair}  [${g.valuation.implied?.fairValues?.join(", ")}]`);
+  row("Fair value (base) and range", g.valuation.fair === null ? "none" : `${g.valuation.fair}  [${(g.valuation.implied?.fairValues ?? []).join(", ")}]`);
   row("Growth the price needs / actual", g.valuation.implied ? `${g.valuation.implied.needed}% / ${g.valuation.implied.actual}% (${g.valuation.implied.actualLabel})` : "n/a");
-  row("P/E now / 5-year average / without one-time", g.valuation.history.multiples.map((m: any) => `${m.name.slice(0, 18)}: ${m.now}`).join("; ") + `  avg ${g.valuation.history.peAverage}`);
+  row("P/E now / 5-year average / without one-time", (g.valuation.history.multiples ?? []).map((m: any) => `${String(m.name).slice(0, 18)}: ${m.now}`).join("; ") + `  avg ${g.valuation.history.peAverage}`);
   for (const r of g.valuation.field.rows) row(`Field row: ${r.name}`, `${r.low} - ${r.high}, ${r.markName} ${r.mark}`);
   for (const s of g.signalsToWatch.signals) row(`Signal: ${s.name}`, `year ago ${s.yearAgo}, last quarter ${s.lastQuarter}, weak < ${s.weakBelow}, strong >= ${s.strongFrom}`);
   for (const m of g.whatChanged.metrics) row(`Latest quarter: ${m.label}`, `${m.value}  ${m.change}`);
   for (const r of g.whereMoneyComes.regions.items) row(`Region: ${r.name}`, `${r.share}% of sales, ${r.value}B, ${r.yoy}% growth`);
   for (const p of g.whereMoneyComes.products) row(`Product: ${p.name}`, `${p.share}%, ${p.value}B, ${p.yoy}% growth`);
-  if (g.spotlight?.chart?.rows) for (const r of g.spotlight.chart.rows) row(`Spotlight row: ${r.label}`, r.values.join(", "));
+  if (Array.isArray(g.spotlight?.chart?.rows)) {
+    for (const r of g.spotlight.chart.rows) row(`Spotlight row: ${r.label}`, spotlightRow(r));
+    if (g.spotlight.chart.kind === "profit-vs-sales") row("Spotlight margins (A, B)", `${g.spotlight.chart.marginA}, ${g.spotlight.chart.marginB}`);
+  }
   out.push("");
   out.push("A NUMBER or TEXT+NUM line is not automatically a bug: either the hand-made page or the generator can be the one that is wrong.");
   out.push("Open the filing or data/raw for each one and decide. Do not average them.");

@@ -29,6 +29,9 @@ export type CompanyContent = {
     ownPeBasis?: "underlying" | "reported";
     /** "lastFiscalYear" also runs the fair value model from the last fiscal year's free cash flow (vars val.altFcf, val.altFair, val.altNeeded). */
     altStart?: "lastFiscalYear";
+    /** Analyst price targets typed from another source (a press report or a data site), used instead of the ones in data/raw.
+     *  Say where they come from in sections.valuation.source. The same checks for a wrong price basis apply. */
+    analystTargets?: { low: number; high: number; avg: number };
   };
   /** Named constants from filings (guidance, buybacks, costs ...). Use them in text as {{n.NAME}}. */
   numbers?: Record<string, number>;
@@ -41,6 +44,8 @@ export type CompanyContent = {
     products: { name: string; valueB: number | string; priorB?: number | string; yoy?: number; note: string }[];
     /** Which revenue the regions must add up to (default: the latest quarter, the last fiscal year or the last 12 months). */
     regionsPeriod?: "latestQuarter" | "lastFiscalYear" | "previousFiscalYear";
+    /** Which revenue the product shares are taken of. Without it the shares are of the sum of the listed products. */
+    productsPeriod?: "latestQuarter" | "lastFiscalYear" | "previousFiscalYear";
   };
   /** Small calculations used in text as {{c.NAME}}. Run in order. */
   calc?: Record<string, string>;
@@ -94,6 +99,13 @@ export function validateContent(slug: string, c: any): asserts c is CompanyConte
     if (!isIsoDate(b.asOf)) errs.push("balanceLatest.asOf must be a date like 2026-09-30");
     for (const k of ["cashB", "debtB", "dilutedSharesB"]) if (typeof b[k] !== "number") errs.push(`balanceLatest.${k} must be a number`);
     str("balanceLatest.source", b.source);
+  }
+  const at = c.options?.analystTargets;
+  if (at !== undefined) {
+    for (const k of ["low", "high", "avg"]) if (typeof at?.[k] !== "number" || !Number.isFinite(at[k])) errs.push(`options.analystTargets.${k} must be a number`);
+    if (typeof at?.low === "number" && typeof at?.high === "number" && typeof at?.avg === "number" && !(at.low <= at.avg && at.avg <= at.high)) {
+      errs.push("options.analystTargets must satisfy low <= avg <= high");
+    }
   }
   if (errs.length) throw new Error(`${file} has problems:\n  - ${errs.join("\n  - ")}`);
 }

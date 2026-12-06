@@ -267,7 +267,57 @@ export const ecommerceDetail: BusinessModelDetail = {
       },
     ],
   },
+// Paste inside ecommerceDetail in lib/mock/business-model-details/e-commerce.ts,
+// right after the `moneyGoes: { ... },` block (any top-level spot works; order does not matter).
+// It shows at the TOP of Where the Money Goes.
+// Numbers: one $100 order. New customer from an ad: 60 + 8 + 10 + 20 + 5 = 103 -> 103%, short $3.
+// Returning customer: 60 + 8 + 10 + 5 + 5 = 88 -> 88%, left $12.
+// The page adds the rows up itself, so only the row amounts are typed here. The percentage in the
+// card header and the amount at the bottom are calculated.
+// NOTE: the amounts are made up (this file gives no costs). Two choices are my interpretation,
+// not in this file: (1) the whole cost of winning the customer lands on the first order, and
+// (2) a returning customer costs less to win. The file discusses Repeat Purchase Rate and CAC
+// separately. Row names are shortened to fit the card; they match the cost items in this file's
+// Where the Money Goes. Technology and Operations is left out because this file says it is not
+// included in gross profit.
 
+  moneySplit: {
+    caption:
+      "The same online order can leave money or lose money. Here is where $100 of a customer's order goes, in two made-up cases.",
+    unit: "$",
+    base: 100,
+    ratioLabel: "of the order value spent",
+    resultLabels: {
+      gain: "Left before other operating costs",
+      loss: "Short before other operating costs",
+    },
+    cases: [
+      {
+        title: "New customer from an ad",
+        rows: [
+          { label: "Product cost", value: 60 },
+          { label: "Fulfillment", value: 8 },
+          { label: "Shipping", value: 10 },
+          { label: "Customer acquisition", value: 20 },
+          { label: "Returns and support", value: 5 },
+        ],
+      },
+      {
+        title: "Returning customer",
+        rows: [
+          { label: "Product cost", value: 60 },
+          { label: "Fulfillment", value: 8 },
+          { label: "Shipping", value: 10 },
+          { label: "Customer acquisition", value: 5 },
+          { label: "Returns and support", value: 5 },
+        ],
+      },
+    ],
+    callout:
+      "The order, the product and the delivery are the same in both cases. Only the cost of winning the customer differs, and it decides whether the order leaves money or loses it. More sales do not help if each new order costs more than it brings in.",
+    note:
+      "Illustration only. The numbers are made up and are not figures from any real company. It assumes the retailer owns the products it sells. It leaves out technology and other operating costs, taxes, payment fees, and working capital.",
+  },
   growth: {
     drivers: {
       title: "Growth Drivers",
@@ -465,7 +515,7 @@ export const ecommerceDetail: BusinessModelDetail = {
       },
       {
         label: "Repeat Purchase Rate",
-        fullName: "Repeat Purchase Rate",
+        fullName: "Customers Who Buy Again Within a Period",
         text:
           "Measures how many customers purchase again within a defined period. It can provide insight into customer retention, but results depend on the observation window, customer definition, and natural purchase frequency of the products sold.",
         icon: "ti-refresh",
@@ -494,7 +544,7 @@ export const ecommerceDetail: BusinessModelDetail = {
     ],
 
     callout:
-      "No single metric explains whether an e-commerce business is performing well. Read revenue, gross profit, operating expenses, inventory, and cash flow together. Revenue is not profit, and cash collected from customers is not automatically equal to recognized revenue or free cash flow. Use company-reported definitions where available, and do not invent missing figures.",
+      "No single metric explains whether an e-commerce business is performing well. Read revenue, gross profit, operating expenses, inventory, and cash flow together. Revenue is not profit, and cash collected from customers is not automatically equal to recognized revenue or free cash flow. Use company-reported definitions where available.",
   },
 
   companies: {

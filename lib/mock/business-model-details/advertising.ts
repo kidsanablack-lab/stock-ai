@@ -451,7 +451,38 @@ export const advertisingDetail: BusinessModelDetail = {
     callout:
       "Use these metrics together. Revenue can rise because the platform delivers more ads, charges higher prices, or changes its mix of advertising products. No single metric explains the full economics, and company-reported definitions may differ.",
   },
+// Paste inside advertisingDetail in lib/mock/business-model-details/advertising.ts,
+// right after the `metrics: { ... },` block (any top-level spot works; order does not matter).
+// It shows at the TOP of What to Look At (Metrics).
+// Numbers: 10,000 impressions x 2% CTR = 200 clicks. 200 x 5% conversion = 10 actions.
+// Ad spend = 200 clicks x $1 CPC = $200. Attributed revenue = 10 actions x $50 = $500.
+// ROAS = 500 / 200 = 2.5x. One action costs 200 / 10 = $20.
+// The page calculates every count, both amounts, ROAS and the cost of one action, so only the
+// inputs are typed here. {cpa}, {value}, {roas} and {gap} print $20, $50, 2.5x and $300.
+// NOTE: the CPC ($1) and the value of one action ($50) are made up. This file gives no prices.
+// The metric definitions follow the Metrics in this file: CTR, Conversion Rate, CPC, ROAS.
 
+  conversionFunnel: {
+    caption:
+      "Advertisers pay for impressions and clicks, but only a small share of them becomes an action. This is how the common advertising metrics fit together.",
+    unit: "$",
+    start: { value: 10000, label: "ad impressions" },
+    steps: [
+      { label: "clicks", ratePct: 2, rateLabel: "CTR", rateSub: "clicks ÷ impressions" },
+      { label: "actions", ratePct: 5, rateLabel: "conversion", rateSub: "actions ÷ clicks" },
+    ],
+    lanes: {
+      people: "People: how many ads turn into actions",
+      money: "Money: what the actions cost and bring in",
+    },
+    cost: { perFirst: 1, label: "ad spend", rateLabel: "CPC", rateSub: "spend ÷ clicks" },
+    value: { perResult: 50, label: "attributed revenue" },
+    result: { label: "ROAS", linkTitle: "÷ ad spend", linkSub: "revenue ÷ spend" },
+    callout:
+      "Each action costs {cpa} in ads and is credited with {value} of revenue, so ROAS is {roas}. That does not mean {gap} of profit, because product and operating costs are not included.",
+    note:
+      "Illustration only. The numbers are made up. Real rates, prices and the value of an action vary by campaign. This leaves out product costs, other operating costs, and the limits of attribution, so ROAS is not profit.",
+  },
   companies: {
     sub: "Examples of companies that use advertising as a business model",
 
