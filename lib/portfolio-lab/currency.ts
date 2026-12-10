@@ -8,12 +8,10 @@ export type CurrencyInfo = {
   decimals: number;
 };
 
-// Currency is a display setting only. Switching it never converts values
-// and no exchange rate is used anywhere in Portfolio Lab.
+// Portfolio Lab uses US dollars (USD) only. No exchange rate is used
+// anywhere in Portfolio Lab.
 export const CURRENCIES: CurrencyInfo[] = [
   { code: "USD", label: "US Dollar", symbol: "$", decimals: 2 },
-  { code: "THB", label: "Thai Baht", symbol: "฿", decimals: 2 },
-  { code: "LAK", label: "Lao Kip", symbol: "₭", decimals: 0 },
 ];
 
 const BY_CODE = Object.fromEntries(

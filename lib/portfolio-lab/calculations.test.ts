@@ -341,7 +341,7 @@ describe("templates", () => {
 });
 
 describe("state reducer", () => {
-  const start: LabState = { ...initialState, investmentInput: "10000", currency: "THB" };
+  const start: LabState = { ...initialState, investmentInput: "10000", currency: "USD" };
 
   it("adds a holding with a unique id and 0%", () => {
     const a = createBlankHolding();
@@ -388,15 +388,9 @@ describe("state reducer", () => {
     let state = labReducer(start, { type: "setInvestment", value: "25000" });
     state = labReducer(state, { type: "loadTemplate", templateId: template.id, holdings: draftsFromTemplate(template) });
     assert.equal(state.investmentInput, "25000");
-    assert.equal(state.currency, "THB");
+    assert.equal(state.currency, "USD");
     assert.equal(state.loadedTemplateId, "growth-bitcoin");
     assert.equal(state.holdings.length, 3);
-  });
-
-  it("switching currency changes only the currency (no conversion)", () => {
-    const state = labReducer({ ...start, investmentInput: "10000" }, { type: "setCurrency", currency: "LAK" });
-    assert.equal(state.currency, "LAK");
-    assert.equal(state.investmentInput, "10000");
   });
 
   it("reset returns the defaults", () => {
@@ -410,10 +404,6 @@ describe("formatting", () => {
     assert.equal(formatMoney(2500, "USD"), "$2,500");
     assert.equal(formatMoney(2500.5, "USD"), "$2,500.50");
     assert.equal(formatMoney(0, "USD"), "$0");
-  });
-
-  it("LAK has no decimals", () => {
-    assert.doesNotMatch(formatMoney(1234567.89, "LAK"), /\./);
   });
 
   it("never prints NaN or Infinity", () => {

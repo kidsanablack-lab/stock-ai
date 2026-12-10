@@ -1,0 +1,36 @@
+{
+ "ticker": "WMT",
+ "fetchedAt": "2026-12-09T00:46:43.200Z",
+ "computed": {
+  "roic": 16.42,
+  "cashConversion": 80.01,
+  "marginRange": 1.19,
+  "marketCap": 1000.18,
+  "revenueTtm": 745.18,
+  "operatingMargin": 4.48,
+  "netMargin": 2.8,
+  "fcfMargin": 1.73,
+  "growthTtm": 5.99,
+  "growthForecast": 4.82,
+  "growthCagr": 5.63,
+  "topProductShare": null,
+  "netDebtEbitda": 0.73,
+  "worstGrowth": 4.73,
+  "peVsAvg": 1.38,
+  "evEbitdaVsAvg": 1.38,
+  "fcfYield": 1.29
+ },
+ "extra": {
+  "price": 126.31,
+  "pe": 48.39463601532567,
+  "peAvg": 34.971730777913635,
+  "evEbitda": 23.057198124435327,
+  "evAvg": 16.766319800005668,
+  "epsTtm": 2.61,
+  "fiscalYearEnd": "2026-01-31",
+  "latestQuarter": "2026-10-31",
+  "targetConsensus": 131.44,
+  "targetHigh": 147,
+  "targetLow": 110
+ }
+}

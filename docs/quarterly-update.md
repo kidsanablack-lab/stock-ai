@@ -19,7 +19,24 @@ does not move until someone edits it. Until then the page says one thing and cou
 5. **Build**: `npx tsx --env-file=.env.local scripts/build-all.ts <slug>`. Fix what it stops on.
 6. **Review**: `npx tsx --env-file=.env.local scripts/review-company.ts <slug> --list`. Check each typed number against the filing.
 7. **Dry run**: `npx tsx --env-file=.env.local scripts/seed-company.ts --dry-run <slug>`, then without `--dry-run` to save.
-8. **Commit** the new data and the content file.
+8. **Commit** the new data and the content file. Add only what you changed (`git add data content docs scripts lib/company-gen`), so unrelated work is not swept into the commit.
+
+## Look for events, not only earnings
+
+The scripts see numbers in `data/raw`. They do not see news. Before you edit a file, read the company's filing list on SEC EDGAR
+(8-K, 12b-25, NT 10-Q) and its investor relations news since `meta.updated`, and look for: a change of CEO or CFO, an investigation,
+a delayed or restated filing, a change of auditor, a guidance cut, an acquisition, a new dividend or buyback, a new lawsuit or export rule.
+Anything that changes what a reader should believe goes into the risks, the bottom line and the freshness table, not only into the numbers.
+
+Example from the first real update (NVIDIA, Nov to Dec 2026): the CEO resigned and was reinstated within two weeks, the board opened an
+investigation, and the company filed a late-filing notice (Form 12b-25) citing control weaknesses. None of this is in `data/raw`.
+
+### When the quarterly report (10-Q or 10-K) is not filed yet
+
+The earnings release is enough to update the page. Then: say in the text that the figures are from the release and unaudited, set the
+affected rows of `sourcesMethod.freshness` to "Pending", and plan a second pass when the filing arrives: fetch again, compare the quarter
+with the release (`git diff --stat data/raw/<TICKER>.json`, then `build-all.ts <slug> --write` and compare `data/generated/<slug>.json`),
+read the filing for customer concentration, legal items and control disclosures, and set "Pending" back to "Verified" only for what you checked.
 
 ## Price-only refresh (no new quarter)
 
@@ -39,8 +56,11 @@ The build does **not** notice, so the checklist lists them:
 - A one-time item that has left the last 12 months stops changing P/E and the fair value, but the texts that talk about it stay.
 - `balanceLatest` that is older than the new annual balance sheet is still used.
 - A typed number in a text (guidance, backlog, debt, shares) is true for the quarter it was typed in. Nothing compares it with a source.
-- A typed `valuation.field.max` that is too small for the new price.
+- A typed `valuation.field.max` that is too small for the chart. `update-company.ts` now checks it against the rows of the built page; the simplest fix is to delete the key so the build computes it.
 - Constants in `numbers` that have a quarter in their name (`DEBT_Q3`) keep the name after the value changes.
+- Typed numbers that depend on the price: `valuation.history.extraMultiples`, `options.analystTargets`. They go stale on every price move, so refresh them or remove them.
+- A news event (see the section above).
+- `data/generated/<slug>.json` is only rewritten by `build-all.ts <slug> --write`. A check that reads it without `--write` reads the old page.
 
 ## Which parts of the content file change when
 

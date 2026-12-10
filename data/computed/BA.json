@@ -1,0 +1,36 @@
+{
+ "ticker": "BA",
+ "fetchedAt": "2026-12-09T07:04:00.422Z",
+ "computed": {
+  "roic": 6.67,
+  "cashConversion": 66.19,
+  "marginRange": 20.88,
+  "marketCap": 129.9,
+  "revenueTtm": 94.91,
+  "operatingMargin": 10.26,
+  "netMargin": 8.07,
+  "fcfMargin": 0.02,
+  "growthTtm": 17.53,
+  "growthForecast": 10.76,
+  "growthCagr": 9.47,
+  "topProductShare": null,
+  "netDebtEbitda": 3.32,
+  "worstGrowth": -14.5,
+  "peVsAvg": 0.2,
+  "evEbitdaVsAvg": 0.25,
+  "fcfYield": 0.01
+ },
+ "extra": {
+  "price": 163.92,
+  "pe": 17.836779107725786,
+  "peAvg": 87.19678714859437,
+  "evEbitda": 14.438833818900916,
+  "evAvg": 56.90779333288722,
+  "epsTtm": 9.190000000000001,
+  "fiscalYearEnd": "2025-12-31",
+  "latestQuarter": "2026-09-30",
+  "targetConsensus": 234.94,
+  "targetHigh": 305,
+  "targetLow": 153
+ }
+}

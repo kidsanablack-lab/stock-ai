@@ -34,7 +34,7 @@ function sampleState(): LabState {
   return {
     ...initialState,
     investmentInput: "12,500",
-    currency: "THB",
+    currency: "USD",
     holdings: draftsFromTemplate(TEMPLATES[1]), // Balanced
   };
 }
@@ -220,7 +220,7 @@ describe("save then load keeps everything", () => {
     const { state, tools } = planDataToState(built());
 
     assert.equal(state.investmentInput, "12500");
-    assert.equal(state.currency, "THB");
+    assert.equal(state.currency, "USD");
     assert.equal(tools.dca.monthly, "750.5");
     assert.equal(tools.calculator.mode, "monthly");
     assert.deepEqual(tools.calculator.rates, ["2", "-1.5", "8"]);
@@ -539,5 +539,161 @@ describe("ids and import", () => {
 
     assert.equal(addImportedPlans(full, [validPlan({ id: "z" })]).ok, false);
     assert.equal(addImportedPlans([], []).ok, false);
+  });
+});
+
+describe("plans saved before the page became USD-only", () => {
+  for (const code of ["THB", "LAK"] as const) {
+    it(`a plan saved in ${code} still loads, shown as USD and not converted`, () => {
+      const raw = JSON.parse(JSON.stringify(validPlan()));
+      raw.data.currency = code;
+
+      const result = validatePlan(raw);
+      assert.ok(result.ok);
+      if (!result.ok) return;
+
+      assert.equal(result.plan.data.currency, "USD");
+      assert.equal(result.plan.data.savedCurrency, code);
+      assert.equal(result.plan.data.investment, raw.data.investment, "no conversion");
+
+      // It opens on screen as USD, and is not reported as "changed".
+      const back = planDataToState(result.plan.data);
+      assert.equal(back.state.currency, "USD");
+      assert.equal(plansDataEqual(result.plan.data, built(back.state, back.tools)), true);
+    });
+
+    it(`the ${code} note survives being saved and read again`, () => {
+      const raw = JSON.parse(JSON.stringify(validPlan()));
+      raw.data.currency = code;
+
+      const first = validatePlan(raw);
+      assert.ok(first.ok);
+      if (!first.ok) return;
+
+      const second = validatePlan(JSON.parse(JSON.stringify(first.plan)));
+      assert.ok(second.ok);
+      assert.equal(second.ok && second.plan.data.savedCurrency, code);
+    });
+  }
+
+  it("a plan saved as USD has no note", () => {
+    const result = validatePlan(JSON.parse(JSON.stringify(validPlan())));
+
+    assert.ok(result.ok);
+    assert.equal(result.ok && "savedCurrency" in result.plan.data, false);
+  });
+
+  it("an unknown currency is still refused", () => {
+    const raw = JSON.parse(JSON.stringify(validPlan()));
+    raw.data.currency = "EUR";
+    assert.equal(validatePlan(raw).ok, false);
+
+    const sneaky = JSON.parse(JSON.stringify(validPlan()));
+    sneaky.data.savedCurrency = "EUR";
+    const result = validatePlan(sneaky);
+    assert.equal(result.ok && "savedCurrency" in result.plan.data, false);
+  });
+
+  it("saving what is on screen always stores USD", () => {
+    const state = { ...sampleState(), currency: "THB" } as unknown as LabState;
+    assert.equal(built(state).currency, "USD");
+  });
+});
+
+describe("the goal values in a saved plan", () => {
+  function goalTools() {
+    const tools = sampleTools();
+    tools.calculator.mode = "goal";
+    tools.calculator.goal = { target: "250,000", initial: "5000" };
+    return tools;
+  }
+
+  it("are saved as numbers, with the chosen view, and come back as form text", () => {
+    const data = built(sampleState(), goalTools());
+
+    assert.equal(data.calculator.mode, "goal");
+    assert.equal(data.calculator.goalTarget, 250000);
+    assert.equal(data.calculator.goalInitial, 5000);
+
+    const back = planDataToState(data);
+    assert.equal(back.tools.calculator.mode, "goal");
+    assert.deepEqual(back.tools.calculator.goal, { target: "250000", initial: "5000" });
+    assert.deepEqual(built(back.state, back.tools), data);
+  });
+
+  it("a change to the goal counts as an unsaved change", () => {
+    const state = sampleState(); // the same holdings (and ids) for every comparison
+    const saved = built(state, goalTools());
+    const changed = goalTools();
+    changed.calculator.goal.target = "300000";
+
+    assert.equal(plansDataEqual(saved, built(state, goalTools())), true);
+    assert.equal(plansDataEqual(saved, built(state, changed)), false);
+  });
+
+  it("a plan saved before the goal existed still loads, with the default goal", () => {
+    const raw = JSON.parse(JSON.stringify(validPlan()));
+    delete raw.data.calculator.goalTarget;
+    delete raw.data.calculator.goalInitial;
+
+    const result = validatePlan(raw);
+    assert.ok(result.ok);
+    if (result.ok) {
+      assert.equal(result.plan.data.calculator.goalTarget, 100000);
+      assert.equal(result.plan.data.calculator.goalInitial, 0);
+    }
+  });
+
+  it("in the goal view, an invalid goal blocks saving", () => {
+    for (const goal of [
+      { target: "abc", initial: "0" },
+      { target: "0", initial: "0" },
+      { target: "", initial: "0" },
+      { target: "100000", initial: "-5" },
+    ]) {
+      const tools = goalTools();
+      tools.calculator.goal = goal;
+      assert.ok(
+        problems(sampleState(), tools).some((p) => p.startsWith("Investment Calculator:")),
+        JSON.stringify(goal),
+      );
+    }
+  });
+
+  it("in the other views the goal fields are hidden, so a bad value does not block and the default is saved", () => {
+    const tools = sampleTools(); // monthly view
+    tools.calculator.goal = { target: "abc", initial: "-5" };
+
+    const data = built(sampleState(), tools);
+    assert.equal(data.calculator.goalTarget, 100000);
+    assert.equal(data.calculator.goalInitial, 0);
+  });
+
+  it("in the goal view the hidden monthly field does not block either", () => {
+    const tools = goalTools();
+    tools.calculator.fields.monthly = "junk";
+
+    assert.equal(built(sampleState(), tools).calculator.monthly, 0);
+  });
+
+  it("stored goal numbers that are out of range are refused", () => {
+    for (const change of [
+      { goalTarget: 0 },
+      { goalTarget: -1 },
+      { goalTarget: 1e15 },
+      { goalTarget: "x" },
+      { goalInitial: -1 },
+      { goalInitial: 1e15 },
+    ]) {
+      const raw = JSON.parse(JSON.stringify(validPlan()));
+      Object.assign(raw.data.calculator, change);
+      assert.equal(validatePlan(raw).ok, false, JSON.stringify(change));
+    }
+  });
+
+  it("the goal view is accepted as a calculator mode", () => {
+    const raw = JSON.parse(JSON.stringify(validPlan()));
+    raw.data.calculator.mode = "goal";
+    assert.equal(validatePlan(raw).ok, true);
   });
 });

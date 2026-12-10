@@ -6,6 +6,9 @@
 //   - "TODO" for everything only a person or an AI can know: what the company sells, guidance, news, risks, rivals, sources.
 // The build refuses to finish while any "TODO" is left in the page, and says where it is.
 // Keys that are not used (for example valuation.history.exName when there is no one-time item) can stay as they are.
+//
+// Template "energy": the same skeleton, with the fair value starting from the average yearly free cash flow (dcf.startFcf "avg5y"),
+// the valuation texts written for that, and extra TODO lines for the numbers that FMP does not have (production, reserves, realized prices).
 
 const T = "TODO";
 
@@ -17,12 +20,15 @@ export type SkeletonInfo = {
   latestQuarterName: string;
   /** The last 4 quarters, oldest first. */
   bars: { quarter: string; fy: string }[];
+  /** "standard" (default) or "energy". */
+  template?: string;
 };
 
 const todoItems = (n: number, make: (i: number) => any) => Array.from({ length: n }, (_, i) => make(i));
 
 export function buildSkeleton(i: SkeletonInfo): any {
-  return {
+  const template = i.template ?? "standard";
+  const sk = {
     _todo: [
       "Replace every TODO. The build stops while one is left, and says where.",
       "meta.kind: a few words, for example 'software and cloud'. Confirm this is a standard company (not a bank, insurer, energy or real estate company).",
@@ -34,12 +40,12 @@ export function buildSkeleton(i: SkeletonInfo): any {
       "data.regions and data.products: from the latest filing. Give current and prior (or yoy). Region amounts should add up to the period's revenue.",
       "scoreInputs.topProductShare: the largest product's share of sales in percent (the API does not have it).",
       "Delete any key you do not need (for example hero.logo). Numbers typed in text must come from a filing or a press source, or say 'to confirm'.",
-    ],
+    ] as string[],
     meta: {
       ticker: i.ticker,
       shortName: i.shortName,
       kind: T,
-      template: "standard",
+      template,
       priceDate: i.priceDate,
       updated: i.updated,
       latestQuarterName: i.latestQuarterName,
@@ -56,7 +62,7 @@ export function buildSkeleton(i: SkeletonInfo): any {
     },
     calc: {},
     scoreInputs: { topProductShare: { value: null, label: T } },
-    dcf: { cases: todoItems(3, () => ({ g1: null, g2: null, gt: null, r: null })) },
+    dcf: { cases: todoItems(3, () => ({ g1: null, g2: null, gt: null, r: null })) } as any,
     traceNotes: {},
     formulaOverrides: {},
     sections: {
@@ -338,6 +344,28 @@ export function buildSkeleton(i: SkeletonInfo): any {
       closing: {
         companies: todoItems(3, () => ({ name: T, ticker: T, reason: T, href: `/company/${T}`, logo: `${T} or delete this key` })),
       },
-    },
+    } as Record<string, any>,
   };
+
+  if (template === "energy") {
+    sk.dcf.startFcf = "avg5y";
+    sk._todo.push(
+      "ENERGY: meta.kind (for example 'integrated oil and gas'). Check that the company is an energy company (the profile in data/raw says sector and industry).",
+      "ENERGY: dcf.startFcf is 'avg5y': the fair value starts from the average yearly free cash flow of the saved fiscal years (a Scope estimate). Five years can include a price peak and no trough. Say so in the valuation texts, and do not write 'last 12 months' next to the starting cash flow.",
+      "ENERGY: the numbers FMP does not have must be typed from the filing or the earnings release, each with a source in _sources or 'to confirm': production (barrels of oil equivalent a day), proved reserves and years of reserves, realized prices against the benchmark, the oil price at which free cash flow is zero (if the company gives one), capital spending against operating cash flow. Put them in strengthsRisks evidence, signalsToWatch or a spotlight.",
+      "ENERGY: the Scope Score uses the standard cut-offs. The scoring note on the page already says so. In scoreReasons, avoid sentences that read a margin or growth figure as a lasting trend.",
+    );
+    const v = sk.sections.valuation;
+    v.implied.title = { if: "val.needed", then: "To justify ${{price|0}} from {{val.fcfBase|money}} of average yearly free cash flow, it would have to grow about {{val.needed|0}}% a year for five years", else: "To justify ${{price|0}} from {{val.fcfBase|money}} of average yearly free cash flow, it could shrink about {{abs(val.needed)|0}}% a year for five years" };
+    v.implied.text =
+      { if: "val.fcfGrowth", then: "That is {{val.needed|1}}% a year for the next 5 years, then {{val.impliedG2|0}}% a year for 5 more and {{val.impliedGt|1}}% after that, discounted at {{val.impliedR|0}}% a year (the base case). The starting cash flow is the average of {{fy.first}} to {{fy.last}} (a Scope estimate). Free cash flow grew {{val.fcfGrowth|1}}% a year from {{val.fcfGrowthLabel}}, but it moves with commodity prices, so past growth says little about the future.", else: "That is {{val.needed|1}}% a year for the next 5 years, then {{val.impliedG2|0}}% a year for 5 more and {{val.impliedGt|1}}% after that, discounted at {{val.impliedR|0}}% a year (the base case). The starting cash flow is the average of {{fy.first}} to {{fy.last}} (a Scope estimate). Free cash flow fell {{abs(val.fcfGrowth)|1}}% a year from {{val.fcfGrowthLabel}}, but it moves with commodity prices, so past growth says little about the future." };
+    v.implied.note = {
+      if: "bal.netCash",
+      then: "About {{val.terminalSharePct}}% of the base-case value comes from after year 10, so a small change in growth or the discount rate moves the answer a lot. All three cases start from {{val.fcfBase|money}}, the average yearly free cash flow of {{fy.first}} to {{fy.last}}, add {{bal.netCash|money}} of net cash and divide by {{bal.sharesB|2}}B diluted shares. Important limits: the average covers only the saved years, which may not include a full price cycle, and this is the same method used for every company.",
+      else: "About {{val.terminalSharePct}}% of the base-case value comes from after year 10, so a small change in growth or the discount rate moves the answer a lot. All three cases start from {{val.fcfBase|money}}, the average yearly free cash flow of {{fy.first}} to {{fy.last}}, subtract {{bal.netDebt|money}} of net debt and divide by {{bal.sharesB|2}}B diluted shares. Important limits: the average covers only the saved years, which may not include a full price cycle, and this is the same method used for every company.",
+    };
+    v.source =
+      "Sources: share price ${{price|2}} ({{priceDate}}), the P/E average and analyst targets (low ${{val.targetLow}}, high ${{val.targetHigh}}, average ${{val.targetAvg}}) from Financial Modeling Prep; {{co.short}} filings for cash, debt, free cash flow and diluted shares. Fair value is Scope’s own discounted cash flow estimate (Scope estimate) from the average yearly free cash flow of {{fy.first}} to {{fy.last}}, under the assumptions shown. It is not a price target or investment advice.";
+  }
+  return sk;
 }

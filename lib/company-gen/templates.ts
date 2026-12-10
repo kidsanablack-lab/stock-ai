@@ -1,17 +1,24 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // Company kinds and standard wording.
 //
-// Only "standard" is built. Banks, insurers, energy companies, real estate and companies that report in another currency
+// "standard" and "energy" are built. Banks, insurers, real estate and companies that report in another currency
 // (TSMC) do not fit the standard metrics (free cash flow, net debt, operating margin). The generator stops for them with a
 // message, and you decide case by case what to show. The kinds are listed here so a flag has a name.
+//
+// "energy" uses the same page and the same Scope Score cut-offs as "standard" (no change to lib/company-next/types.ts).
+// What differs: the page may start its fair value from the average free cash flow of the saved years (dcf.startFcf "avg5y"),
+// and the scoring note says that the cut-offs are not adjusted for the commodity price cycle.
 
 export const TEMPLATES = ["standard", "bank", "insurance", "energy", "realEstate", "foreign"] as const;
+
+/** The kinds that the generator can build now. */
+export const BUILT_TEMPLATES: readonly string[] = ["standard", "energy"];
 
 export function assertTemplate(slug: string, template: string): void {
   if (!(TEMPLATES as readonly string[]).includes(template)) {
     throw new Error(`${slug}: meta.template "${template}" is not known. Use one of: ${TEMPLATES.join(", ")}.`);
   }
-  if (template !== "standard") {
+  if (!BUILT_TEMPLATES.includes(template)) {
     throw new Error(
       `${slug}: template "${template}" needs a decision before a page can be built. The standard page uses free cash flow, net debt and operating margin, which do not describe this kind of company well. Decide which measures to show, then add that template.`,
     );
@@ -112,3 +119,7 @@ export function defaultSections(): Record<string, any> {
 
 export const SCORING_NOTE =
   "If an input is missing, its weight is spread over the other inputs in that category, never set to zero. If more than 40% of a category’s weight is missing, the category shows “Not enough data” and the overall score is marked partial. The cut-offs are the same for every company, so a score does not depend on which other companies are on the list.";
+
+/** Added to the scoring note of an "energy" page. */
+export const ENERGY_SCORING_NOTE =
+  "Scope has not set separate cut-offs for energy companies yet. Profit, margins and growth move with commodity prices, so inputs such as the operating margin range, revenue growth and the valuation against the 5-year average can look better or worse than the underlying business would suggest at a different point of the price cycle.";

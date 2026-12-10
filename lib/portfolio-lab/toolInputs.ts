@@ -19,7 +19,7 @@ export type DcaFields = {
   annualReturn: string;
 };
 
-export type CalculatorMode = "lump" | "monthly";
+export type CalculatorMode = "lump" | "monthly" | "goal";
 
 export type CalculatorFields = {
   initial: string;
@@ -27,11 +27,18 @@ export type CalculatorFields = {
   years: string;
 };
 
+/** The "Set a goal" view: the goal amount and the money already invested. */
+export type GoalFields = {
+  target: string;
+  initial: string;
+};
+
 export type CalculatorInputs = {
   mode: CalculatorMode;
   fields: CalculatorFields;
   /** Always three assumed yearly returns. */
   rates: string[];
+  goal: GoalFields;
 };
 
 export type ToolInputs = {
@@ -51,6 +58,7 @@ export const DEFAULT_CALCULATOR_INPUTS: CalculatorInputs = {
   mode: "lump",
   fields: { initial: "10000", monthly: "300", years: "15" },
   rates: ["3", "6", "9"],
+  goal: { target: "100000", initial: "0" },
 };
 
 /** Fresh copies every time, so nothing is ever shared between states. */
@@ -63,6 +71,7 @@ export function defaultCalculatorInputs(): CalculatorInputs {
     mode: DEFAULT_CALCULATOR_INPUTS.mode,
     fields: { ...DEFAULT_CALCULATOR_INPUTS.fields },
     rates: [...DEFAULT_CALCULATOR_INPUTS.rates],
+    goal: { ...DEFAULT_CALCULATOR_INPUTS.goal },
   };
 }
 

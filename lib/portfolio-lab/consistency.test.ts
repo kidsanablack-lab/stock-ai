@@ -222,7 +222,7 @@ describe("one portfolio, every consumer agrees", () => {
       }
 
       /* Display: the same number shown in two places reads the same */
-      for (const code of ["USD", "THB", "LAK"] as CurrencyCode[]) {
+      for (const code of ["USD"] as CurrencyCode[]) {
         assert.equal(
           formatMoney(rowsSum, code),
           formatMoney(allocated, code),

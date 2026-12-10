@@ -7,8 +7,10 @@
 //       npx tsx --env-file=.env.local scripts/fetch-company-data.ts AAPL --force     (save even when a call failed)
 //
 // Safety: when a call that the page needs fails (an error from the API, or an empty answer), NOTHING is saved and the old
-// files stay as they are. The price targets and the analyst estimates are optional: a company can have none of them.
+// files stay as they are. The price targets, the analyst estimates and the profile are optional: a company can have none of them.
+// The profile (sector and industry) is saved in data/raw as "profile". scripts/new-company.ts uses it to check the company kind.
 // Before saving, the script prints what changes against the file that is already saved (newest quarter, price).
+// Exit codes: 0 saved, 1 failed (nothing saved), 2 blocked (FMP says Premium for this ticker, one call used).
 // Commit data/raw and data/computed before you fetch, so a bad fetch can always be undone.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -28,8 +30,8 @@ const CURRENT: Record<string, RawInputs> = { AAPL: appleScore.raw, MSFT: microso
 type Row = Record<string, unknown>;
 const warnings: string[] = [];
 const failedLabels: string[] = [];
-// A company may have no price target or no analyst estimates. Everything else is needed by the page.
-const OPTIONAL_PREFIXES = ["price target", "analyst estimates"];
+// A company may have no price target, no analyst estimates and no profile. Everything else is needed by the page.
+const OPTIONAL_PREFIXES = ["price target", "analyst estimates", "profile"];
 
 async function get(label: string, path: string): Promise<Row[]> {
   try {
@@ -73,8 +75,14 @@ const r2 = (x: number | null) => (x === null ? null : Math.round(x * 100) / 100)
 
 async function main() {
   const s = ticker;
-  const [quote, incA, incQ, balA, cfA, cfQ, ratios, metrics, target, estimates] = await Promise.all([
-    get("quote", `quote?symbol=${s}`),
+  // The quote goes first. When FMP answers "Premium", the plan does not cover this ticker: stop after this one call and save nothing
+  // (exit code 2, so scripts/fetch-many.ts can tell "blocked" from "failed"). Without this, a blocked ticker would use all 14 calls.
+  const quote = await get("quote", `quote?symbol=${s}`);
+  if (quote.length === 0 && warnings.some((w) => /premium|special endpoint/i.test(w))) {
+    console.error(`\nBLOCKED. ${s}: FMP answers "Premium" for this ticker, so the plan does not cover it. Nothing was saved (1 call used).`);
+    process.exit(2);
+  }
+  const [incA, incQ, balA, cfA, cfQ, ratios, metrics, target, estimates, profile] = await Promise.all([
     get("income annual", `income-statement?symbol=${s}&period=annual&limit=5`),
     getQuarters("income quarterly", `income-statement?symbol=${s}`),
     get("balance annual", `balance-sheet-statement?symbol=${s}&period=annual&limit=5`),
@@ -84,6 +92,7 @@ async function main() {
     get("key metrics", `key-metrics?symbol=${s}&period=annual&limit=5`),
     get("price target", `price-target-consensus?symbol=${s}`),
     get("analyst estimates", `analyst-estimates?symbol=${s}&period=annual&page=0&limit=10`),
+    get("profile", `profile?symbol=${s}`),
   ]);
 
   const rawFile = `data/raw/${s}.json`;
@@ -126,9 +135,12 @@ async function main() {
   if (problems.length > 0) console.log(`\n--force: saving although ${problems.join("; ")}.`);
 
   // Save everything as received, so later steps never need to call the API again.
+  // The profile is kept only as the few fields that name the kind of company, and an old saved profile is kept when this call gave none.
+  const p0 = profile[0] ?? (prev?.profile ?? [])[0];
+  const profileSaved = p0 ? [{ symbol: s, companyName: p0.companyName ?? null, sector: p0.sector ?? null, industry: p0.industry ?? null, currency: p0.currency ?? null, isAdr: p0.isAdr ?? null, country: p0.country ?? null }] : [];
   mkdirSync("data/raw", { recursive: true });
   mkdirSync("data/computed", { recursive: true });
-  writeFileSync(rawFile, JSON.stringify({ ticker: s, fetchedAt, quote, incA, incQ, balA, cfA, cfQ, ratios, metrics, target, estimates }, null, 1));
+  writeFileSync(rawFile, JSON.stringify({ ticker: s, fetchedAt, quote, incA, incQ, balA, cfA, cfQ, ratios, metrics, target, estimates, profile: profileSaved }, null, 1));
 
   // Newest first in every list.
   const q4 = (rows: Row[], f: (r: Row) => number | null, from = 0) => { const part = rows.slice(from, from + 4); return part.length === 4 ? sum(part.map(f)) : null; };
@@ -209,6 +221,7 @@ async function main() {
   writeFileSync(computedFile, JSON.stringify({ ticker: s, fetchedAt, computed, extra: { price, pe, peAvg, evEbitda, evAvg, epsTtm, fiscalYearEnd: lastFyDate, latestQuarter: incQ[0]?.date, targetConsensus: n(target[0], "targetConsensus"), targetHigh: n(target[0], "targetHigh"), targetLow: n(target[0], "targetLow") } }, null, 1));
 
   console.log(`\n${s}: latest fiscal year ${lastFyDate}, latest quarter ${incQ[0]?.date}, price ${price}, ${incQ.length} quarters received`);
+  console.log(`Profile: ${profileSaved.length ? `${profileSaved[0].sector ?? "-"} / ${profileSaved[0].industry ?? "-"} (saved)` : "not saved (the call gave nothing, so new-company.ts cannot check the company kind)"}`);
   console.log("Input".padEnd(18), "From API".padStart(10), "In inputs.ts".padStart(14), "  Note");
   const cur = CURRENT[s] ?? {};
   for (const [k, v] of Object.entries(computed)) {

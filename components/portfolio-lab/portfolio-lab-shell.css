@@ -1,0 +1,306 @@
+/* =====================================================================
+   Portfolio Lab shell: start buttons, sticky tab bar, tab panels, and the
+   Saved plans panel. New classes only (.pl-shell-*, .pl-modal*).
+
+   If the site has its own sticky header, set the height it covers:
+     .pl-page { --pl-sticky-top: 64px; }
+   ===================================================================== */
+
+/* ---------- Start ---------- */
+
+.pl-page .pl-shell-start {
+  margin-top: 32px;
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+  color: var(--color-ink);
+}
+
+.pl-shell-start-actions,
+.pl-shell-confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pl-shell-start-note {
+  margin: 16px 0 0;
+  max-width: 640px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+}
+
+.pl-shell-confirm {
+  margin-top: 16px;
+  max-width: 640px;
+  padding: 16px 18px;
+  border: 1px solid var(--color-chart-5);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--color-primary-soft) 40%, #ffffff);
+}
+
+.pl-shell-confirm p {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+/* ---------- Sticky bar ---------- */
+
+.pl-page .pl-shell-bar {
+  position: sticky;
+  top: var(--pl-sticky-top, 0px);
+  z-index: 30;
+  margin: 40px -12px 0;
+  padding: 0 12px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--color-border);
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+}
+
+.pl-shell-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pl-shell-tabs {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.pl-shell-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.pl-shell-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.pl-shell-tab:hover {
+  color: var(--color-ink);
+}
+
+.pl-shell-tab[aria-selected="true"] {
+  color: var(--color-primary-ink);
+  border-bottom-color: var(--color-primary);
+}
+
+.pl-shell-tab i {
+  font-size: 18px;
+}
+
+.pl-shell-save {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid var(--color-primary);
+  border-radius: 14px;
+  background: #ffffff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-primary-ink);
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+
+.pl-shell-save:hover {
+  background: var(--color-primary-soft);
+}
+
+.pl-shell-warn {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 0 10px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+}
+
+.pl-shell-warn i {
+  flex-shrink: 0;
+  margin-top: 1px;
+  font-size: 15px;
+  color: var(--color-primary-ink);
+}
+
+.pl-shell-warn a {
+  font-weight: 600;
+  color: var(--color-primary-ink);
+}
+
+/* ---------- Panels ---------- */
+
+.pl-page .pl-shell-panel .pl-section {
+  margin-top: 56px;
+  scroll-margin-top: 150px;
+}
+
+.pl-page .pl-shell-panel > .pl-section:first-child {
+  margin-top: 32px;
+}
+
+.pl-page .pl-disclaimer {
+  scroll-margin-top: 150px;
+}
+
+/* ---------- "Show more" (details) ---------- */
+
+.pl-shell-more {
+  margin-top: 56px;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  background: #ffffff;
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+  color: var(--color-ink);
+}
+
+.pl-shell-more > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  padding: 0 24px;
+  list-style: none;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-primary-ink);
+  cursor: pointer;
+}
+
+.pl-shell-more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.pl-shell-more > summary i {
+  font-size: 18px;
+  transition: transform 180ms ease;
+}
+
+.pl-shell-more[open] > summary i {
+  transform: rotate(180deg);
+}
+
+.pl-page .pl-shell-more > .pl-section {
+  margin-top: 0;
+  padding: 8px 24px 28px;
+}
+
+/* ---------- Saved plans panel ---------- */
+
+.pl-modal {
+  width: min(860px, calc(100% - 24px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: #ffffff;
+  color: var(--color-ink);
+  box-shadow: var(--shadow-card);
+}
+
+.pl-modal::backdrop {
+  background: rgba(11, 31, 75, 0.45);
+}
+
+.pl-modal-inner {
+  position: relative;
+  max-height: calc(100dvh - 32px);
+  padding: 32px 28px 28px;
+  overflow-y: auto;
+}
+
+.pl-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  font-size: 22px;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+}
+
+.pl-modal-close:hover {
+  background: color-mix(in srgb, var(--color-primary-soft) 40%, #ffffff);
+}
+
+.pl-page .pl-modal .pl-section {
+  margin-top: 0;
+}
+
+html:has(.pl-modal[open]) {
+  overflow: hidden;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 640px) {
+  .pl-shell-tab {
+    padding: 0 12px;
+    font-size: 14px;
+  }
+
+  .pl-shell-tab i {
+    display: none;
+  }
+
+  .pl-shell-save span {
+    display: none;
+  }
+
+  .pl-shell-save {
+    width: 44px;
+    padding: 0;
+  }
+
+  .pl-shell-start-actions .pl-hero2-btn,
+  .pl-shell-confirm-actions .pl-hero2-btn {
+    width: 100%;
+  }
+
+  .pl-shell-more > summary {
+    padding: 0 18px;
+  }
+
+  .pl-page .pl-shell-more > .pl-section {
+    padding: 8px 18px 24px;
+  }
+
+  .pl-modal-inner {
+    padding: 28px 18px 20px;
+  }
+}

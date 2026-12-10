@@ -13,7 +13,9 @@ export type CategoryId =
   | "real-estate"
   | "other";
 
-export type CurrencyCode = "USD" | "THB" | "LAK";
+// Portfolio Lab shows US dollars only. Plans saved earlier in THB or LAK
+// are still read (see plans.ts) and shown as USD, without conversion.
+export type CurrencyCode = "USD";
 
 /**
  * What the user is editing. Percentages stay as raw text so typing feels

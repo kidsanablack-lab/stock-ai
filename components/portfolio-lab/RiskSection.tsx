@@ -113,13 +113,10 @@ export default function RiskSection({ analysis, notes, currency }: RiskSectionPr
       aria-labelledby="pl-risk-title"
     >
       <h2 id="pl-risk-title" className="pl-rk2-title">
-        Where your portfolio is concentrated
+        More on how the allocation is spread
       </h2>
       <p className="pl-rk2-lead">
-        This analysis uses only the names, categories, and percentages you
-        entered. It describes how your hypothetical allocation is distributed.
-        It is not a risk score, a forecast, or advice, and it does not judge
-        whether the portfolio is right for anyone.
+        Based only on the names, categories, and percentages you entered.
       </p>
 
       {/* 1. Completeness */}

@@ -1,0 +1,36 @@
+{
+ "ticker": "ABBV",
+ "fetchedAt": "2026-12-09T06:36:21.866Z",
+ "computed": {
+  "roic": 14.27,
+  "cashConversion": 282.89,
+  "marginRange": 15.68,
+  "marketCap": 513.86,
+  "revenueTtm": 66.01,
+  "operatingMargin": 32.16,
+  "netMargin": 15.67,
+  "fcfMargin": 28.59,
+  "growthTtm": 10.68,
+  "growthForecast": 9.21,
+  "growthCagr": 2.14,
+  "topProductShare": null,
+  "netDebtEbitda": 3.58,
+  "worstGrowth": -6.44,
+  "peVsAvg": 0.92,
+  "evEbitdaVsAvg": 1.18,
+  "fcfYield": 3.67
+ },
+ "extra": {
+  "price": 290.71,
+  "pe": 49.864493996569465,
+  "peAvg": 54.48276690002983,
+  "evEbitda": 22.96207068313526,
+  "evAvg": 19.509882446943145,
+  "epsTtm": 5.83,
+  "fiscalYearEnd": "2025-12-31",
+  "latestQuarter": "2026-09-30",
+  "targetConsensus": 316.87,
+  "targetHigh": 349,
+  "targetLow": 275
+ }
+}

@@ -1,6 +1,10 @@
 export default function Disclaimer() {
   return (
-    <aside className="pl-disclaimer" aria-labelledby="pl-disclaimer-title">
+    <aside
+      id="pl-disclaimer"
+      className="pl-disclaimer"
+      aria-labelledby="pl-disclaimer-title"
+    >
       <i className="ti ti-info-circle" aria-hidden="true" />
 
       <div>
@@ -16,9 +20,8 @@ export default function Disclaimer() {
 
         <p>
           Example portfolios are teaching examples, not recommendations, and
-          none is best for everyone. Currency selection only changes how
-          amounts are displayed. No exchange rates, prices, or fund holdings
-          are used.
+          none is best for everyone. All amounts are in US dollars (USD). No
+          exchange rates, prices, or fund holdings are used.
         </p>
       </div>
     </aside>

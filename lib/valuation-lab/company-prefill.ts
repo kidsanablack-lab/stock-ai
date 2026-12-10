@@ -52,6 +52,18 @@ function presetOf(slug: string): CompanyPreset | null {
   const balanceDate = latest ? latest.asOf : facts.fiscalYearEnd;
   const hasDcf = page.valuation.fair !== null;
 
+  // Same rule as the company page (dcf.startFcf): the last 12 months without one-time items, or the average of the saved fiscal years.
+  const averageStart = content.dcf?.startFcf === "avg5y";
+  let startingFcff: number | null = fcf - oneTime.ltm.fcfSigned;
+  if (averageStart) {
+    const annual = facts.fcf;
+    startingFcff = annual.length > 0 && annual.every((v) => v !== null) ? (annual as number[]).reduce((a, b) => a + b, 0) / annual.length : null;
+    if (hasDcf && startingFcff === null) return null;
+  }
+  const sourceNote = averageStart
+    ? `Scope company data. Amounts and shares in billions. Balance sheet ${balanceDate}. Starting free cash flow is the average of the last ${facts.years.length} fiscal years (a Scope estimate), as on the company page.`
+    : `Scope company data. Amounts and shares in billions. Balance sheet ${balanceDate}.`;
+
   let form: FormState = {
     ...INITIAL_FORM,
     companyName: meta.shortName,
@@ -59,7 +71,7 @@ function presetOf(slug: string): CompanyPreset | null {
     currency: "USD",
     sharePrice: text(price, 2),
     priceDate: meta.priceDate,
-    sourceNote: `Scope company data. Amounts and shares in billions. Balance sheet ${balanceDate}.`,
+    sourceNote,
     eps: text(eps, 2),
     epsPeriod: "ttm",
     revenue: text(revenue),
@@ -88,7 +100,7 @@ function presetOf(slug: string): CompanyPreset | null {
   if (hasDcf) {
     form = {
       ...form,
-      startingFcff: text(fcf - oneTime.ltm.fcfSigned),
+      startingFcff: text(startingFcff as number),
       forecastYears: "10",
       growthRates: Array.from({ length: 10 }, (_, i) => percent(i < 5 ? base.g1 : base.g2)),
       discountRate: percent(base.r),

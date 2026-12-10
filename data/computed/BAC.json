@@ -1,0 +1,36 @@
+{
+ "ticker": "BAC",
+ "fetchedAt": "2026-12-09T07:03:13.422Z",
+ "computed": {
+  "roic": 3.76,
+  "cashConversion": 24.55,
+  "marginRange": 21,
+  "marketCap": 321.14,
+  "revenueTtm": 194.74,
+  "operatingMargin": 22.4,
+  "netMargin": 16.49,
+  "fcfMargin": 21.24,
+  "growthTtm": 3.12,
+  "growthForecast": -10.69,
+  "growthCagr": 19.53,
+  "topProductShare": null,
+  "netDebtEbitda": -14.94,
+  "worstGrowth": -0.45,
+  "peVsAvg": 0.91,
+  "evEbitdaVsAvg": 0.59,
+  "fcfYield": 12.88
+ },
+ "extra": {
+  "price": 46.54,
+  "pe": 11.107398568019095,
+  "peAvg": 12.247143064059092,
+  "evEbitda": 10.020798533847001,
+  "evAvg": 16.867902000425833,
+  "epsTtm": 4.1899999999999995,
+  "fiscalYearEnd": "2025-12-31",
+  "latestQuarter": "2026-09-30",
+  "targetConsensus": 64.64,
+  "targetHigh": 75,
+  "targetLow": 56
+ }
+}

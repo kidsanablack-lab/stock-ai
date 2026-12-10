@@ -256,7 +256,7 @@ export const LEARN_TOPICS: LearnTopic[] = [
       "Changes in exchange rates can change the value of assets held in another currency.",
     paragraphs: [
       "If a portfolio holds assets priced in a foreign currency, their value in the home currency depends on both the asset's price and the exchange rate. An asset can stay flat in its own currency and still change in value when the exchange rate moves.",
-      "This can work in either direction, and conversion costs add to it. Portfolio Lab shows your amounts in the currency you pick and does not convert between currencies.",
+      "This can work in either direction, and conversion costs add to it. Portfolio Lab shows all amounts in US dollars and does not use exchange rates.",
     ],
     keepInMind:
       "A portfolio held in one currency can look very different to someone who spends in another.",

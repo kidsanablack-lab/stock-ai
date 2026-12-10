@@ -13,7 +13,8 @@
 // WHAT CHANGED: the nine companies below are still imported statically (so nothing that works today can break).
 // Any OTHER ticker is now read from data/raw/<TICKER>.json when it is first asked for, so a new rival needs only
 //   npx tsx --env-file=.env.local scripts/fetch-company-data.ts <TICKER>
-// and no edit in this file. Its name comes from the saved quote. To use a nicer name, add one line to NAMES.
+// and no edit in this file. Its name comes from the saved quote. To use a nicer name, add one line to NAMES
+// (XOM, CVX and COP were added because the saved quote of XOM reads "Exxonmobil Holdings Corporation").
 import { readFileSync, existsSync } from "node:fs";
 import path from "node:path";
 import type { CompetitorsData } from "@/lib/company-next/types";
@@ -57,6 +58,9 @@ const NAMES: Record<string, string> = {
   V: "Visa",
   MA: "Mastercard",
   PYPL: "PayPal",
+  XOM: "ExxonMobil",
+  CVX: "Chevron",
+  COP: "ConocoPhillips",
 };
 
 export type PeerTicker = string;

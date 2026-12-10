@@ -1,0 +1,36 @@
+{
+ "ticker": "CVX",
+ "fetchedAt": "2026-12-08T00:00:57.383Z",
+ "computed": {
+  "roic": 5.25,
+  "cashConversion": 107.57,
+  "marginRange": 8.12,
+  "marketCap": 413.74,
+  "revenueTtm": 225.78,
+  "operatingMargin": 17.76,
+  "netMargin": 11.95,
+  "fcfMargin": 15.09,
+  "growthTtm": 20.75,
+  "growthForecast": 5.59,
+  "growthCagr": 4.34,
+  "topProductShare": null,
+  "netDebtEbitda": 0.8,
+  "worstGrowth": -16.46,
+  "peVsAvg": 1.03,
+  "evEbitdaVsAvg": 1.11,
+  "fcfYield": 8.24
+ },
+ "extra": {
+  "price": 212.04,
+  "pe": 15.511338697878566,
+  "peAvg": 15.001324186320923,
+  "evEbitda": 6.974710273240795,
+  "evAvg": 6.309080713856149,
+  "epsTtm": 13.67,
+  "fiscalYearEnd": "2025-12-31",
+  "latestQuarter": "2026-09-30",
+  "targetConsensus": 222.21,
+  "targetHigh": 268,
+  "targetLow": 90
+ }
+}

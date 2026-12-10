@@ -4,31 +4,47 @@
 //
 // Run order for one new company:
 //   1. npx tsx --env-file=.env.local scripts/check-fmp-coverage.ts V           (is the company covered by the plan?)
-//   2. npx tsx --env-file=.env.local scripts/fetch-company-data.ts V           (saves data/raw and data/computed)
+//   2. npx tsx --env-file=.env.local scripts/fetch-company-data.ts V           (saves data/raw and data/computed, with the profile)
 //   3. npx tsx --env-file=.env.local scripts/new-company.ts V visa             (this script)
+//      npx tsx --env-file=.env.local scripts/new-company.ts XOM exxon --template energy
 //   4. fill in every TODO in content/companies/visa.json
 //   5. npx tsx --env-file=.env.local scripts/build-company.ts visa             (the build says what is still missing)
 //   6. npx tsx --env-file=.env.local scripts/review-company.ts visa            (numbers to check by eye)
 //   7. npx tsx --env-file=.env.local scripts/seed-company.ts visa
 //
-// Options: --force  write the file even when a check failed, or replace an existing content file.
+// Options: --template <standard|energy>  the kind of page (default standard). The script compares it with the sector and industry
+//                                        saved in data/raw (the "profile") and stops when they do not match.
+//          --force  write the file even when a check failed, or replace an existing content file.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { peAtYearEnd } from "../lib/company-data/peHistory";
 import { fcfGrowthRate, guardSplit, guardTargets } from "../lib/company-gen/guards";
 import { buildSkeleton } from "../lib/company-gen/skeleton";
+import { BUILT_TEMPLATES, TEMPLATES } from "../lib/company-gen/templates";
 import { factsOf, rawOf } from "../shared/peers";
 
-const args = process.argv.slice(2);
-const force = args.includes("--force");
-const [ticker, slug] = args.filter((a) => !a.startsWith("--"));
+const argv = process.argv.slice(2);
+const force = argv.includes("--force");
+let template = "standard";
+const rest: string[] = [];
+for (let k = 0; k < argv.length; k++) {
+  if (argv[k] === "--template") {
+    template = argv[k + 1] ?? "";
+    k++;
+  } else rest.push(argv[k]);
+}
+const [ticker, slug] = rest.filter((a) => !a.startsWith("--"));
+const badFlags = rest.filter((a) => a.startsWith("--") && a !== "--force");
+if (badFlags.length) throw new Error(`Unknown option: ${badFlags.join(", ")}. Options: --template <kind>, --force`);
 if (!ticker || !slug) {
-  console.log("Usage: npx tsx --env-file=.env.local scripts/new-company.ts <TICKER> <slug> [--force]");
+  console.log("Usage: npx tsx --env-file=.env.local scripts/new-company.ts <TICKER> <slug> [--template standard|energy] [--force]");
   console.log("Example: npx tsx --env-file=.env.local scripts/new-company.ts V visa");
+  console.log("Example: npx tsx --env-file=.env.local scripts/new-company.ts XOM exxon --template energy");
   process.exit(1);
 }
 if (ticker !== ticker.toUpperCase()) throw new Error("The ticker must be upper case, for example V");
 if (!/^[a-z0-9-]+$/.test(slug)) throw new Error("The slug must be lower case letters, digits and '-', for example visa");
+if (!(TEMPLATES as readonly string[]).includes(template)) throw new Error(`--template "${template}" is not known. Use one of: ${TEMPLATES.join(", ")}.`);
 
 const outFile = path.join(process.cwd(), "content", "companies", `${slug}.json`);
 if (existsSync(outFile) && !force) {
@@ -59,6 +75,34 @@ function check(name: string, fn: () => string | { warn: string }) {
 }
 const nn = (a: (number | null)[]) => a.filter((x): x is number => x !== null);
 
+/** Which kind of page a company needs, from its sector and industry (FMP profile) and its reporting currency. */
+function kindFromProfile(sector: string, industry: string, currency: string): string {
+  if (currency && currency !== "USD") return "foreign";
+  if (/financial/i.test(sector) && /insurance/i.test(industry)) return "insurance";
+  // "Credit Services" (Visa, Mastercard, PayPal, but also card lenders) is left as "standard" on purpose: Visa is built as standard.
+  // A lender in that industry needs a decision by hand, so the script does not guess.
+  if (/financial/i.test(sector) && /bank|capital markets|asset management|mortgage/i.test(industry)) return "bank";
+  if (/energy/i.test(sector)) return "energy";
+  if (/real estate/i.test(sector)) return "realEstate";
+  return "standard";
+}
+
+check("Page kind (template) is built", () => {
+  if (!BUILT_TEMPLATES.includes(template)) throw new Error(`template "${template}" is not built yet. Built: ${BUILT_TEMPLATES.join(", ")}.`);
+  return `template "${template}"`;
+});
+check("Page kind matches the company profile", () => {
+  const p = (raw.profile ?? [])[0];
+  if (!p || (!p.sector && !p.industry)) {
+    return { warn: `data/raw/${ticker}.json has no profile (sector and industry), so the page kind cannot be checked. Re-run fetch-company-data.ts ${ticker}, or check by hand.` };
+  }
+  const cur = String(raw.incA?.[0]?.reportedCurrency ?? p.currency ?? "USD");
+  const kind = kindFromProfile(String(p.sector ?? ""), String(p.industry ?? ""), cur);
+  if (kind !== template) {
+    throw new Error(`the profile says ${p.sector ?? "-"} / ${p.industry ?? "-"} (${cur}), which looks like "${kind}", but the template is "${template}". Use --template ${kind} if it is built, or decide the template first.`);
+  }
+  return `${p.sector ?? "-"} / ${p.industry ?? "-"}`;
+});
 check("Reporting currency is USD", () => {
   const cur = String(raw.incA?.[0]?.reportedCurrency ?? "");
   if (cur && cur !== "USD") throw new Error(`reports in ${cur}. A company that reports in another currency needs a template decision (like TSMC).`);
@@ -86,8 +130,17 @@ check("P/E exists (positive EPS) and has a history", () => {
 });
 check("Free cash flow allows a fair value", () => {
   const f = facts.ttm.fcf;
+  const annual = nn(facts.fcf);
+  if (template === "energy") {
+    // The energy page starts the fair value from the average yearly free cash flow (dcf.startFcf "avg5y").
+    const avg = annual.length ? annual.reduce((a, b) => a + b, 0) / annual.length : null;
+    if (avg === null || !(avg > 0)) throw new Error(`the average yearly free cash flow of the saved years is not positive (${avg === null ? "no data" : avg.toFixed(1) + "B"}): the fair value model cannot run. The page needs a valuation.noFair block.`);
+    const g = fcfGrowthRate(slug, annual, facts.years);
+    const ttmText = f === null ? "n/a" : `${f.toFixed(1)}B`;
+    return `average yearly free cash flow ${avg.toFixed(1)}B over ${annual.length} years (last 12 months ${ttmText}); yearly growth ${g.value}% (${g.label})`;
+  }
   if (f === null || !(f > 0)) throw new Error("last-12-month free cash flow is not positive: the fair value model cannot run. The page needs a valuation.noFair block.");
-  const g = fcfGrowthRate(slug, nn(facts.fcf), facts.years);
+  const g = fcfGrowthRate(slug, annual, facts.years);
   return `free cash flow ${f.toFixed(1)}B; yearly growth ${g.value}% (${g.label})`;
 });
 check("Scope Score inputs complete", () => {
@@ -123,7 +176,7 @@ const hints: string[] = [];
 }
 
 /* ---------- Print the checks ---------- */
-console.log(`\nChecks for ${ticker} (${raw.quote?.[0]?.name ?? "name not saved"})\n`);
+console.log(`\nChecks for ${ticker} (${raw.quote?.[0]?.name ?? "name not saved"}), template "${template}"\n`);
 for (const r of results) console.log(`  ${r.level.padEnd(5)} ${r.name}\n         ${r.note}`);
 const failed = results.filter((r) => r.level === "FAIL");
 console.log(`\n${results.filter((r) => r.level === "PASS").length} passed, ${results.filter((r) => r.level === "WARN").length} warnings, ${failed.length} failed.`);
@@ -176,10 +229,11 @@ const skeleton = buildSkeleton({
   updated: new Date().toISOString().slice(0, 10),
   latestQuarterName,
   bars,
+  template,
 });
 mkdirSync(path.dirname(outFile), { recursive: true });
 writeFileSync(outFile, JSON.stringify(skeleton, null, 2) + "\n");
 console.log(`\nWrote content/companies/${slug}.json`);
-console.log(`  short name "${shortName}", latest quarter "${latestQuarterName}" (check both), price date ${skeleton.meta.priceDate} (taken from the fetch time: check it).`);
+console.log(`  template "${template}", short name "${shortName}", latest quarter "${latestQuarterName}" (check both), price date ${skeleton.meta.priceDate} (taken from the fetch time: check it).`);
 console.log(`Next: fill in every TODO (the list is at the top of the file under "_todo"), then:`);
 console.log(`  npx tsx --env-file=.env.local scripts/build-company.ts ${slug}`);

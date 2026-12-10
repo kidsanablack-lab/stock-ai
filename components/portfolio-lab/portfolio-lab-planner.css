@@ -1,0 +1,29 @@
+/* =====================================================================
+   Plan tab: the single planner (lump sum, monthly, goal).
+   New classes only (.pl-pl-*). Everything else reuses the existing
+   .pl-dca2-*, .pl-calc2-* and .pl-as-more classes.
+   ===================================================================== */
+
+/* Three modes instead of two */
+.pl-pl-modes .pl-calc2-seg-group {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pl-pl-unit {
+  margin-left: 4px;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.pl-pl-goal-note {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+}
+
+@media (max-width: 640px) {
+  .pl-pl-modes .pl-calc2-seg-group {
+    grid-template-columns: 1fr;
+  }
+}

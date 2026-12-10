@@ -1,0 +1,36 @@
+{
+ "ticker": "XOM",
+ "fetchedAt": "2026-12-07T07:44:54.976Z",
+ "computed": {
+  "roic": 8.1,
+  "cashConversion": 102.77,
+  "marginRange": 7.38,
+  "marketCap": 662.06,
+  "revenueTtm": 388.23,
+  "operatingMargin": 12.43,
+  "netMargin": 10.46,
+  "fcfMargin": 11.07,
+  "growthTtm": 19.48,
+  "growthForecast": 6.83,
+  "growthCagr": 4.02,
+  "topProductShare": null,
+  "netDebtEbitda": 0.48,
+  "worstGrowth": -16.05,
+  "peVsAvg": 1.33,
+  "evEbitdaVsAvg": 1.38,
+  "fcfYield": 6.49
+ },
+ "extra": {
+  "price": 162.3,
+  "pe": 16.68036998972251,
+  "peAvg": 12.519791303484766,
+  "evEbitda": 8.430043825421858,
+  "evAvg": 6.126544730902328,
+  "epsTtm": 9.729999999999999,
+  "fiscalYearEnd": "2025-12-31",
+  "latestQuarter": "2026-09-30",
+  "targetConsensus": 173.09,
+  "targetHigh": 199,
+  "targetLow": 90
+ }
+}

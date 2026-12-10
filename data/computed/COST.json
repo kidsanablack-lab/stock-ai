@@ -1,0 +1,36 @@
+{
+ "ticker": "COST",
+ "fetchedAt": "2026-12-09T00:44:34.198Z",
+ "computed": {
+  "roic": 22.8,
+  "cashConversion": 92.56,
+  "marginRange": 0.51,
+  "marketCap": 481.18,
+  "revenueTtm": 303.15,
+  "operatingMargin": 3.85,
+  "netMargin": 3.04,
+  "fcfMargin": 3.1,
+  "growthTtm": 10.14,
+  "growthForecast": 7.8,
+  "growthCagr": 7.51,
+  "topProductShare": null,
+  "netDebtEbitda": -1.05,
+  "worstGrowth": 5.02,
+  "peVsAvg": 1.14,
+  "evEbitdaVsAvg": 1.19,
+  "fcfYield": 1.95
+ },
+ "extra": {
+  "price": 1085.86,
+  "pe": 52.30539499036609,
+  "peAvg": 45.92058503252876,
+  "evEbitda": 32.81220383766279,
+  "evAvg": 27.63488767263206,
+  "epsTtm": 20.759999999999998,
+  "fiscalYearEnd": "2026-08-30",
+  "latestQuarter": "2026-08-30",
+  "targetConsensus": 1108.9,
+  "targetHigh": 1275,
+  "targetLow": 1000
+ }
+}

@@ -1,0 +1,436 @@
+/* =====================================================================
+   Allocation tab and Risk test tab: first layer, "See details" panels,
+   before / after bars. New classes only (.pl-as-*, .pl-ba-*).
+   The last block fixes two small things seen in the browser.
+   ===================================================================== */
+
+/* ---------- Allocation: top of the tab ---------- */
+
+.pl-as {
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+  color: var(--color-ink);
+}
+
+.pl-as-title {
+  font-family: var(--pl-serif, var(--font-serif, Georgia, serif));
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  margin: 0 0 12px;
+  max-width: 680px;
+}
+
+.pl-as-lead {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+  margin: 0 0 28px;
+  max-width: 680px;
+}
+
+.pl-as-h3 {
+  font-family: var(--pl-serif, var(--font-serif, Georgia, serif));
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+  margin: 0 0 16px;
+}
+
+.pl-as-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.pl-as-chart {
+  padding: 28px 24px;
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  min-width: 0;
+}
+
+.pl-as-side {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.pl-as-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pl-as-stats .pl-ov2-card-body {
+  padding: 16px 18px;
+}
+
+.pl-as-stats .pl-ov2-card-label {
+  padding: 12px 18px;
+}
+
+.pl-as-stats .pl-ov2-card-value {
+  font-size: 28px;
+}
+
+.pl-as-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* ---------- Concentration strip ---------- */
+
+.pl-as-strip {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 18px 20px;
+  border-radius: 20px;
+  border: 1px solid transparent;
+}
+
+.pl-as-strip > i {
+  flex-shrink: 0;
+  margin-top: 1px;
+  font-size: 24px;
+}
+
+.pl-as-strip-label {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.pl-as-strip-text {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--color-ink);
+}
+
+.pl-as-strip.is-none {
+  background: color-mix(in srgb, var(--color-primary-soft) 40%, #ffffff);
+  border-color: var(--color-border);
+}
+
+.pl-as-strip.is-none > i {
+  color: var(--color-ink-muted);
+}
+
+.pl-as-strip.is-green {
+  background: var(--color-success-soft);
+}
+
+.pl-as-strip.is-green > i {
+  color: var(--color-success);
+}
+
+.pl-as-strip.is-yellow {
+  background: var(--color-warning-soft);
+}
+
+.pl-as-strip.is-yellow > i {
+  color: var(--color-warning);
+}
+
+.pl-as-strip.is-red {
+  background: var(--color-danger-soft);
+}
+
+.pl-as-strip.is-red > i {
+  color: var(--color-danger);
+}
+
+.pl-as-scale {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pl-as-scale li {
+  flex: 1;
+  padding: 5px 6px;
+  border-radius: 999px;
+  border: 1.5px solid var(--color-ink-muted);
+  background: transparent;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--color-ink-muted);
+}
+
+.pl-as-scale li.is-active {
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.pl-as-scale li.is-green.is-active {
+  background: var(--color-success);
+}
+
+.pl-as-scale li.is-yellow.is-active {
+  background: var(--color-warning);
+}
+
+.pl-as-scale li.is-red.is-active {
+  background: var(--color-danger);
+}
+
+/* ---------- Health check ---------- */
+
+.pl-as-check {
+  margin-top: 32px;
+}
+
+.pl-as-points {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pl-as-points li {
+  display: flex;
+  gap: 12px;
+  padding: 18px 20px;
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+}
+
+.pl-as-points li > i {
+  flex-shrink: 0;
+  margin-top: 1px;
+  font-size: 22px;
+  color: var(--color-primary-ink);
+}
+
+.pl-as-points li.is-watch > i {
+  color: var(--color-warning);
+}
+
+.pl-as-point-tag {
+  margin: 0 0 2px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+
+.pl-as-point-title {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-ink);
+}
+
+.pl-as-point-text {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--color-ink);
+}
+
+.pl-as-note {
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+}
+
+/* ---------- "See details" panels ---------- */
+
+.pl-as-more {
+  margin-top: 28px;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  background: #ffffff;
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+  color: var(--color-ink);
+}
+
+.pl-as-more > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  padding: 0 24px;
+  list-style: none;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-primary-ink);
+  cursor: pointer;
+}
+
+.pl-as-more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.pl-as-more > summary i {
+  font-size: 18px;
+  transition: transform 180ms ease;
+}
+
+.pl-as-more[open] > summary i {
+  transform: rotate(180deg);
+}
+
+.pl-as-more-body {
+  display: grid;
+  gap: 8px;
+  padding: 0 24px 28px;
+  min-width: 0;
+}
+
+.pl-page .pl-as-more-body .pl-section {
+  margin-top: 32px;
+}
+
+/* ---------- Risk test: before / after ---------- */
+
+.pl-ba {
+  margin: 16px 0 0;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  display: grid;
+  gap: 14px;
+}
+
+.pl-ba-row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.pl-ba-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+
+.pl-ba-track {
+  position: relative;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--color-border);
+  overflow: hidden;
+}
+
+.pl-ba-bar {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--color-primary);
+  transition: width 220ms ease;
+}
+
+.pl-ba-bar.is-lower {
+  background: var(--color-chart-1);
+}
+
+.pl-ba-lost {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--color-danger-soft) 0,
+    var(--color-danger-soft) 6px,
+    #ffffff 6px,
+    #ffffff 10px
+  );
+  border: 1.5px dashed var(--color-danger);
+  border-left: 0;
+  border-radius: 0 999px 999px 0;
+  box-sizing: border-box;
+}
+
+.pl-ba-value {
+  min-width: 90px;
+  text-align: right;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+}
+
+.pl-ba-caption {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+}
+
+/* ---------- Small fixes seen in the browser ---------- */
+
+/* The "$" sat on top of the first digit: the general input rule was
+   stronger than the extra space on the left. */
+.pl-page .pl-bs2 .pl-bs2-prefix input[type="text"] {
+  padding-left: 34px;
+}
+
+/* The category dropdown was shorter than the text fields next to it. */
+.pl-page .pl-bs2-holding select {
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-chart-compare);
+  border-radius: 12px;
+  background-color: #ffffff;
+  font: inherit;
+  font-size: 15px;
+  color: var(--color-ink);
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 900px) {
+  .pl-as-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .pl-as-chart,
+  .pl-ba {
+    padding: 20px 18px;
+  }
+
+  .pl-as-more > summary {
+    padding: 0 18px;
+  }
+
+  .pl-as-more-body {
+    padding: 0 18px 24px;
+  }
+
+  .pl-ba-row {
+    grid-template-columns: 48px minmax(0, 1fr);
+  }
+
+  .pl-ba-value {
+    grid-column: 2;
+    text-align: left;
+    min-width: 0;
+  }
+
+  .pl-page .pl-bs2-holding select {
+    font-size: 16px; /* prevents zoom on iOS */
+  }
+}

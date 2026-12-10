@@ -1,0 +1,80 @@
+/* =====================================================================
+   Links between Portfolio Lab and the Learn page.
+   New classes only (.pl-learn-*).
+   ===================================================================== */
+
+.pl-learn-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  margin: 40px 0 0;
+  padding: 10px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: #ffffff;
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+  font-size: 14px;
+  color: var(--color-ink-muted);
+}
+
+.pl-learn-more i {
+  font-size: 18px;
+  color: var(--color-primary-ink);
+}
+
+.pl-learn-more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--color-primary-ink);
+}
+
+.pl-learn-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin: 56px 0 0;
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+  font-size: 15px;
+  color: var(--color-ink-muted);
+}
+
+.pl-learn-cta i {
+  font-size: 20px;
+  color: var(--color-primary-ink);
+}
+
+.pl-learn-cta a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--color-primary-ink);
+}
+
+.pl-learn-back {
+  margin: 0 0 8px;
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+}
+
+.pl-learn-back a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-primary-ink);
+  text-decoration: none;
+}
+
+.pl-learn-back a:hover {
+  text-decoration: underline;
+}
+
+.pl-page.pl-learn-page .pl-section:first-of-type {
+  margin-top: 24px;
+}

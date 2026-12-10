@@ -1,0 +1,36 @@
+{
+ "ticker": "ADBE",
+ "fetchedAt": "2026-12-09T00:46:58.787Z",
+ "computed": {
+  "roic": 37.84,
+  "cashConversion": 140.62,
+  "marginRange": 5.41,
+  "marketCap": 85.85,
+  "revenueTtm": 25.97,
+  "operatingMargin": 35.7,
+  "netMargin": 28.05,
+  "fcfMargin": 40.79,
+  "growthTtm": 12.03,
+  "growthForecast": 9.47,
+  "growthCagr": 10.77,
+  "topProductShare": null,
+  "netDebtEbitda": -0.04,
+  "worstGrowth": 10.24,
+  "peVsAvg": 0.3,
+  "evEbitdaVsAvg": 0.29,
+  "fcfYield": 12.34
+ },
+ "extra": {
+  "price": 220.58,
+  "pe": 12.309151785714285,
+  "peAvg": 41.38411123747723,
+  "evEbitda": 8.50427192811096,
+  "evAvg": 29.237638661248827,
+  "epsTtm": 17.92,
+  "fiscalYearEnd": "2025-11-28",
+  "latestQuarter": "2026-08-28",
+  "targetConsensus": 258.67,
+  "targetHigh": 379,
+  "targetLow": 190
+ }
+}

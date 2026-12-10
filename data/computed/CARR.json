@@ -1,0 +1,36 @@
+{
+ "ticker": "CARR",
+ "fetchedAt": "2026-12-09T07:05:22.572Z",
+ "computed": {
+  "roic": 6.31,
+  "cashConversion": 53.01,
+  "marginRange": 4.06,
+  "marketCap": 43.82,
+  "revenueTtm": 22.79,
+  "operatingMargin": -5.3,
+  "netMargin": -7.9,
+  "fcfMargin": 10.32,
+  "growthTtm": 3.33,
+  "growthForecast": 7.33,
+  "growthCagr": 1.35,
+  "topProductShare": null,
+  "netDebtEbitda": 3.03,
+  "worstGrowth": -16.13,
+  "peVsAvg": -1.05,
+  "evEbitdaVsAvg": 14.15,
+  "fcfYield": 5.37
+ },
+ "extra": {
+  "price": 53.56,
+  "pe": -24.126126126126124,
+  "peAvg": 23.017003440960945,
+  "evEbitda": 229.85213653974895,
+  "evAvg": 16.247815843487132,
+  "epsTtm": -2.22,
+  "fiscalYearEnd": "2025-12-31",
+  "latestQuarter": "2026-09-30",
+  "targetConsensus": 68.4,
+  "targetHigh": 80,
+  "targetLow": 61
+ }
+}

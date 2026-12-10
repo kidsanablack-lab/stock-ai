@@ -30,6 +30,8 @@ import {
 } from "@/lib/portfolio-lab/plansStorage";
 import type { LabState } from "@/lib/portfolio-lab/state";
 import type { ToolInputs } from "@/lib/portfolio-lab/toolInputs";
+import { defaultToolInputs } from "@/lib/portfolio-lab/toolInputs";
+import { sampleState } from "@/lib/portfolio-lab/state";
 import "./portfolio-lab-plans.css";
 
 type PlansSectionProps = {
@@ -143,6 +145,11 @@ export default function PlansSection({ labState, tools, onLoadPlan }: PlansSecti
     : false;
 
   const canSave = read.status === "ok" && build.ok && plans.length < MAX_PLANS;
+
+  // The page opens with the sample loaded. Loading a plan over it loses nothing.
+  const sampleBuild = useMemo(() => buildPlanData(sampleState, defaultToolInputs()), []);
+  const isUntouchedSample =
+    build.ok && sampleBuild.ok && plansDataEqual(build.data, sampleBuild.data);
   const rawText = raw !== null && !raw.startsWith("\u0000") ? raw : null;
 
   /* ---------- Actions ---------- */
@@ -199,7 +206,7 @@ export default function PlansSection({ labState, tools, onLoadPlan }: PlansSecti
 
   function handleLoad(plan: SavedPlan) {
     // Loading replaces what is on screen. Ask first if that would lose work.
-    const wouldLoseWork = activePlan ? dirty : labState.holdings.length > 0;
+    const wouldLoseWork = activePlan ? dirty : !isUntouchedSample;
 
     if (wouldLoseWork) {
       setPending({ kind: "load", id: plan.id });
@@ -392,7 +399,7 @@ export default function PlansSection({ labState, tools, onLoadPlan }: PlansSecti
           <h3 className="pl-pn2-h3">Save what is on screen</h3>
 
           <p className="pl-pn2-help">
-            A plan keeps your holdings, investment amount, currency, DCA and
+            A plan keeps your holdings, investment amount, DCA and
             calculator inputs, and rebalancing target. It does not keep results,
             which are always recalculated.
           </p>
@@ -629,6 +636,13 @@ export default function PlansSection({ labState, tools, onLoadPlan }: PlansSecti
                         {count} {count === 1 ? "holding" : "holdings"} ·{" "}
                         {formatMoney(plan.data.investment, plan.data.currency)}
                       </p>
+
+                      {plan.data.savedCurrency && (
+                        <p className="pl-pn2-dates">
+                          Saved in {plan.data.savedCurrency}. Shown as USD, not
+                          converted.
+                        </p>
+                      )}
 
                       <p className="pl-pn2-dates">
                         Created {formatDate(plan.createdAt)} · Updated{" "}

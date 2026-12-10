@@ -21,6 +21,7 @@ import {
   toHoldings,
 } from "./calculations";
 import { CATEGORIES, isCategoryId } from "./categories";
+import { parseGoalAmounts } from "./goal";
 import {
   MAX_ANNUAL_RETURN,
   MAX_MONTHLY_CONTRIBUTION,
@@ -43,13 +44,24 @@ export const MAX_PLAN_NAME_LENGTH = 60;
 export const MAX_HOLDINGS = 100;
 const MAX_TEXT_LENGTH = 100;
 
-const CURRENCY_CODES: CurrencyCode[] = ["USD", "THB", "LAK"];
-const CALCULATOR_MODES: CalculatorMode[] = ["lump", "monthly"];
+/**
+ * Plans saved before the page became USD-only may carry one of these. They
+ * still load: the number is kept as it is, shown as USD, and the old code
+ * is kept only as a note (`savedCurrency`). Nothing is converted.
+ */
+export type LegacyCurrencyCode = "THB" | "LAK";
+const LEGACY_CURRENCY_CODES: LegacyCurrencyCode[] = ["THB", "LAK"];
+const CALCULATOR_MODES: CalculatorMode[] = ["lump", "monthly", "goal"];
+
+/** What a plan gets when it has no goal values (plans saved before they existed). */
+const DEFAULT_GOAL_TARGET = 100000;
 
 /* ---------- Types ---------- */
 
 export type PlanData = {
   currency: CurrencyCode;
+  /** Set only on plans saved in THB or LAK before the USD-only change. */
+  savedCurrency?: LegacyCurrencyCode;
   investment: number;
   holdings: Holding[];
   dca: {
@@ -64,6 +76,8 @@ export type PlanData = {
     monthly: number;
     years: number;
     rates: number[];
+    goalTarget: number;
+    goalInitial: number;
   };
   target: Record<CategoryId, number>;
 };
@@ -134,7 +148,8 @@ export function buildPlanData(state: LabState, tools: ToolInputs): BuildResult {
      calculator, so an invalid value there is stored as 0 instead of
      blocking the save. */
   const calc = tools.calculator;
-  const lump = calc.mode === "lump";
+  // In "lump sum" and "goal" the monthly field is hidden.
+  const lump = calc.mode !== "monthly";
   const monthlyCheck = parseProjectionInputs({
     initial: calc.fields.initial,
     monthly: lump ? "0" : calc.fields.monthly,
@@ -170,6 +185,17 @@ export function buildPlanData(state: LabState, tools: ToolInputs): BuildResult {
       })
     : null;
 
+  /* "Set a goal" view. The goal fields only block saving while that view is
+     chosen. In the other views they are hidden, so an invalid value there is
+     stored as the default instead. */
+  const goalAmounts = parseGoalAmounts(calc.goal);
+  if (calc.mode === "goal") {
+    const goalError = goalAmounts.errors.target ?? goalAmounts.errors.initial;
+    if (goalError) problems.push(`Investment Calculator: ${goalError}`);
+  }
+  const goalTarget = goalAmounts.errors.target ? DEFAULT_GOAL_TARGET : goalAmounts.target;
+  const goalInitial = goalAmounts.errors.initial ? 0 : goalAmounts.initial;
+
   /* Rebalancing target (the total does not have to be 100% to be saved) */
   const target = parseTarget(tools.target);
   const targetError = Object.values(target.errors)[0];
@@ -186,7 +212,7 @@ export function buildPlanData(state: LabState, tools: ToolInputs): BuildResult {
   return {
     ok: true,
     data: canonicalData({
-      currency: state.currency,
+      currency: "USD",
       investment: investment.value,
       holdings,
       dca: {
@@ -201,6 +227,8 @@ export function buildPlanData(state: LabState, tools: ToolInputs): BuildResult {
         monthly: lump ? hiddenMonthly : monthlyCheck.input.monthly,
         years: monthlyCheck.input.years,
         rates: rates.map((rate) => rate.value),
+        goalTarget,
+        goalInitial,
       },
       target: target.percents,
     }),
@@ -214,6 +242,7 @@ function canonicalData(data: PlanData): PlanData {
 
   return {
     currency: data.currency,
+    ...(data.savedCurrency ? { savedCurrency: data.savedCurrency } : {}),
     investment: data.investment,
     holdings: data.holdings.map((h) => ({
       id: h.id,
@@ -233,13 +262,24 @@ function canonicalData(data: PlanData): PlanData {
       monthly: data.calculator.monthly,
       years: data.calculator.years,
       rates: [...data.calculator.rates],
+      goalTarget: data.calculator.goalTarget,
+      goalInitial: data.calculator.goalInitial,
     },
     target,
   };
 }
 
 export function plansDataEqual(a: PlanData, b: PlanData): boolean {
-  return JSON.stringify(canonicalData(a)) === JSON.stringify(canonicalData(b));
+  // `savedCurrency` is a note about an older plan, not something that is edited.
+  const strip = (data: PlanData): PlanData => {
+    const copy = { ...data };
+    delete copy.savedCurrency;
+    return copy;
+  };
+
+  return (
+    JSON.stringify(canonicalData(strip(a))) === JSON.stringify(canonicalData(strip(b)))
+  );
 }
 
 /* ---------- Plan data -> screen ---------- */
@@ -282,6 +322,10 @@ export function planDataToState(data: PlanData): {
           years: numberToInput(data.calculator.years),
         },
         rates: data.calculator.rates.map(numberToInput),
+        goal: {
+          target: numberToInput(data.calculator.goalTarget),
+          initial: numberToInput(data.calculator.goalInitial),
+        },
       },
       target,
     },
@@ -313,7 +357,13 @@ function validateData(raw: unknown): Result<{ data: PlanData }> {
 
   const { currency, investment, holdings, dca, calculator, target } = raw;
 
-  if (!CURRENCY_CODES.includes(currency as CurrencyCode)) {
+  const legacy: LegacyCurrencyCode | undefined =
+    LEGACY_CURRENCY_CODES.find((code) => code === currency) ??
+    (currency === "USD"
+      ? LEGACY_CURRENCY_CODES.find((code) => code === raw.savedCurrency)
+      : undefined);
+
+  if (currency !== "USD" && !legacy) {
     return fail("The currency is missing or not recognised.");
   }
 
@@ -366,7 +416,15 @@ function validateData(raw: unknown): Result<{ data: PlanData }> {
 
   /* Calculator */
   if (!isRecord(calculator)) return fail("The Investment Calculator values are missing.");
-  const { mode, initial: cInitial, monthly: cMonthly, years: cYears, rates } = calculator;
+  const {
+    mode,
+    initial: cInitial,
+    monthly: cMonthly,
+    years: cYears,
+    rates,
+    goalTarget,
+    goalInitial,
+  } = calculator;
   if (!CALCULATOR_MODES.includes(mode as CalculatorMode)) {
     return fail("The calculator mode is missing or not recognised.");
   }
@@ -389,6 +447,18 @@ function validateData(raw: unknown): Result<{ data: PlanData }> {
     return fail("A calculator return is out of range.");
   }
 
+  /* The goal values are newer than the rest. A plan saved before they existed
+     does not have them, so a missing value gets the default instead of
+     making the plan unreadable. */
+  const goalTargetValue = goalTarget === undefined ? DEFAULT_GOAL_TARGET : goalTarget;
+  const goalInitialValue = goalInitial === undefined ? 0 : goalInitial;
+  if (!isNumber(goalTargetValue) || goalTargetValue <= 0 || goalTargetValue > MAX_INVESTMENT) {
+    return fail("The goal amount is missing or out of range.");
+  }
+  if (!isNumber(goalInitialValue) || goalInitialValue < 0 || goalInitialValue > MAX_INVESTMENT) {
+    return fail("The starting amount for the goal is out of range.");
+  }
+
   /* Target: every category must be present. */
   if (!isRecord(target)) return fail("The target allocation is missing.");
   const cleanTarget = {} as Record<CategoryId, number>;
@@ -403,7 +473,8 @@ function validateData(raw: unknown): Result<{ data: PlanData }> {
   return {
     ok: true,
     data: canonicalData({
-      currency: currency as CurrencyCode,
+      currency: "USD",
+      savedCurrency: legacy,
       investment,
       holdings: cleanHoldings,
       dca: {
@@ -418,6 +489,8 @@ function validateData(raw: unknown): Result<{ data: PlanData }> {
         monthly: cMonthly as number,
         years: cYears as number,
         rates: rates as number[],
+        goalTarget: goalTargetValue,
+        goalInitial: goalInitialValue,
       },
       target: cleanTarget,
     }),

@@ -50,7 +50,17 @@ export type CompanyContent = {
   /** Small calculations used in text as {{c.NAME}}. Run in order. */
   calc?: Record<string, string>;
   scoreInputs: { topProductShare: { value: number | string; label: string }; overrides?: Record<string, number> };
-  dcf: { cases: [DcfCase, DcfCase, DcfCase] };
+  dcf: {
+    cases: [DcfCase, DcfCase, DcfCase];
+    /**
+     * Which free cash flow the fair value model starts from.
+     *   "ttm"   (default) the last 12 months, without one-time items.
+     *   "avg5y" the average of the saved fiscal years (five in data/raw), for a company whose cash flow moves with commodity
+     *           prices. It is a Scope estimate. One-time items do not change it. It cannot be combined with options.altStart.
+     * Texts that say "in the last 12 months" next to the starting cash flow must be written for the mode that is used.
+     */
+    startFcf?: "ttm" | "avg5y";
+  };
   /** Standard formula notes that differ for this company. */
   formulaOverrides?: Record<string, string | { formula?: string; note?: string }>;
   /** Extra clause added to step 4 of the three traces in Sources and method. */
@@ -90,6 +100,8 @@ export function validateContent(slug: string, c: any): asserts c is CompanyConte
       for (const key of ["g1", "g2", "gt", "r"]) if (typeof k?.[key] !== "number") errs.push(`dcf.cases[${i}].${key} must be a number (0.08 means 8%)`);
     });
   }
+  const sf = c.dcf?.startFcf;
+  if (sf !== undefined && sf !== "ttm" && sf !== "avg5y") errs.push('dcf.startFcf must be "ttm" or "avg5y"');
   const t = c.scoreInputs?.topProductShare;
   if (!t || (typeof t.value !== "number" && typeof t.value !== "string") || typeof t.label !== "string") {
     errs.push("scoreInputs.topProductShare needs value and label (it is not in the API data)");

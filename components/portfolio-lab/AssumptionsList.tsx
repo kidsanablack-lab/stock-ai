@@ -1,5 +1,5 @@
 type AssumptionsListProps = {
-  variant: "dca" | "lump" | "monthly";
+  variant: "dca" | "lump" | "monthly" | "goal";
 };
 
 /** The assumptions behind every projection, written for beginners. */
@@ -36,11 +36,20 @@ export default function AssumptionsList({ variant }: AssumptionsListProps) {
             and left alone. Growth is added every month.
           </li>
         )}
+        {variant === "goal" && (
+          <li>
+            <strong>How the goal is worked out.</strong> The monthly amount is
+            the one that makes the hypothetical value reach your goal at the end
+            of the time, under each assumed return. A higher assumed return
+            needs a smaller monthly amount, but real returns are not
+            guaranteed, so the goal may not be reached.
+          </li>
+        )}
         <li>
-          <strong>What is left out.</strong> Fees, taxes, inflation, trading
-          costs, and currency conversion are not included, so real results
-          would usually be lower. The amounts use your display currency without
-          any conversion.
+          <strong>What is left out.</strong> Fees, taxes, inflation, and trading
+          costs are not included, so real results would usually be lower. All
+          amounts are in USD. For a goal, inflation also means the same amount
+          is worth less later.
         </li>
         {variant === "dca" && (
           <li>

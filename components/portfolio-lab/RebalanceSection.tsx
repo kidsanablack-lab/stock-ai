@@ -630,8 +630,7 @@ export default function RebalanceSection({
               <li>
                 <strong>Your target is your own choice.</strong> Scope does not
                 suggest a target, and moving toward one does not guarantee a
-                better result. Amounts use your display currency ({currency})
-                without conversion.
+                better result. All amounts are in USD.
               </li>
             </ul>
           </div>

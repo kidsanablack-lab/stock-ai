@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   JOURNEYS,
   LEARN_ANCHORS,
@@ -10,11 +10,24 @@ import {
   SCOPE_PAGES,
   topicsInGroup,
   type JourneyAction,
+  type LearnAnchorKey,
   type LearnTopic,
 } from "@/lib/portfolio-lab/learn";
 import "./portfolio-lab-learn.css";
 
-export default function LearnSection() {
+type LearnSectionProps = {
+  /** The Learn page uses h1. Use h2 if this section sits inside another page. */
+  titleTag?: "h1" | "h2";
+};
+
+/** The tools live on the Portfolio Lab page, so tool links go there. */
+function toolHref(anchor: LearnAnchorKey): string {
+  return `/portfolio-lab${LEARN_ANCHORS[anchor].href}`;
+}
+
+export default function LearnSection({ titleTag = "h2" }: LearnSectionProps) {
+  const Title = titleTag;
+
   // Which topics are open. Journeys can open a topic, so the state lives here.
   const [open, setOpen] = useState<string[]>([]);
 
@@ -26,7 +39,7 @@ export default function LearnSection() {
     );
   }
 
-  function openTopic(id: string) {
+  const openTopic = useCallback((id: string) => {
     setOpen((current) => (current.includes(id) ? current : [...current, id]));
 
     // Wait for the topic to open, then bring it into view and focus it.
@@ -38,7 +51,23 @@ export default function LearnSection() {
       card?.scrollIntoView?.({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
       button?.focus({ preventScroll: true });
     });
-  }
+  }, []);
+
+  // A link such as /portfolio-lab/learn#learn-diversification opens that topic.
+  useEffect(() => {
+    function openFromHash() {
+      const prefix = "#learn-";
+      const hash = window.location.hash;
+      if (!hash.startsWith(prefix)) return;
+
+      const topicId = hash.slice(prefix.length);
+      if (LEARN_TOPICS.some((topic) => topic.id === topicId)) openTopic(topicId);
+    }
+
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
+  }, [openTopic]);
 
   function renderAction(action: JourneyAction) {
     if (action.kind === "page") {
@@ -54,10 +83,10 @@ export default function LearnSection() {
 
     if (action.kind === "anchor") {
       return (
-        <a href={LEARN_ANCHORS[action.anchor].href} className="pl-ln2-link">
+        <Link href={toolHref(action.anchor)} className="pl-ln2-link">
           {action.label}
-          <i className="ti ti-arrow-down" aria-hidden="true" />
-        </a>
+          <i className="ti ti-arrow-up-right" aria-hidden="true" />
+        </Link>
       );
     }
 
@@ -76,7 +105,7 @@ export default function LearnSection() {
 
     return (
       <li key={topic.id} id={`learn-${topic.id}`} className={`pl-ln2-topic${isOpen ? " is-open" : ""}`}>
-        <h5 className="pl-ln2-topic-heading">
+        <h3 className="pl-ln2-topic-heading">
           <button
             id={buttonId}
             type="button"
@@ -91,7 +120,7 @@ export default function LearnSection() {
             </span>
             <i className="ti ti-chevron-down pl-ln2-chevron" aria-hidden="true" />
           </button>
-        </h5>
+        </h3>
 
         <div id={panelId} className="pl-ln2-topic-body" hidden={!isOpen}>
           {topic.paragraphs.map((paragraph) => (
@@ -106,10 +135,10 @@ export default function LearnSection() {
           </p>
 
           {topic.tryIt && (
-            <a href={LEARN_ANCHORS[topic.tryIt.anchor].href} className="pl-ln2-link">
+            <Link href={toolHref(topic.tryIt.anchor)} className="pl-ln2-link">
               {topic.tryIt.text}
-              <i className="ti ti-arrow-down" aria-hidden="true" />
-            </a>
+              <i className="ti ti-arrow-up-right" aria-hidden="true" />
+            </Link>
           )}
         </div>
       </li>
@@ -118,13 +147,13 @@ export default function LearnSection() {
 
   return (
     <section id="learn-and-explore" className="pl-section pl-ln2" aria-labelledby="pl-learn-title">
-      <h2 id="pl-learn-title" className="pl-ln2-title">
+      <Title id="pl-learn-title" className="pl-ln2-title">
         The ideas behind a portfolio, in plain language
-      </h2>
+      </Title>
       <p className="pl-ln2-lead">
         Short guides to the words you meet while building a portfolio. Open any
         topic, or follow an example path that connects the rest of Scope to the
-        tools on this page.
+        tools in Portfolio Lab.
       </p>
 
       <p className="pl-ln2-note">
@@ -138,15 +167,15 @@ export default function LearnSection() {
 
       <div className="pl-ln2-paths">
         <div className="pl-ln2-band">
-          <h3 className="pl-ln2-band-title">Example paths through Scope</h3>
+          <h2 className="pl-ln2-band-title">Example paths through Scope</h2>
         </div>
 
         <div className="pl-ln2-journeys">
           {JOURNEYS.map((journey) => (
             <article key={journey.id} className="pl-ln2-journey" aria-labelledby={`journey-${journey.id}`}>
-              <h4 id={`journey-${journey.id}`} className="pl-ln2-journey-title">
+              <h3 id={`journey-${journey.id}`} className="pl-ln2-journey-title">
                 {journey.title}
-              </h4>
+              </h3>
               <p className="pl-ln2-journey-intro">{journey.intro}</p>
 
               <ol className="pl-ln2-steps">
@@ -164,7 +193,7 @@ export default function LearnSection() {
 
       <div className="pl-ln2-block">
         <div className="pl-ln2-topics-head">
-          <h3 className="pl-ln2-h3">Guides</h3>
+          <h2 className="pl-ln2-h3">Guides</h2>
           <button
             type="button"
             className="pl-ln2-btn"
@@ -177,7 +206,7 @@ export default function LearnSection() {
         {LEARN_GROUPS.map((group) => (
           <section key={group.id} className="pl-ln2-group">
             <div className="pl-ln2-band">
-              <h4 className="pl-ln2-group-title">{group.title}</h4>
+              <h3 className="pl-ln2-group-title">{group.title}</h3>
               <p className="pl-ln2-group-text">{group.text}</p>
             </div>
 

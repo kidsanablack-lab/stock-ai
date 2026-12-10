@@ -4,6 +4,7 @@ import type {
   HoldingDraft,
   PortfolioTemplate,
 } from "./types";
+import { getTemplate } from "./templates";
 
 /* Single source of truth for the builder.
    Raw text is stored for the investment amount and for each percentage.
@@ -27,7 +28,7 @@ export const initialState: LabState = {
 
 export type LabAction =
   | { type: "setInvestment"; value: string }
-  | { type: "setCurrency"; currency: CurrencyCode }
+  | { type: "loadSample" }
   | { type: "addHolding"; holding: HoldingDraft }
   | {
       type: "updateHolding";
@@ -44,9 +45,9 @@ export function labReducer(state: LabState, action: LabAction): LabState {
     case "setInvestment":
       return { ...state, investmentInput: action.value };
 
-    case "setCurrency":
-      // Display setting only: numbers are kept as they are (no conversion).
-      return { ...state, currency: action.currency };
+    case "loadSample":
+      // The Balanced example, exactly as the page first opens.
+      return sampleState;
 
     case "addHolding":
       return { ...state, holdings: [...state.holdings, action.holding] };
@@ -112,3 +113,30 @@ export function draftsFromTemplate(template: PortfolioTemplate): HoldingDraft[] 
     percentInput: String(holding.percent),
   }));
 }
+
+/* ---------- The sample the page opens with ---------- */
+
+export const SAMPLE_TEMPLATE_ID = "balanced";
+
+/** Fixed ids ("sample-1", ...) so the server and the browser render the same page. */
+function sampleHoldings(): HoldingDraft[] {
+  const template = getTemplate(SAMPLE_TEMPLATE_ID);
+
+  if (!template) {
+    throw new Error(`Missing sample template: ${SAMPLE_TEMPLATE_ID}`);
+  }
+
+  return template.holdings.map((holding, index) => ({
+    id: `sample-${index + 1}`,
+    name: holding.name,
+    category: holding.category,
+    percentInput: String(holding.percent),
+  }));
+}
+
+export const sampleState: LabState = {
+  investmentInput: DEFAULT_INVESTMENT_INPUT,
+  currency: "USD",
+  holdings: sampleHoldings(),
+  loadedTemplateId: SAMPLE_TEMPLATE_ID,
+};

@@ -1,0 +1,36 @@
+{
+ "ticker": "CCL",
+ "fetchedAt": "2026-12-09T07:05:12.687Z",
+ "computed": {
+  "roic": 11.8,
+  "cashConversion": 85.74,
+  "marginRange": 388.38,
+  "marketCap": 39.01,
+  "revenueTtm": 27.59,
+  "operatingMargin": 15.99,
+  "netMargin": 11.37,
+  "fcfMargin": 11.51,
+  "growthTtm": 5.2,
+  "growthForecast": 3.83,
+  "growthCagr": 93.27,
+  "topProductShare": null,
+  "netDebtEbitda": 3.58,
+  "worstGrowth": 6.4,
+  "peVsAvg": 0.86,
+  "evEbitdaVsAvg": 0.91,
+  "fcfYield": 8.14
+ },
+ "extra": {
+  "price": 29.01,
+  "pe": 12.668122270742359,
+  "peAvg": 14.65047619047619,
+  "evEbitda": 8.958169031112336,
+  "evAvg": 9.80797029804558,
+  "epsTtm": 2.29,
+  "fiscalYearEnd": "2025-11-30",
+  "latestQuarter": "2026-08-31",
+  "targetConsensus": 33.32,
+  "targetHigh": 42,
+  "targetLow": 28.7
+ }
+}

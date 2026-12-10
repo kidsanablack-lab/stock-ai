@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState, type Dispatch } from "react";
 import { CATEGORIES } from "@/lib/portfolio-lab/categories";
 import {
-  CURRENCIES,
   formatMoney,
   formatPercent,
 } from "@/lib/portfolio-lab/currency";
@@ -237,9 +236,9 @@ export default function BuilderSection({
   }
 
   function handleReset() {
-    dispatch({ type: "reset" });
+    dispatch({ type: "loadSample" });
     setConfirmReset(false);
-    onAnnounce("Portfolio reset to the defaults.");
+    onAnnounce("Loaded the sample portfolio.");
   }
 
   return (
@@ -256,11 +255,6 @@ export default function BuilderSection({
         each one. Everything updates as you type.
       </p>
 
-      <p className="pl-bs2-hypo">
-        <i className="ti ti-flask" aria-hidden="true" />
-        Hypothetical only. This is an educational planning tool, not investment
-        advice, and nothing here is a real holding or price.
-      </p>
 
       <div className="pl-bs2-grid">
         {/* Live snapshot */}
@@ -312,10 +306,10 @@ export default function BuilderSection({
 
           <div className="pl-bs2-panel">
             <div className="pl-bs2-field">
-              <label htmlFor="pl-investment">Initial investment</label>
+              <label htmlFor="pl-investment">Initial investment (USD)</label>
               <div className="pl-bs2-prefix">
                 <span aria-hidden="true">
-                  {CURRENCIES.find((c) => c.code === state.currency)?.symbol}
+                  $
                 </span>
                 <input
                   id="pl-investment"
@@ -339,40 +333,12 @@ export default function BuilderSection({
                 </p>
               ) : (
                 <p id="pl-investment-help" className="pl-bs2-hint">
-                  A hypothetical amount to allocate. You do not need a real
+                  All figures are in USD. A hypothetical amount to allocate. You do not need a real
                   account.
                 </p>
               )}
             </div>
 
-            <fieldset className="pl-bs2-currency">
-              <legend>Display currency</legend>
-
-              <div className="pl-bs2-seg-group">
-                {CURRENCIES.map((currency) => (
-                  <label key={currency.code} className="pl-bs2-seg">
-                    <input
-                      type="radio"
-                      name="pl-currency"
-                      value={currency.code}
-                      checked={state.currency === currency.code}
-                      onChange={() =>
-                        dispatch({ type: "setCurrency", currency: currency.code })
-                      }
-                    />
-                    <span>
-                      {currency.code}
-                      <small>{currency.label}</small>
-                    </span>
-                  </label>
-                ))}
-              </div>
-
-              <p className="pl-bs2-hint">
-                Display setting only. Amounts are not converted between
-                currencies and no exchange rate is used.
-              </p>
-            </fieldset>
           </div>
 
           <div className="pl-bs2-panel">
@@ -436,7 +402,7 @@ export default function BuilderSection({
                   {confirmReset ? (
                     <span className="pl-bs2-confirm" role="group" aria-label="Confirm reset">
                       <span>
-                        Reset everything, including the amount and currency?
+                        Reset to the sample portfolio? This replaces your holdings and amount.
                       </span>
                       <button
                         type="button"
@@ -460,7 +426,7 @@ export default function BuilderSection({
                       onClick={() => setConfirmReset(true)}
                     >
                       <i className="ti ti-restore" aria-hidden="true" />
-                      Reset portfolio
+                      Reset to sample
                     </button>
                   )}
                 </div>

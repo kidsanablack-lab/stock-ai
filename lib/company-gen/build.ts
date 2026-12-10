@@ -14,6 +14,8 @@
 //   5. fill every placeholder in the text, then put numbers that are calculated over anything typed in the content
 //   6. check the finished page: all required keys, no repeated React keys, no NaN or leftover {{ }}
 //
+// Templates: "standard" and "energy" (see templates.ts). "energy" builds the same page. It adds a note to the scoring text.
+//
 // Optional content features (all off by default, so a page that does not use them is built exactly as before):
 //   sections.whatChanged.growth.bars          4 to 8 quarters (the last ones, oldest first). A bar whose year-ago quarter is not in the
 //                                             saved data needs a typed "yoy".
@@ -34,6 +36,13 @@
 //                                             Writing noFair while the fair value model can run (free cash flow is positive) stops the build.
 //   sections.spotlight.chart.years (capex-vs-cash) a chart that gives its own years (and ocf, capex, left) keeps them, for example
 //                                             "FY25" and "Last 12 months", instead of the five fiscal years.
+//   dcf.startFcf "avg5y"                      the fair value model starts from the average yearly free cash flow of the saved fiscal years
+//                                             instead of the last 12 months (for a company whose cash flow moves with commodity prices).
+//                                             The average must be positive. One-time items do not change it, and options.altStart cannot be used with it.
+//                                             Variables: val.fcfBase is the starting cash flow in both modes, val.fcfAvg is the average.
+//                                             The texts of the valuation section are typed in the content file: write them for the mode that is used.
+//   Template "energy": the growth the price needs (val.needed) uses the base case's later-year growth, terminal growth and discount rate
+//                                             (val.impliedG2, val.impliedGt, val.impliedR, in percent) instead of the fixed 6% / 3% / 8%. Other templates are unchanged.
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import type { CompanyPageData } from "../company-next/types";
@@ -49,7 +58,7 @@ import { deepInterpolate, runCalc, type Vars } from "./expr";
 import { assertShape, assertUniqueLabels, fcfGrowthRate, guardSplit, guardTargets, needV, scanFinal } from "./guards";
 import { resolveOneTime } from "./oneTime";
 import { validateContent, type CompanyContent } from "./schema";
-import { assertTemplate, defaultSections, SCORING_NOTE } from "./templates";
+import { assertTemplate, defaultSections, ENERGY_SCORING_NOTE, SCORING_NOTE } from "./templates";
 import { daysBetween, deepMerge, fixed, fmtDate, lastOf, round1, round2, round3, sum } from "./util";
 
 const SCORE_KEYS = [
@@ -108,6 +117,7 @@ export function buildCompanyPage(slug: string, content: CompanyContent): Company
   const meta = content.meta;
   const sec = content.sections;
   const T = meta.ticker;
+  const template = meta.template;
 
   /* ---------- 1. Saved data and its guards ---------- */
   const raw = rawOf(T);
@@ -213,7 +223,14 @@ export function buildCompanyPage(slug: string, content: CompanyContent): Company
   const bal = bl
     ? { cashB: bl.cashB, debtB: bl.debtB, sharesB: bl.dilutedSharesB, asOf: fmtDate(bl.asOf) }
     : { cashB: need(lastOf(facts.cash), "cash"), debtB: need(lastOf(facts.debt), "debt"), sharesB: need(lastOf(facts.shares), "diluted shares"), asOf: fmtDate(facts.fiscalYearEnd) };
-  const dcfInput = { fcf0: fcfUnder, netCash: bal.cashB - bal.debtB, shares: bal.sharesB };
+  // Where the fair value model starts: the last 12 months without one-time items (default), or the average of the saved fiscal years.
+  const startMode = content.dcf.startFcf ?? "ttm";
+  const fcfAvg = sum(fcfS) / fcfS.length;
+  if (startMode === "avg5y") {
+    if (!(fcfAvg > 0)) throw fail(`dcf.startFcf is "avg5y", but the average free cash flow of ${firstFy} to ${lastFy} is not positive (${fcfAvg.toFixed(1)}B), so the fair value model cannot start from it. Use "ttm", or write sections.valuation.noFair.`);
+    if (content.options?.altStart) throw fail('options.altStart cannot be used together with dcf.startFcf "avg5y"');
+  }
+  const dcfInput = { fcf0: startMode === "avg5y" ? fcfAvg : fcfUnder, netCash: bal.cashB - bal.debtB, shares: bal.sharesB };
   const model = dcfCases(dcfInput, content.dcf.cases);
   // Writing noFair while the model can run would give a page with a fair value and no texts for it, so the build stops.
   if (model && sec.valuation?.noFair) {
@@ -234,7 +251,7 @@ export function buildCompanyPage(slug: string, content: CompanyContent): Company
   const fieldMax = Math.ceil((Math.max(model?.fairValues[2] ?? 0, targets.high, ownHigh) * 1.1) / 100) * 100;
 
   const val: Record<string, any> = {
-    fcfBase: fcfUnder,
+    fcfBase: dcfInput.fcf0, fcfAvg,
     targetLow: targets.low, targetHigh: targets.high, targetAvg: targets.avg,
     ownLow, ownHigh, ownMark, fieldMax,
   };
@@ -242,7 +259,11 @@ export function buildCompanyPage(slug: string, content: CompanyContent): Company
   let needed = 0;
   let fcfG = { value: 0, label: "" };
   if (model) {
-    const impliedBase = { g2: 0.06, gt: 0.03, r: 0.08 };
+    // The growth the price needs is worked out with the base case's later-year growth, terminal growth and discount rate for an energy page,
+    // so it agrees with the base-case fair value. Every other page keeps the fixed 6% / 3% / 8% that its texts describe.
+    const baseCase = content.dcf.cases[1];
+    const impliedBase = template === "energy" ? { g2: baseCase.g2, gt: baseCase.gt, r: baseCase.r } : { g2: 0.06, gt: 0.03, r: 0.08 };
+    Object.assign(val, { impliedG2: round1(impliedBase.g2 * 100), impliedGt: round1(impliedBase.gt * 100), impliedR: round1(impliedBase.r * 100) });
     needed = need(impliedGrowthPct(dcfInput, price, impliedBase), "implied growth (no growth up to 300% reaches the price)");
     if (content.options?.altStart === "lastFiscalYear") {
       const alt = { ...dcfInput, fcf0: lastOf(fcfS) };
@@ -258,7 +279,7 @@ export function buildCompanyPage(slug: string, content: CompanyContent): Company
       bear: model.fairValues[0], bull: model.fairValues[2], needed, fcfGrowth: fcfG.value, fcfGrowthLabel: fcfG.label,
     });
     flags.aboveFair = price > model.fair;
-    if (oneT.ltm.fcfSigned !== 0) {
+    if (startMode === "ttm" && oneT.ltm.fcfSigned !== 0) {
       const rep = dcfCases({ ...dcfInput, fcf0: fcfRep }, content.dcf.cases);
       if (rep) val.reportedFair = rep.fair;
     }
@@ -619,7 +640,9 @@ export function buildCompanyPage(slug: string, content: CompanyContent): Company
         "Operating cash flow minus purchases of property and equipment, added over the last four quarters",
         "Operating cash flow − capital spending",
         `${money(fcfRep)} free cash flow${tail(tn.fcf)}`,
-        "Profitability and Valuation scores, and the starting cash flow of the fair value model",
+        startMode === "avg5y"
+          ? "Profitability and Valuation scores. The fair value model starts from the average yearly free cash flow of the fiscal years instead"
+          : "Profitability and Valuation scores, and the starting cash flow of the fair value model",
       ],
     },
     {
@@ -634,11 +657,15 @@ export function buildCompanyPage(slug: string, content: CompanyContent): Company
     },
   ];
   const fOver = I(content.formulaOverrides ?? {}, "formulaOverrides");
+  const dcfStartText =
+    startMode === "avg5y"
+      ? `the average yearly free cash flow of ${firstFy} to ${lastFy} (a Scope estimate, because this company’s cash flow moves with commodity prices)`
+      : "the last 12 months";
   const methods =
     sx.methods ??
     (model
       ? [
-          { name: "Discounted cash flow", what: `Estimates value per share from future free cash flow under three stated cases, starting from the last 12 months. This sets the fair value ($${model.fair} in the base case).`, limit: `The result moves a lot when assumptions change, and about ${model.terminalSharePct}% of the value comes from after year 10.` },
+          { name: "Discounted cash flow", what: `Estimates value per share from future free cash flow under three stated cases, starting from ${dcfStartText}. This sets the fair value ($${model.fair} in the base case).`, limit: `The result moves a lot when assumptions change, and about ${model.terminalSharePct}% of the value comes from after year 10.` },
           { name: "Historical multiples", what: `Compares today’s P/E with ${meta.shortName}’s own range over the last five fiscal year ends.`, limit: "The past may not repeat if the business has changed." },
           { name: "Analyst price targets", what: `Shows the range and average of published targets from analysts who follow ${meta.shortName}.`, limit: "Targets are opinions, usually for 12 months ahead, and they often follow the share price." },
         ]
@@ -646,12 +673,15 @@ export function buildCompanyPage(slug: string, content: CompanyContent): Company
           throw fail("sections.sourcesMethod.methods is needed when there is no fair value");
         })());
   const daysLater = daysBetween(facts.latestQuarter, meta.latestReportDate);
+  const scoringNote = [SCORING_NOTE, template === "energy" ? ENERGY_SCORING_NOTE : null, content.scoringNoteExtra ? I(content.scoringNoteExtra, "scoringNoteExtra") : null]
+    .filter(Boolean)
+    .join(" ");
   const sourcesMethod = {
     title: sx.title, lead: sx.lead, labels: sx.labels, traceTitle: sx.traceTitle, traceIntro: sx.traceIntro, traces,
     sourcesTitle: sx.sourcesTitle, sourcesIntro: sx.sourcesIntro, sources: sx.sources, documents: sx.documents,
     formulasTitle: sx.formulasTitle, formulasIntro: sx.formulasIntro, formulas: formulas(fOver), formulasNote,
     scoringTitle: sx.scoringTitle, scoringIntro, categories: scored.categories,
-    scoringNote: content.scoringNoteExtra ? `${SCORING_NOTE} ${I(content.scoringNoteExtra, "scoringNoteExtra")}` : SCORING_NOTE,
+    scoringNote,
     valuationTitle: sx.valuationTitle, valuationIntro: sx.valuationIntro, methods, valuationNote: typeof sx.valuationNote === "string" ? sx.valuationNote : valuationNote,
     freshnessTitle: sx.freshnessTitle, freshnessIntro: sx.freshnessIntro,
     timeline: [

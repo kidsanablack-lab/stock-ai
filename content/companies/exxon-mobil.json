@@ -1,0 +1,490 @@
+{
+  "_sources": {
+    "note": "Written Dec 7, 2026 from ExxonMobil’s own documents (Q3 2026 earnings release and Exhibit 99.2, Form 8-K of Oct 30, 2026; Dec 1, 2026 guidance release; FY2025 and FY2024 Form 10-K segment notes on sec.gov) plus the Jan 30, 2026 FY2025 release. Everything marked to confirm was read from a secondary source or an older release and has not been checked against the filing. Check every typed number with review-company exxon --list.",
+    "CFO_LATEST, FCF_LATEST, DISTRIB_LATEST, DIVIDENDS_LATEST, BUYBACKS_LATEST, ADJ_EARN_LATEST, NET_DEBT_REDUCTION_YTD, DIV_DECLARED, DIV_PREV, BUYBACK_2027, STRUCT_SAVINGS": "ExxonMobil Q3 2026 earnings release (Form 8-K Exhibit 99.1, Oct 30, 2026): operating cash flow $25.7B, free cash flow $19.1B (the company’s own definition), distributions $9.4B ($4.3B dividends and $5.1B buybacks), adjusted earnings $17.505B, nearly $11B of net debt reduction in the first nine months, fourth-quarter dividend of $1.07 a share (the quarter before: $1.03), $20B of buybacks planned for 2027 under reasonable market conditions, $16.9B of structural cost savings since 2019",
+    "PROD_LATEST, PROD_PREV_Q, PROD_YEAR_AGO": "ExxonMobil Q3 2026 Exhibit 99.2: oil-equivalent production 4,496 koebd in Q3 2026 and 4,514 in Q2 2026. The Q3 2025 figure (4,769 koebd) is from the Q4 2025 release, and matches the 273 koebd decline reported in the Q3 2026 Form 10-Q summary (to confirm against the 10-Q)",
+    "BRENT_LATEST, BRENT_YEAR_END_PRIOR, REF_MARGIN_LATEST, REF_MARGIN_YEAR_END_PRIOR": "ExxonMobil Q3 2026 Exhibit 99.2, marker benchmarks: Brent $97.01 and $63.69 a barrel in Q3 2026 and Q4 2025; indicative refining margin $50.3, and $18.3 a barrel (Platts, as shown by ExxonMobil)",
+    "UP_ADJ, EP_ADJ, CH_ADJ, UP_ADJ_PREV, EP_ADJ_PREV, CH_ADJ_PREV": "ExxonMobil Q3 2026 earnings release: adjusted (non-GAAP) earnings by segment for Q3 2026 and Q2 2026 (Upstream $7.308B and $9.189B, Energy Products $9.053B and $4.099B, Chemical Products $0.725B and $1.214B)",
+    "CAPEX_2027_LOW, CAPEX_2027_HIGH, PROD_2027, PERMIAN_2027": "ExxonMobil press release of Dec 1, 2026 (2027 guidance): cash capital spending of $28B to $30B, production of about 5 million oil-equivalent barrels a day including 2 million from the Permian. The production guide assumes the Strait of Hormuz is fully open for all of 2027",
+    "CAPEX_LAST_FY, ADVANTAGED_SHARE": "ExxonMobil FY2025 earnings release (Jan 30, 2026): cash capital spending of $29.0B in 2025 (including $2.6B of acquisitions), and advantaged assets (Permian, Guyana, LNG) at 59% of 2025 production (to confirm)",
+    "UP_EARN, EP_EARN, CH_EARN, SP_EARN": "ExxonMobil FY2025 Form 10-K and Jan 30, 2026 release: segment earnings of $21.354B (Upstream), $7.423B (Energy Products), $0.800B (Chemical Products) and $2.857B (Specialty Products), which add up to the $32.434B of total segment income in the 10-K segment note (Specialty Products figure to confirm against the 10-K table)",
+    "UP_REV_PRIOR_FY, SEG_REV_PRIOR_FY": "ExxonMobil FY2024 Form 10-K segment note (sec.gov, R28): sales and other operating revenue of Upstream $37.131B (U.S. $22.929B and non-U.S. $14.202B) and segment total $339.136B",
+    "FCF_COMPANY_YEAR_AGO": "ExxonMobil Q4 2025 release (Jan 30, 2026): free cash flow of $5.6B in the fourth quarter of 2025 on the company’s own definition",
+    "data.regions, data.products": "ExxonMobil FY2025 Form 10-K segment note (sec.gov, xom-20251231.htm): sales and other operating revenue by segment, U.S. and non-U.S., year ended Dec 31, 2025: Upstream 25,396 and 13,993, Energy Products 99,073 and 145,378, Chemical Products 7,594 and 14,615, Specialty Products 5,502 and 12,269, segment total 323,820 ($ millions). Prior year from the FY2024 Form 10-K note: U.S. $138.602B and non-U.S. $200.534B (the sum of the four segments’ U.S. and non-U.S. lines), Energy Products $260.856B, Upstream $37.131B, Chemical Products $22.896B, Specialty Products $18.253B",
+    "balanceLatest": "ExxonMobil Q3 2026 Exhibit 99.2 balance sheet at Sep 30, 2026: cash and cash equivalents $12.153B, notes and loans payable $4.523B plus long-term debt $29.727B, and weighted-average diluted shares of 4,140 million in Q3 2026",
+    "dcf.cases": "Scope’s own cases, not a forecast. They start from the average yearly free cash flow of the saved fiscal years (dcf.startFcf avg5y)"
+  },
+  "meta": {
+    "ticker": "XOM",
+    "shortName": "ExxonMobil",
+    "kind": "integrated oil and gas",
+    "template": "energy",
+    "priceDate": "2026-12-04",
+    "updated": "2026-12-07",
+    "latestQuarterName": "Q3 2026",
+    "latestReportDate": "2026-10-30"
+  },
+  "numbers": {
+    "CFO_LATEST": 25.7,
+    "FCF_LATEST": 19.1,
+    "DISTRIB_LATEST": 9.4,
+    "DIVIDENDS_LATEST": 4.3,
+    "BUYBACKS_LATEST": 5.1,
+    "ADJ_EARN_LATEST": 17.505,
+    "NET_DEBT_REDUCTION_YTD": 11,
+    "DIV_DECLARED": 1.07,
+    "DIV_PREV": 1.03,
+    "BUYBACK_2027": 20,
+    "STRUCT_SAVINGS": 16.9,
+    "PROD_LATEST": 4.496,
+    "PROD_PREV_Q": 4.514,
+    "PROD_YEAR_AGO": 4.769,
+    "BRENT_LATEST": 97.01,
+    "BRENT_YEAR_END_PRIOR": 63.69,
+    "REF_MARGIN_LATEST": 50.3,
+    "REF_MARGIN_YEAR_END_PRIOR": 18.3,
+    "UP_ADJ": 7.308,
+    "EP_ADJ": 9.053,
+    "CH_ADJ": 0.725,
+    "UP_ADJ_PREV": 9.189,
+    "EP_ADJ_PREV": 4.099,
+    "CH_ADJ_PREV": 1.214,
+    "CAPEX_2027_LOW": 28,
+    "CAPEX_2027_HIGH": 30,
+    "PROD_2027": 5.0,
+    "PERMIAN_2027": 2.0,
+    "CAPEX_LAST_FY": 29.0,
+    "ADVANTAGED_SHARE": 59,
+    "UP_EARN": 21.354,
+    "EP_EARN": 7.423,
+    "CH_EARN": 0.8,
+    "SP_EARN": 2.857,
+    "UP_REV_PRIOR_FY": 37.131,
+    "SEG_REV_PRIOR_FY": 339.136,
+    "FCF_COMPANY_YEAR_AGO": 5.6
+  },
+  "oneTimeItems": [],
+  "balanceLatest": {
+    "asOf": "2026-09-30",
+    "cashB": 12.153,
+    "debtB": 34.25,
+    "dilutedSharesB": 4.14,
+    "source": "ExxonMobil Q3 2026 earnings release (Form 8-K Exhibit 99.2, Oct 30, 2026), balance sheet at Sep 30, 2026. Cash is cash and cash equivalents ($12.153B). Debt is notes and loans payable ($4.523B) plus long-term debt ($29.727B) = $34.250B, which ExxonMobil rounds to $34.3B. Investments, advances and long-term receivables are not counted as cash. Diluted shares are the Q3 2026 weighted average (4,140 million)."
+  },
+  "data": {
+    "regionsPeriod": "lastFiscalYear",
+    "productsPeriod": "lastFiscalYear",
+    "regions": [
+      { "name": "United States", "current": 137.565, "prior": 138.602 },
+      { "name": "Non-U.S.", "current": 186.255, "prior": 200.534 }
+    ],
+    "products": [
+      { "name": "Energy Products", "valueB": 244.451, "priorB": 260.856, "note": "Fuels such as gasoline, diesel and jet fuel, plus aromatics and catalysts" },
+      { "name": "Upstream", "valueB": 39.389, "priorB": 37.131, "note": "Crude oil and natural gas sold to outside customers" },
+      { "name": "Chemical Products", "valueB": 22.209, "priorB": 22.896, "note": "Olefins, polyethylene and other petrochemicals" },
+      { "name": "Specialty Products", "valueB": 17.771, "priorB": 18.253, "note": "Finished lubricants, basestocks, waxes, synthetics and resins" }
+    ]
+  },
+  "calc": {
+    "upProfitShare": "n.UP_EARN / (n.UP_EARN + n.EP_EARN + n.CH_EARN + n.SP_EARN) * 100",
+    "upMargin": "n.UP_EARN / prod.1.value * 100",
+    "psMargin": "(n.EP_EARN + n.CH_EARN + n.SP_EARN) / (prod.0.value + prod.2.value + prod.3.value) * 100",
+    "upShareFy24": "n.UP_REV_PRIOR_FY / n.SEG_REV_PRIOR_FY * 100",
+    "epAdjShare": "n.EP_ADJ / n.ADJ_EARN_LATEST * 100",
+    "prodChange": "(n.PROD_LATEST / n.PROD_YEAR_AGO - 1) * 100",
+    "brentRise": "(n.BRENT_LATEST / n.BRENT_YEAR_END_PRIOR - 1) * 100",
+    "revAdded": "q.rev.4 - q.rev.0"
+  },
+  "scoreInputs": {
+    "topProductShare": { "value": "{{prod.0.share}}", "label": "Energy Products, {{fy.last}}" }
+  },
+  "dcf": {
+    "startFcf": "avg5y",
+    "cases": [
+      { "g1": -0.03, "g2": 0.0, "gt": 0.02, "r": 0.09 },
+      { "g1": 0.02, "g2": 0.03, "gt": 0.025, "r": 0.08 },
+      { "g1": 0.06, "g2": 0.04, "gt": 0.03, "r": 0.08 }
+    ]
+  },
+  "formulaOverrides": {
+    "Free cash flow": "Capital spending is purchases of property and equipment from the cash flow statement. ExxonMobil reports its own free cash flow ($19.1B in Q3 2026) on a different basis, so the two figures can differ. Quarterly figures come from subtracting cumulative year-to-date totals."
+  },
+  "scoringNoteExtra": "For {{co.short}}, the Risk score reads the largest product’s share of sales as Energy Products (refining and fuels), which is {{si.topProductShare|1}}% of sales but not of profit: Upstream earned {{c.upProfitShare|0}}% of {{fy.last}} segment earnings. The valuation inputs compare today’s multiples with a 5-year average taken at fiscal year ends, so they depend on where each year sat in the price cycle.",
+  "sections": {
+    "hero": {
+      "name": "ExxonMobil Holdings Corporation",
+      "sector": "Energy",
+      "logo": "/logos/exxon-5.svg",
+      "description": "One of the world’s largest integrated oil and gas companies: it produces crude oil and natural gas, refines them into fuels, and makes chemicals and lubricants.",
+      "source": "Financials from {{co.short}}’s {{fy.last}} Form 10-K (year ended {{fy.endDate}}, filed by Exxon Mobil Corporation before its July 1, 2026 move into ExxonMobil Holdings Corporation) and the {{dates.qName}} results (quarter ended {{dates.qEnd}}, reported {{dates.report}}). Market data as of {{priceDate}}. Next report: late January 2027, date not yet confirmed."
+    },
+    "summary": {
+      "title": "{{co.short}} in 30 seconds",
+      "label": "AI summary",
+      "text": "{{co.short}} produces oil and gas, refines it into fuels, and makes chemicals and lubricants. In the last 12 months sales grew {{ttmGrowth|1}}% to {{revLtm|money}}, and {{co.short}} kept ${{opMarginLtm|1}} of every $100 as operating profit. The jump came in the last two quarters, when oil prices and refining margins rose during the Middle East disruption (the company’s release and press reports). Earnings move with those prices, so Scope’s fair value starts from the average free cash flow of {{fy.first}} to {{fy.last}} instead of the last 12 months.",
+      "highlight": {
+        "eyebrow": "Where the sales come from",
+        "value": "{{prod.0.share|0}}%",
+        "caption": "from Energy Products (fuels), {{fy.last}}",
+        "from": "products"
+      }
+    },
+    "scoreReasons": {
+      "takeaway": "{{co.short}} scores {{score.total|1}} overall. Its strongest category is {{score.bestName}} ({{score.bestValue|1}} out of 10) and its weakest is {{score.worstName}} ({{score.worstValue|1}}). The score uses the same cut-offs as every company, and profit that swings with oil prices pulls several inputs down.",
+      "reasons": [
+        { "name": "Quality", "value": "{{profit.roic}}%", "label": "return on invested capital in {{fy.last}}, with free cash flow at {{si.cashConversion|0}}% of net income over five years and an operating margin that moved by {{si.marginRange|1}} points", "href": "#history" },
+        { "name": "Scale", "value": "{{mcap}}", "label": "market cap, with ${{revLtm|0}}B of revenue in the last 12 months", "href": "#competitors" },
+        { "name": "Profitability", "value": "{{opMarginLtm|pct1}}", "label": "operating margin in the last 12 months, and {{fcfMarginRep|pct1}} of sales kept as free cash flow", "href": "#highlights" },
+        { "name": "Revenue growth", "value": "{{ttmGrowth|signed}}", "label": "growth in the last 12 months, but only {{a.revCagr|1}}% a year from {{fy.first}} to {{fy.last}}", "href": "#latest" },
+        { "name": "Risk", "value": "{{si.topProductShare|1}}%", "label": "of sales from Energy Products, the largest line. Net debt divided by EBITDA is {{si.netDebtEbitda|2}}, and the worst year of sales growth was {{si.worstGrowth|1}}%", "href": "#strengths-risks" },
+        { "name": "Valuation", "value": "{{pe|1}}×", "label": "P/E, against its own 5-year average of {{peAvg|1}}×", "href": "#valuation" }
+      ]
+    },
+    "whatChanged": {
+      "title": {
+        "if": "q.yoy.4",
+        "then": "Sales grew {{q.yoy.4|0}}% to {{q.rev.4|money}} in {{dates.qName}} and profit doubled, as refining margins jumped during the Middle East disruption",
+        "else": "Sales fell {{abs(q.yoy.4)|0}}% to {{q.rev.4|money}} in {{dates.qName}}"
+      },
+      "lead": "What changed since the last report: {{dates.qName}}, the quarter ended {{dates.qEnd}} (reported {{dates.report}}). The next report, Q4 2026, is on the calendar under Signals to watch.",
+      "metricNotes": {
+        "Revenue": "Sales for the quarter, {{q.yoy.4|signed}} from a year earlier. Prices were far higher: Brent averaged ${{n.BRENT_LATEST|2}} a barrel against ${{n.BRENT_YEAR_END_PRIOR|2}} in the fourth quarter of 2025.",
+        "Operating income": "The operating margin was {{q.opm.4|1}}% against {{q.opm.0|1}}% a year ago. Scope calculates operating income from the margin.",
+        "Net income": "GAAP profit of $15.4B ($3.72 a share). ExxonMobil’s adjusted figure was $17.5B ($4.23), which leaves out items such as timing effects of derivatives.",
+        "Free cash flow": "Operating cash flow minus spending on equipment and buildings, calculated by Scope. ExxonMobil reports ${{n.FCF_LATEST|1}}B on its own definition."
+      },
+      "growth": {
+        "bars": [
+          { "quarter": "Q4", "fy": "FY25" },
+          { "quarter": "Q1", "fy": "FY26" },
+          { "quarter": "Q2", "fy": "FY26" },
+          { "quarter": "Q3", "fy": "FY26" }
+        ],
+        "verdictLabel": { "if": "q.yoy.4 - q.yoy.3", "then": "Picking up", "else": "Still high, easing" },
+        "verdict": {
+          "if": "q.yoy.4 - q.yoy.3",
+          "then": "Sales growth picked up to {{q.yoy.4|0}}% from {{q.yoy.3|0}}% a quarter earlier.",
+          "else": "Sales growth eased to {{q.yoy.4|0}}% from {{q.yoy.3|0}}% a quarter earlier, after sales were flat in the fourth quarter of 2025. The quarters since reflect higher oil and refined product prices."
+        },
+        "watch": "ExxonMobil does not guide quarterly sales. Its December 1 release guides 2027: production of about {{n.PROD_2027|0}} million barrels a day and cash capital spending of ${{n.CAPEX_2027_LOW|0}}B to ${{n.CAPEX_2027_HIGH|0}}B, assuming the Strait of Hormuz is fully open all year."
+      },
+      "estimates": [],
+      "good": [
+        { "title": "Refining margins jumped", "detail": "Energy Products adjusted earnings ${{n.EP_ADJ|1}}B, up from ${{n.EP_ADJ_PREV|1}}B in Q2", "meaning": "ExxonMobil’s indicative refining margin was ${{n.REF_MARGIN_LATEST|1}} a barrel, against ${{n.REF_MARGIN_YEAR_END_PRIOR|1}} in the fourth quarter of 2025. The company links the strength to supply disruption tied to the Middle East conflict and attacks on Russian refining. That is {{c.epAdjShare|0}}% of the quarter’s adjusted earnings." },
+        { "title": "Cash flow paid down debt and funded returns", "detail": "Operating cash flow ${{n.CFO_LATEST|1}}B · free cash flow ${{n.FCF_LATEST|1}}B · ${{n.DISTRIB_LATEST|1}}B returned", "meaning": "ExxonMobil paid ${{n.DIVIDENDS_LATEST|1}}B of dividends and bought back ${{n.BUYBACKS_LATEST|1}}B of shares in the quarter, and total debt fell to $34.3B from $43.5B at the end of {{fy.last}}. It reports nearly ${{n.NET_DEBT_REDUCTION_YTD|0}}B of net debt reduction in the first nine months. Its fourth-quarter dividend is ${{n.DIV_DECLARED|2}} a share, up from ${{n.DIV_PREV|2}}." },
+        { "title": "The growth plan was reaffirmed", "detail": "About {{n.PROD_2027|0}} million barrels a day of production planned for 2027, including {{n.PERMIAN_2027|0}} million from the Permian", "meaning": "The December 1 release also plans Guyana above 1 million gross barrels a day with six FPSOs in 2027 and two more Golden Pass LNG trains, and repeats ${{n.BUYBACK_2027|0}}B of buybacks for 2027 under reasonable market conditions." }
+      ],
+      "watch": [
+        { "title": "Profit rests on prices and a disrupted market", "detail": "Brent ${{n.BRENT_LATEST|0}} a barrel in Q3, against ${{n.BRENT_YEAR_END_PRIOR|0}} in Q4 2025 (up {{c.brentRise|0}}%)", "meaning": "The company’s 2027 production guide assumes the Strait of Hormuz is fully open for all of 2027, which is not certain. If prices or refining margins return toward last year’s levels, earnings would fall back." },
+        { "title": "Upstream and chemical earnings fell from Q2", "detail": "Upstream ${{n.UP_ADJ|1}}B from ${{n.UP_ADJ_PREV|1}}B · Chemical ${{n.CH_ADJ|1}}B from ${{n.CH_ADJ_PREV|1}}B", "meaning": "Refining made up the difference. Scope has not checked the reasons for the fall in Upstream and chemical earnings, which the earnings release explains. All figures are adjusted earnings." },
+        { "title": "Production is lower than a year ago", "detail": "{{n.PROD_LATEST|2}} million barrels a day, down {{abs(c.prodChange)|0}}% from {{n.PROD_YEAR_AGO|2}} million", "meaning": "The company points to Middle East volume impacts and divestments, partly offset by growth in Guyana, the Permian and Golden Pass LNG. Sequentially, production was flat at {{n.PROD_PREV_Q|2}} million." }
+      ],
+      "source": "Sources: ExxonMobil Q3 2026 earnings release and Exhibit 99.2 (Form 8-K, Oct 30, 2026) for the results, segment earnings, volumes and benchmarks; ExxonMobil’s Dec 1, 2026 press release for the 2027 guidance; Oil & Gas Journal’s coverage of the Q3 results for the link between refining margins and the Middle East and Russia. The Q3 2025 production figure is from the Q4 2025 release. Quarterly revenue, net income and free cash flow come from the saved API data; operating income is calculated by Scope from the operating margin."
+    },
+    "signalsToWatch": {
+      "title": "Next report: sales have to stay far above last year’s level, and the operating margin has to hold up as refining margins settle",
+      "lead": "Three numbers will show whether ExxonMobil’s December quarter is good or not. Each one shows where last quarter and a year ago sit, and what counts as strong or weak. ExxonMobil does not guide these quarterly numbers.",
+      "next": {
+        "date": "Late January 2027 (tentative)",
+        "note": "Q4 2026, the quarter ending Dec 31. ExxonMobil reported its fourth quarter of 2025 on Jan 30, 2026, but has not confirmed this year’s date."
+      },
+      "signals": [
+        {
+          "name": "Revenue growth",
+          "question": "Does growth stay high against last year’s {{q.rev.1|money}} fourth quarter, or does it fall back as prices ease?",
+          "guidance": "No quarterly sales guidance. The company guides 2027 production of about {{n.PROD_2027|0}} million barrels a day.",
+          "format": "signedPercent",
+          "range": [-10, 50],
+          "weakBelow": 10,
+          "strongFrom": 25,
+          "yearAgo": "{{q.yoy.1|1}}",
+          "lastQuarter": "{{q.yoy.4|1}}"
+        },
+        {
+          "name": "Operating margin",
+          "question": "Does the margin hold near the level of the last two quarters as refining margins settle?",
+          "guidance": "No guidance. Scope’s thresholds are set around the margins of the last five quarters.",
+          "format": "percent",
+          "range": [0, 25],
+          "weakBelow": 10,
+          "strongFrom": 15,
+          "yearAgo": "{{q.opm.1|1}}",
+          "lastQuarter": "{{q.opm.4|1}}"
+        },
+        {
+          "name": "Free cash flow (company definition)",
+          "question": "Does ExxonMobil keep producing free cash flow near last quarter’s ${{n.FCF_LATEST|1}}B, enough to fund its planned ${{n.BUYBACK_2027|0}}B of 2027 buybacks?",
+          "guidance": "No guidance. ExxonMobil plans ${{n.BUYBACK_2027|0}}B of buybacks for 2027 and cash capital spending of ${{n.CAPEX_2027_LOW|0}}B to ${{n.CAPEX_2027_HIGH|0}}B.",
+          "format": "billions",
+          "range": [0, 25],
+          "weakBelow": 8,
+          "strongFrom": 15,
+          "yearAgo": "{{n.FCF_COMPANY_YEAR_AGO}}",
+          "lastQuarter": "{{n.FCF_LATEST}}"
+        }
+      ],
+      "source": "Sources: ExxonMobil Q3 2026 earnings release (Oct 30, 2026) for last quarter’s free cash flow, ExxonMobil’s Q4 2025 release (Jan 30, 2026) for the year-ago free cash flow of $5.6B (the company’s own definition, not Scope’s), and its Dec 1, 2026 release for the 2027 plans. The next report date is tentative. Red and green zones are Scope’s own thresholds and are not a forecast."
+    },
+    "whereMoneyComes": {
+      "title": "Three quarters of sales come from refining and fuels, but Upstream earns about two thirds of the profit",
+      "lead": "{{a.revLast|money}} of revenue in {{fy.last}} (year ended {{fy.endDate}}), split by business, by profit and by where it was sold. These are annual figures from the 10-K.",
+      "labels": ["From {{fy.last}} 10-K"],
+      "periodLabel": "{{fy.last}}",
+      "comparedWith": "{{fy.prev}}",
+      "donutHowToRead": "Each slice is one of ExxonMobil’s four businesses, sized by its share of sales to outside customers. Hover or tap a slice or a row to see its dollars. The pill shows growth versus {{fy.prev}}. Sales between ExxonMobil’s own businesses are left out.",
+      "profit": {
+        "title": "Upstream is {{prod.1.share|0}}% of sales but {{c.upProfitShare|0}}% of segment earnings",
+        "explain": "Segment earnings are each business’s profit after tax. Scope divides them by each group’s sales to outside customers, so ExxonMobil keeps about ${{c.upMargin|1}} of every $100 of Upstream sales but only about ${{c.psMargin|1}} of every $100 of sales in its three Product Solutions businesses (Energy, Chemical and Specialty Products), which buy and sell large amounts of crude and products at thin margins. This is a rough guide, not a margin that ExxonMobil reports. The four segments’ earnings add up to ${{n.UP_EARN + n.EP_EARN + n.CH_EARN + n.SP_EARN|1}}B, before costs held at the corporate level.",
+        "revenueTotal": "{{a.revLast|money}}",
+        "profitTotal": "${{n.UP_EARN + n.EP_EARN + n.CH_EARN + n.SP_EARN|1}}B",
+        "groupNames": { "a": "Product Solutions", "b": "Upstream" },
+        "profitLabel": "segment earnings",
+        "revenueShareA": "{{100 - prod.1.share|1}}",
+        "revenueShareB": "{{prod.1.share|1}}",
+        "profitShareA": "{{100 - c.upProfitShare|1}}",
+        "profitShareB": "{{c.upProfitShare|1}}",
+        "marginA": "{{c.psMargin|1}}%",
+        "marginB": "{{c.upMargin|1}}%",
+        "historyTitleB": "Upstream share of ExxonMobil’s sales",
+        "historyB": [
+          { "year": "{{fy.prev}}", "share": "{{c.upShareFy24|1}}" },
+          { "year": "{{fy.last}}", "share": "{{prod.1.share|1}}" }
+        ]
+      },
+      "regions": {
+        "title": "Non-U.S. sales are {{reg.1.share|0}}% of the total, down from {{reg.1.priorShare|0}}% a year earlier",
+        "lead": "Where the revenue was earned in {{fy.last}}, as the 10-K splits it between the United States and the rest of the world, and how each changed versus {{fy.prev}}.",
+        "focus": {
+          "name": "Non-U.S.",
+          "value": "{{reg.1.value|1}}",
+          "yoy": "{{reg.1.yoy|1}}",
+          "historyTitle": "Share of ExxonMobil’s sales",
+          "history": [
+            { "year": "{{fy.prev}}", "share": "{{reg.1.priorShare|0}}" },
+            { "year": "{{fy.last}}", "share": "{{reg.1.share|0}}" }
+          ],
+          "note": "ExxonMobil gives only a U.S. and non-U.S. split in its segment note. Revenue follows crude and product prices, so a change in these shares can reflect price moves as well as volumes. Scope does not split the change between the two."
+        },
+        "howToRead": "Each box’s area is the area’s share of {{fy.last}} sales. The pill shows growth versus {{fy.prev}}."
+      },
+      "source": "Source: ExxonMobil Form 10-K for {{fy.last}} (year ended {{fy.endDate}}), segment note: sales and other operating revenue by segment, U.S. and non-U.S., and the FY2024 Form 10-K for the prior-year figures. Segment earnings are from the Jan 30, 2026 earnings release and match the total in the 10-K. Shares are calculated by Scope and rounded to one decimal, so a total can differ from 100% by 0.1. The Upstream and Energy Products sales shown are the amounts sold to outside customers. Amounts sold between ExxonMobil’s own segments are not included (to confirm the segment earnings figure for Specialty Products against the 10-K table)."
+    },
+    "financialHighlights": {
+      "title": "Sales are up {{a.revUp}}% since {{fy.first}}, but free cash flow in {{fy.last}} ({{a.fcfLast|money}}) is below {{fy.first}} ({{a.fcfFirst|money}})",
+      "lead": "The year ended {{fy.endDate}} ({{fy.last}}) compared with {{fy.prev}} and the four years before it. The five years include a price spike in {{fy.list.1}}.",
+      "notes": {
+        "Revenue": "Total sales for the year. Up {{a.revUp}}% since {{fy.first}}, but down {{abs(a.revG.3)|1}}% in {{fy.last}} as prices fell.",
+        "Net income": "Final profit after all costs and tax: {{a.niLast|money}} in {{fy.last}}. It moves with oil prices and refining margins, so one year says little about the next.",
+        "Free cash flow": "Operating cash flow ({{a.ocfLast|money}}) minus spending on equipment and buildings ({{a.capexLast|money}}). ExxonMobil reports its own free cash flow on a different basis, so the two can differ."
+      },
+      "source": "Source: ExxonMobil Form 10-K for {{fy.last}} (year ended {{fy.endDate}}), income statement and cash flow statement. Free cash flow is calculated by Scope as operating cash flow minus capital spending (purchases of property and equipment)."
+    },
+    "valuation": {
+      "title": {
+        "above": "{{co.short}} trades about {{val.premiumAbs}}% above our base-case fair value, which starts from average, not current, cash flow",
+        "below": "{{co.short}} trades about {{val.premiumAbs}}% below our base-case fair value, which starts from average, not current, cash flow"
+      },
+      "lead": "Is the share price high or low compared with what {{co.short}}’s future cash is worth, what it used to trade at, and what analysts expect? Oil prices move all three, so treat each as a range, not a point.",
+      "field": {
+        "howToRead": "Each bar is the range of value per share from one reference point, and the dot is its middle estimate. The dashed line is today’s price: where it sits to the right of the dot, the price looks high by that measure, and to the left, low."
+      },
+      "implied": {
+        "title": {
+          "if": "val.needed",
+          "then": "To justify ${{price|0}} from {{val.fcfBase|money}} of average yearly free cash flow, it would have to grow about {{val.needed|0}}% a year for five years",
+          "else": "To justify ${{price|0}} from {{val.fcfBase|money}} of average yearly free cash flow, it could shrink about {{abs(val.needed)|0}}% a year for five years"
+        },
+        "text": {
+          "if": "val.fcfGrowth",
+          "then": "That is {{val.needed|1}}% a year for the next 5 years, then {{val.impliedG2|0}}% a year for 5 more and {{val.impliedGt|1}}% after that, discounted at {{val.impliedR|0}}% a year (the base case). The starting cash flow is the average of {{fy.first}} to {{fy.last}} (a Scope estimate). Free cash flow grew {{val.fcfGrowth|1}}% a year from {{val.fcfGrowthLabel}}, but it moves with commodity prices, so past growth says little about the future.",
+          "else": "That is {{val.needed|1}}% a year for the next 5 years, then {{val.impliedG2|0}}% a year for 5 more and {{val.impliedGt|1}}% after that, discounted at {{val.impliedR|0}}% a year (the base case). The starting cash flow is the average of {{fy.first}} to {{fy.last}} (a Scope estimate). Free cash flow fell {{abs(val.fcfGrowth)|1}}% a year from {{val.fcfGrowthLabel}}, but it moves with commodity prices, so past growth says little about the future."
+        },
+        "note": {
+          "if": "bal.netCash",
+          "then": "About {{val.terminalSharePct}}% of the base-case value comes from after year 10, so a small change in growth or the discount rate moves the answer a lot. All three cases start from {{val.fcfBase|money}}, the average yearly free cash flow of {{fy.first}} to {{fy.last}}, add {{bal.netCash|money}} of net cash and divide by {{bal.sharesB|2}}B diluted shares. Important limits: the average covers only the saved years, which include the {{fy.list.1}} price spike but not a full cycle, and this is the same method used for every company.",
+          "else": "About {{val.terminalSharePct}}% of the base-case value comes from after year 10, so a small change in growth or the discount rate moves the answer a lot. All three cases start from {{val.fcfBase|money}}, the average yearly free cash flow of {{fy.first}} to {{fy.last}}, subtract {{bal.netDebt|money}} of net debt (as of {{bal.asOf}}) and divide by {{bal.sharesB|2}}B diluted shares. Important limits: the average covers only the saved years, which include the {{fy.list.1}} price spike but not a full cycle, and this is the same method used for every company."
+        }
+      },
+      "history": {
+        "title": "{{co.short}}’s P/E of {{pe|1}}× is {{peGapPct}}% {{peDir}} its own 5-year average of about {{peAvgAbout}}×",
+        "peHowToRead": "P/E is the price you pay for each $1 of yearly profit. The blue bar is now, and the dashed line is the 5-year average, taken at fiscal year ends. Profit moves with oil prices, so the average mixes years of very different earnings.",
+        "multiplesHowToRead": "The bar shows how far the multiple is above or below its own 5-year average, taken at fiscal year ends. A full bar means 50% or more away from it. In a price cycle a low P/E can come right before profit falls, and a high one right after it has."
+      },
+      "source": "Sources: share price ${{price|2}} ({{priceDate}}), the P/E average and analyst targets (low ${{val.targetLow}}, high ${{val.targetHigh}}, average ${{val.targetAvg}}) from Financial Modeling Prep; ExxonMobil filings for cash, debt and diluted shares (Q3 2026 release, balance sheet at {{bal.asOf}}) and for free cash flow. Fair value is Scope’s own discounted cash flow estimate (Scope estimate) from the average yearly free cash flow of {{fy.first}} to {{fy.last}}, under the assumptions shown. It is not a price target or investment advice."
+    },
+    "profitHistory": {
+      "title": "Sales grew {{a.revCagr|1}}% a year over four years, but operating profit rose only {{a.opCagr|1}}% a year, with a sharp spike in {{fy.list.1}}",
+      "lead": "Five years of results, {{fy.first}} to {{fy.last}}: how fast {{co.short}} grew, how much profit it keeps from each sale, and how well it uses its money.",
+      "growth": {
+        "title": "Sales swung with prices: up {{a.revG.0|0}}% in {{fy.list.1}}, then down {{abs(a.revG.1)|0}}% in {{fy.list.2}} and {{abs(a.revG.3)|0}}% in {{fy.list.4}}",
+        "note": "Sales grew {{a.revG.0|1}}% in {{fy.list.1}} when oil and gas prices spiked, fell {{abs(a.revG.1)|1}}% in {{fy.list.2}}, grew {{a.revG.2|1}}% in {{fy.list.3}} and fell {{abs(a.revG.3)|1}}% in {{fy.list.4}}. The operating margin went from {{a.opMarginFirst|1}}% to a high of {{a.opMarginMax|1}}% and then to {{a.opMarginLast|1}}%. Over the last 12 months sales are up {{ttmGrowth|1}}%."
+      },
+      "margins": {
+        "title": "Operating margin peaked at {{a.opMarginMax|1}}% and was {{a.opMarginLast|1}}% in {{fy.last}}",
+        "howToRead": "Each line is one margin over five years, with the ring on {{fy.last}}. The pill is the change in percentage points since {{fy.first}}. Margins here follow oil prices and refining margins, so a rise or fall in a single year does not show a lasting change."
+      },
+      "returns": {
+        "title": {
+          "if": "profit.roicFrom - profit.roic",
+          "then": "Returns on capital have fallen from {{profit.roicFrom}}% in {{profit.roicFromYear}} to {{profit.roic}}% in {{fy.last}}, as profit fell from its {{fy.list.1}} peak",
+          "else": "Returns on capital rose from {{profit.roicFrom}}% in {{profit.roicFromYear}} to {{profit.roic}}% in {{fy.last}}"
+        },
+        "note": "ROIC is operating profit after tax divided by average shareholders’ equity plus debt. Cost of capital (8%) is Scope’s own assumption, the same as in the other company pages. Lease obligations are not counted as debt here. The result is lower than in a year of high prices, so it is better read across the cycle than for one year."
+      },
+      "source": "Source: ExxonMobil Form 10-K for {{fy.first}} to {{fy.last}} (income statement, balance sheet and cash flow statement). Margins, growth rates, free cash flow and returns are calculated by Scope."
+    },
+    "cashAndReturns": {
+      "title": "{{co.short}} returned {{cash.returned5|money}} to shareholders in five years, about {{cash.returned5Pct}}% of its free cash flow",
+      "lead": "How much cash {{co.short}} makes, how much it gives back through buybacks and dividends, and how much debt it carries. In {{dates.qName}} it returned ${{n.DISTRIB_LATEST|1}}B and cut net debt to {{bal.netDebt|money}}.",
+      "returned": {
+        "title": "In five years {{co.short}} returned {{cash.returned5|money}}, about {{cash.returned5Pct}}% of the {{cash.fcf5y|money}} of free cash flow it earned",
+        "howToRead": "Each year has two bars: the free cash flow {{co.short}} earned and what it paid out as dividends and buybacks. The pill is payout as a share of free cash flow, and turns dark blue above 100%. Payouts above 100% are funded from cash on hand or debt.",
+        "fcfNote": "Free cash flow is cash from operations ({{a.ocfLast|money}} in {{fy.last}}) minus spending on equipment and buildings ({{a.capexLast|money}}), which leaves {{a.fcfLast|money}}. Over the last 12 months it was {{fcfRep|money}}."
+      },
+      "how": {
+        "title": "Dividends and buybacks took {{cash.returnedLastPct}}% of {{fy.last}} free cash flow, and ${{n.BUYBACK_2027|0}}B of buybacks is planned for 2027",
+        "stats": [
+          { "label": "Returned in {{fy.last}}", "value": "{{cash.returnedLast|money}}", "note": "{{cash.returnedLastPct}}% of free cash flow" },
+          { "label": "Dividend declared for Q4 2026", "value": "${{n.DIV_DECLARED|2}} a share", "note": "Up from ${{n.DIV_PREV|2}}, payable Dec 10, 2026" },
+          { "label": "Buybacks planned for 2027", "value": "${{n.BUYBACK_2027|0}}B", "note": "Assuming reasonable market conditions" }
+        ]
+      },
+      "cushion": {
+        "title": {
+          "if": "bal.netCashFy",
+          "then": "{{co.short}} held {{bal.netCashFy|money}} more cash than debt at the end of {{fy.last}}",
+          "else": "{{co.short}} had {{bal.netDebtFy|money}} more debt than cash at the end of {{fy.last}}, and about {{bal.netDebt|money}} on {{bal.asOf}}"
+        },
+        "currentRatioNote": "A ratio above 1 means current assets cover bills due within a year. At the end of {{fy.last}} the ratio was about {{cur.ratio|1}}.",
+        "howToRead": "Net cash is cash and short-term investments minus interest-bearing debt, so a negative number is net debt. The charts use year-end balance sheets ({{fy.last}}: {{fy.endDate}}). On {{bal.asOf}} {{co.short}} held ${{bal.cashB|1}}B of cash against ${{bal.debtB|1}}B of debt, so net debt was about {{bal.netDebt|money}}. Investments and long-term receivables are not counted as cash. Leases are not counted as debt."
+      },
+      "source": "Sources: ExxonMobil Form 10-K for {{fy.first}} to {{fy.last}} (cash flow statement and balance sheet); ExxonMobil Q3 2026 earnings release (Form 8-K Exhibit 99.1 and 99.2, Oct 30, 2026) for the balance sheet at {{bal.asOf}}, the dividend and the buyback plan. Buybacks are the cash paid in the year. Debt is short-term plus long-term debt, without leases. Free cash flow is calculated by Scope."
+    },
+    "strengthsRisks": {
+      "title": "ExxonMobil’s strengths are scale, low-cost growth in Guyana and the Permian, and a stronger balance sheet, but profit depends on prices that a Middle East disruption has lifted",
+      "strengths": [
+        { "icon": "ti-building-factory-2", "name": "Scale and integration", "finding": "ExxonMobil produces oil and gas, refines it and makes chemicals, so it earns something at each step.", "evidence": [{ "value": "{{revLtm|money}}", "label": "revenue in the last 12 months" }, { "value": "{{n.PROD_LATEST|2}}M", "label": "barrels of oil equivalent a day produced in {{dates.qName}}" }], "why": "When one business is weak, another can make up part of the gap, as refining did in {{dates.qName}}." },
+        { "icon": "ti-rocket", "name": "Advantaged growth assets", "finding": "Growth is concentrated in Guyana, the Permian and LNG, which the company says have the lowest costs.", "evidence": [{ "value": "{{n.ADVANTAGED_SHARE}}%", "label": "of {{fy.last}} production came from the Permian, Guyana and LNG (to confirm)" }, { "value": "About {{n.PROD_2027|0}}M", "label": "barrels a day planned for 2027, including {{n.PERMIAN_2027|0}}M from the Permian" }], "why": "Low-cost barrels keep earning when prices are low, but the 2027 plan assumes the Strait of Hormuz is fully open." },
+        { "icon": "ti-coins", "name": "Lower costs", "finding": "ExxonMobil has cut costs in ways it says will last.", "evidence": [{ "value": "${{n.STRUCT_SAVINGS|1}}B", "label": "of structural cost savings since 2019, as ExxonMobil reports" }], "why": "Lower costs raise profit at any price, though ExxonMobil’s own measure is not audited." },
+        { "icon": "ti-cash", "name": "Cash returned to shareholders", "finding": "ExxonMobil pays a growing dividend and buys back shares.", "evidence": [{ "value": "${{n.DISTRIB_LATEST|1}}B", "label": "returned in {{dates.qName}}: ${{n.DIVIDENDS_LATEST|1}}B of dividends and ${{n.BUYBACKS_LATEST|1}}B of buybacks" }, { "value": "${{n.BUYBACK_2027|0}}B", "label": "of buybacks planned for 2027, under reasonable market conditions" }], "why": "Returns are large, but they rest on cash flow that moves with prices." },
+        { "icon": "ti-shield-check", "name": "Stronger balance sheet", "finding": "Debt has fallen quickly this year.", "evidence": [{ "value": "{{bal.netDebt|money}}", "label": "net debt on {{bal.asOf}}, from {{bal.netDebtFy|money}} at the end of {{fy.last}}" }, { "value": "$34.3B", "label": "total debt, from $43.5B at the end of {{fy.last}}" }], "why": "A lower debt burden gives more room to keep investing if prices fall." }
+      ],
+      "risks": [
+        { "icon": "ti-trending-up", "name": "Oil price cycle", "level": 3, "finding": "Profit moves with oil prices and margins, which have risen a lot in a year.", "evidence": [{ "value": "${{n.BRENT_LATEST|0}}", "label": "average Brent price in {{dates.qName}}, against ${{n.BRENT_YEAR_END_PRIOR|0}} in Q4 2025 (up {{c.brentRise|0}}%)" }, { "value": "{{q.opm.4|1}}%", "label": "operating margin in {{dates.qName}}, against {{q.opm.1|1}}% in the fourth quarter of 2025" }], "why": "If prices fall back, profit and free cash flow would fall too. That is why Scope starts its fair value from a five-year average, and it has no way to know whether today’s prices last." },
+        { "icon": "ti-world", "name": "Middle East disruption", "level": 3, "finding": "The company’s own plans and recent volumes depend on events in the Middle East.", "evidence": [{ "value": "Fully open", "label": "the Strait of Hormuz is assumed open for all of 2027 in the Dec 1, 2026 production guide" }, { "value": "{{c.prodChange|0}}%", "label": "change in production against a year ago, to {{n.PROD_LATEST|2}} million barrels a day" }], "why": "ExxonMobil names Middle East volume impacts among the factors that reduced Q3 volumes. A longer or wider disruption could lower volumes and raise costs, while also keeping prices high. Scope cannot judge how long it will last." },
+        { "icon": "ti-flame", "name": "Refining margins settling", "level": 2, "finding": "More than half of last quarter’s earnings came from refining at unusually high margins.", "evidence": [{ "value": "{{c.epAdjShare|0}}%", "label": "of Q3 adjusted earnings came from Energy Products" }, { "value": "${{n.REF_MARGIN_LATEST|1}}", "label": "indicative refining margin a barrel, against ${{n.REF_MARGIN_YEAR_END_PRIOR|1}} in Q4 2025" }], "why": "ExxonMobil says some improvements are lasting, but the margin jump came with a supply shortage that can ease. Refining earnings would fall if it does." },
+        { "icon": "ti-currency-dollar", "name": "Heavy investment plan", "level": 2, "finding": "The growth plan needs a lot of capital each year.", "evidence": [{ "value": "${{n.CAPEX_2027_LOW|0}}B to ${{n.CAPEX_2027_HIGH|0}}B", "label": "cash capital spending guided for 2027" }, { "value": "${{n.CAPEX_LAST_FY|1}}B", "label": "cash capital spending in {{fy.last}}, including $2.6B of acquisitions" }], "why": "Projects such as Guyana’s Uaru and Whiptail and new LNG trains must start on time and at the planned cost, and they pay back only if prices stay supportive." },
+        { "icon": "ti-arrow-down-right", "name": "Lower production than a year ago", "level": 1, "finding": "Production is down despite growth projects.", "evidence": [{ "value": "{{n.PROD_LATEST|2}}M", "label": "barrels a day in {{dates.qName}}, against {{n.PROD_YEAR_AGO|2}}M a year earlier" }], "why": "ExxonMobil points to divestments and Middle East volume impacts, partly offset by Guyana, the Permian and Golden Pass LNG." },
+        { "icon": "ti-flask", "name": "Weak chemical margins", "level": 1, "finding": "Chemicals earn little and fell again last quarter.", "evidence": [{ "value": "${{n.CH_ADJ|1}}B", "label": "Chemical Products adjusted earnings in {{dates.qName}}, from ${{n.CH_ADJ_PREV|1}}B in Q2" }, { "value": "${{n.CH_EARN|1}}B", "label": "Chemical Products earnings in {{fy.last}}, against ${{n.UP_EARN|1}}B for Upstream" }], "why": "Chemicals are a small part of profit, so a further fall matters less than the price of oil." }
+      ],
+      "source": "Sources: ExxonMobil Form 10-K for {{fy.last}}; Q3 2026 earnings release and Exhibit 99.2 (Form 8-K, Oct 30, 2026); the Dec 1, 2026 press release; the Jan 30, 2026 FY2025 release (advantaged share of production, to confirm it still holds). All risk ratings are Scope’s own."
+    },
+    "moatEcosystem": {
+      "title": "ExxonMobil’s moat is narrow: its edge is low costs and access to large resources, not customers who cannot leave",
+      "lead": "Why rivals struggle to match ExxonMobil, how the loop makes each barrel earn more, and who ExxonMobil depends on in return.",
+      "moatHowToRead": "Each source is scored from 0 to 10. Strong is 8 to 10, Moderate 5 to 7, Weak 0 to 4. The moat score is a weighted average, and the weights are Scope’s own judgement for an integrated oil and gas company, where costs and resources matter more than brand or network effects. The scores are ratings, not measured figures.",
+      "sources": [
+        { "name": "Cost advantage", "score": 7, "weight": 40, "test": "Can ExxonMobil make or deliver things cheaper than rivals?", "answer": "Largely. It runs some of the world’s largest refineries and integrated sites, and it reports lasting cost cuts.", "evidence": { "value": "${{n.STRUCT_SAVINGS|1}}B", "label": "of structural cost savings since 2019, as ExxonMobil reports" }, "wear": "Costs of new projects can rise, and rivals are also cutting costs.", "trend": "stable" },
+        { "name": "Intangible assets", "score": 7, "weight": 30, "test": "Does ExxonMobil own things rivals cannot copy?", "answer": "Partly. It holds a large stake in the Stabroek block off Guyana and large Permian and LNG positions, and it uses its own technology to develop them.", "evidence": { "value": "1 billion barrels", "label": "cumulative production at both Guyana and Kearl, a milestone reached in {{dates.qName}}" }, "wear": "Rights run out, projects age, and competitors keep winning new licenses.", "trend": "strengthening" },
+        { "name": "Switching costs", "score": 3, "weight": 10, "test": "Would a customer lose something by leaving?", "answer": "Little. Fuels and bulk chemicals are bought on price and quality, and buyers can change suppliers.", "evidence": { "value": "Commodity", "label": "crude oil, fuels and basic chemicals are sold at market prices" }, "wear": "Not applicable: there is little to wear down.", "trend": "stable" },
+        { "name": "Brand power", "score": 3, "weight": 10, "test": "Can ExxonMobil charge more because of its name?", "answer": "Slightly. Its brands matter for lubricants and stations, but most of what it sells is priced by markets.", "evidence": { "value": "Exxon, Esso, Mobil", "label": "the brands it sells fuels and lubricants under" }, "wear": "Price-sensitive buyers rarely pay up for a brand in fuels.", "trend": "stable" },
+        { "name": "Network effects", "score": 2, "weight": 10, "test": "Does the product get better as more people join?", "answer": "Barely. Pipelines and terminals work better with scale, but more customers do not make the product better for each customer.", "evidence": { "value": "Limited", "label": "its sales are made at market prices, and more customers do not improve the product for others" }, "wear": "Not applicable: there is little to wear down.", "trend": "stable" }
+      ],
+      "notCounted": { "name": "Efficient scale", "text": "Not counted. Oil and gas are huge markets with many large producers, so market size alone does not protect ExxonMobil." },
+      "narrowing": "Prices, government policy and the Middle East set profit more than any customer loyalty does, and rivals can win new resources.",
+      "loop": {
+        "title": "Why one barrel earns more at ExxonMobil",
+        "steps": [
+          { "title": "Find and develop low-cost resources", "text": "Guyana, the Permian and LNG are the focus of its growth plan." },
+          { "title": "Bring them on at scale", "text": "New projects in Guyana, the Permian and LNG add large volumes (see the Dec 1, 2026 release)." },
+          { "title": "Refine and sell at scale", "text": "Large refineries turn crude into fuels, chemicals and lubricants." },
+          { "title": "Cut costs and keep the savings", "text": "Structural cost savings of ${{n.STRUCT_SAVINGS|1}}B since 2019 lower the cost of each barrel." },
+          { "title": "Reinvest and return cash", "text": "Cash pays for new projects, dividends and buybacks." }
+        ],
+        "note": "This is a loop that can happen, not a result that is guaranteed."
+      },
+      "reliance": {
+        "rows": [
+          { "group": "Host governments", "level": 3, "who": "The governments of the countries where it produces, such as Guyana, Papua New Guinea and Mozambique", "gives": "Licenses and the right to produce", "gets": "Taxes, royalties and a share of production", "note": "Terms can change and projects can be delayed. ExxonMobil recently took on operatorship of Papua LNG and raised its stake in the project to 34% and in Mozambique’s Rovuma LNG to 50%." },
+          { "group": "Co-venturers", "level": 2, "who": "Partners in large projects, such as those in Guyana and LNG", "gives": "Capital and shared risk", "gets": "A share of the output", "note": "Large projects are rarely owned alone, so partners’ decisions affect timing and cost." },
+          { "group": "Suppliers and contractors", "level": 2, "who": "Builders of FPSOs and plants, drilling and service companies", "gives": "Equipment, construction and services", "gets": "Large multi-year contracts", "note": "A few firms can build the largest projects, and delays raise costs." },
+          { "group": "Competitors", "level": 2, "who": "Other large oil and gas companies and national oil companies", "gives": "Pressure on prices and access to resources", "gets": "A rival to beat, sometimes a partner", "note": "Rivals bid for the same licenses and sell the same products.", "rival": true },
+          { "group": "Customers", "level": 1, "who": "Refiners, airlines, utilities, chemical makers and consumers", "gives": "Money", "gets": "Crude oil, fuels, chemicals and lubricants", "note": "Spread across a very large base and sold at market prices, so no single customer matters much." }
+        ]
+      },
+      "source": "Sources: ExxonMobil Form 10-K for {{fy.last}}, the Q3 2026 earnings release and the Dec 1, 2026 press release. Scores, weights and reliance ratings are Scope’s own judgement, not measured figures."
+    },
+    "competitors": {
+      "title": "ExxonMobil is one of the largest integrated oil companies, and its figures are best read against the other U.S. majors",
+      "lead": "Who ExxonMobil competes with and how it compares with Chevron and ConocoPhillips on the same basis, where their figures are loaded.",
+      "overviewIntro": "Rivals split by how they compete with ExxonMobil.",
+      "companies": [
+        { "peer": "XOM", "id": "xom", "kind": "self", "desc": "Integrated oil and gas, refining, chemicals and lubricants" },
+        { "peerIfAvailable": "CVX", "id": "cvx", "name": "Chevron", "ticker": "CVX", "kind": "direct", "desc": "Integrated oil and gas with refining and chemicals", "chartNote": "Not in the charts: its figures were not loaded into Scope’s data yet." },
+        { "peerIfAvailable": "COP", "id": "cop", "name": "ConocoPhillips", "ticker": "COP", "kind": "direct", "desc": "Oil and gas producer without a large refining business", "chartNote": "Not in the charts: its figures are not available from Scope’s data source." },
+        { "id": "shel", "name": "Shell", "ticker": "SHEL", "kind": "direct", "desc": "Integrated oil, gas and LNG company, listed in London and New York", "chartNote": "Not in the charts: it is a foreign-listed company and was not loaded on the same basis." },
+        { "id": "bp", "name": "BP", "ticker": "BP", "kind": "direct", "desc": "Integrated oil and gas company based in the United Kingdom", "chartNote": "Not in the charts: it is a foreign-listed company and was not loaded on the same basis." }
+      ],
+      "compareIntro": "One card per measure, one bar per company, best first. Blue is ExxonMobil, grey bars are the rivals whose figures are loaded.",
+      "caveatTickers": ["XOM", "CVX", "COP"],
+      "caveatExtra": "Oil companies’ figures move with oil prices, so the same measure can rank companies differently in a year of high or low prices.",
+      "source": "Sources: ExxonMobil, and the rivals whose figures are loaded, from the saved API data (Financial Modeling Prep). Growth compares with the same 12 months a year earlier. Shell and BP are described in words because comparable figures were not loaded."
+    },
+    "sourcesMethod": {
+      "sources": [
+        { "title": "SEC filings", "topic": "Reported financials", "text": "Annual (10-K) and quarterly (10-Q) reports and event reports (8-K) for {{co.short}}, filed by Exxon Mobil Corporation until July 1, 2026 and by ExxonMobil Holdings Corporation since. The primary source for financial figures." },
+        { "title": "Company investor relations", "topic": "Outlook and guidance", "text": "Earnings releases, Exhibit 99.2 data summaries and press releases published by {{co.short}}. Production, benchmarks, segment results and the 2027 guidance come from here." },
+        { "title": "Market data providers", "topic": "Share price, market cap, estimates and price targets", "text": "Share price, market cap, fiscal-year-end multiples and analyst targets from Financial Modeling Prep. Prices are closing prices, and Scope shows the date." },
+        { "title": "News coverage", "topic": "Industry and news context", "text": "Trade press used for context, such as Oil & Gas Journal. Where a figure comes only from the press, Scope says so." }
+      ],
+      "documents": [
+        { "name": "{{fy.last}} annual report", "date": "Feb 18, 2026", "type": "10-K", "source": "SEC filings", "use": "Business, risks, segment sales by U.S. and non-U.S., and annual financials" },
+        { "name": "FY2025 earnings release", "date": "Jan 30, 2026", "type": "8-K", "source": "SEC filings", "use": "Segment earnings, free cash flow on the company’s definition, advantaged share of production" },
+        { "name": "{{dates.qName}} earnings release", "date": "{{dates.report}}", "type": "8-K", "source": "SEC filings", "use": "Results, segment earnings, balance sheet, volumes, benchmarks and dividend" },
+        { "name": "{{dates.qName}} quarterly report", "date": "After Oct 30, 2026 (date to confirm)", "type": "10-Q", "source": "SEC filings", "use": "Confirms the quarter’s reported figures and the share count" },
+        { "name": "2027 guidance release", "date": "Dec 1, 2026", "type": "Press release", "source": "Company investor relations", "use": "Production and capital spending plans and the 2027 buyback" },
+        { "name": "Redomiciliation into ExxonMobil Holdings Corporation", "date": "Jul 1, 2026", "type": "8-K12B and 8-K", "source": "SEC filings", "use": "New registrant, share exchange 1 for 1, ticker still XOM" },
+        { "name": "Analyst consensus and price targets", "date": "Dec 2026", "type": "Estimates", "source": "Market data providers", "use": "Price targets" }
+      ],
+      "freshness": [
+        { "dataset": "Income statement", "period": "{{dates.qName}} (ended {{dates.qEnd}})", "sourceDate": "{{dates.report}}", "updated": "{{updated}}", "status": "Verified", "limit": "GAAP basis. The Q3 2026 Form 10-Q has been filed (filing date to confirm). Annual figures use {{fy.last}} (ended {{fy.endDate}}). Last-12-month figures add the last four quarters." },
+        { "dataset": "Balance sheet", "period": "{{fy.endDate}} (annual) and {{bal.asOf}} (text and fair value)", "sourceDate": "Feb 2026 and {{dates.report}}", "updated": "{{updated}}", "status": "Verified", "limit": "Charts and the Score use the year-end snapshot. Debt fell during 2026, so the text and the fair value use the {{bal.asOf}} balance sheet." },
+        { "dataset": "Cash flow", "period": "{{fy.last}} plus the latest quarters", "sourceDate": "{{dates.report}}", "updated": "{{updated}}", "status": "Verified", "limit": "Last-12-month free cash flow is Scope’s calculation. ExxonMobil reports its own figure on a different basis." },
+        { "dataset": "Share price and market cap", "period": "Not applicable", "sourceDate": "{{priceDate}} close", "updated": "{{updated}}", "status": "Verified", "limit": "Closing price only, and it moves every trading day." },
+        { "dataset": "Analyst estimates and targets", "period": "Next 12 months", "sourceDate": "Dec 2026", "updated": "{{updated}}", "status": "Pending", "limit": "Consensus differs between providers and changes with oil prices. Scope shows the range from Financial Modeling Prep." },
+        { "dataset": "Segment sales by U.S. and non-U.S.", "period": "{{fy.last}} (ended {{fy.endDate}})", "sourceDate": "Feb 2026", "updated": "{{updated}}", "status": "Verified", "limit": "Annual figures from the 10-K. They change only with the next 10-K." },
+        { "dataset": "Rival financials", "period": "Each company’s latest 12 months", "sourceDate": "Not loaded for every rival", "updated": "{{updated}}", "status": "Pending", "limit": "Only rivals whose figures are in Scope’s saved data appear in the charts. Shell and BP are not in the charts." },
+        { "dataset": "Customer counts", "period": "Not applicable", "sourceDate": "Not applicable", "updated": "Not applicable", "status": "Unavailable", "limit": "ExxonMobil does not report customer counts, so Scope shows sales by business and by region instead." }
+      ],
+      "source": "Sources: ExxonMobil filings and earnings materials and Financial Modeling Prep market data, as of {{updated}}. The score, fair value and ratings are Scope’s own methods, shown in full above."
+    },
+    "bottomLine": {
+      "title": "A very large integrated oil company with a stronger balance sheet, whose profit follows prices that are unusually high",
+      "scoreSummary": "Scale and a stronger balance sheet help, while profit that swings with oil prices and a heavy reliance on one business line hold the score back.",
+      "items": [
+        { "icon": "ti-briefcase", "label": "The business", "verdict": "Strong, cyclical", "tone": "caution", "text": "Sales up {{ttmGrowth|0}}% in 12 months, ${{n.CFO_LATEST|1}}B of operating cash flow in {{dates.qName}} and debt falling. The edge is low costs and large resources, and a narrow moat.", "href": "#moat", "hrefLabel": "See the moat" },
+        {
+          "icon": "ti-tag",
+          "label": "The price",
+          "verdict": { "above": "Full", "below": "Below our estimate" },
+          "tone": { "above": "caution", "below": "positive" },
+          "text": {
+            "above": "A P/E of {{pe|1}}× against {{peAvg|1}}× on average, and about {{val.premiumAbs}}% above our base-case fair value of ${{val.fair}}, which starts from average cash flow.",
+            "below": "A P/E of {{pe|1}}× against {{peAvg|1}}× on average, and about {{val.premiumAbs}}% below our base-case fair value of ${{val.fair}}, which starts from average cash flow."
+          },
+          "href": "#valuation",
+          "hrefLabel": "See the valuation"
+        },
+        { "icon": "ti-alert-triangle", "label": "What to watch", "verdict": "Prices and the Middle East", "tone": "caution", "text": "Brent was ${{n.BRENT_LATEST|0}} in {{dates.qName}} against ${{n.BRENT_YEAR_END_PRIOR|0}} in Q4 2025, and the 2027 plan assumes the Strait of Hormuz is fully open. The next report is in late January.", "href": "#strengths-risks", "hrefLabel": "See the risks" }
+      ],
+      "note": "This is Scope’s summary of the evidence above, not a call to buy or sell. A great business can still be a poor purchase at the wrong price, and a profit peak can make a stock look cheaper than it is."
+    },
+    "closing": {
+      "companies": [
+        { "name": "Apple", "ticker": "AAPL", "reason": "Another of the largest U.S. companies, but with net cash where ExxonMobil carries net debt.", "href": "/company/apple" },
+        { "name": "NVIDIA", "ticker": "NVDA", "reason": "Sells the chips behind AI data centers, which are a large new source of demand for energy.", "href": "/company/nvidia", "logo": "/logos/nvidia-svgrepo-com.svg" },
+        { "name": "Amazon", "ticker": "AMZN", "reason": "Another company that spends far more on equipment than most, though its spending goes to data centers.", "href": "/company/amazon", "logo": "/logos/amazon-color-svgrepo-com.svg" }
+      ]
+    }
+  }
+}

@@ -24,22 +24,6 @@ export default function HeroSection() {
           place.
         </p>
 
-        <div className="pl-hero2-actions">
-          <a
-            href="#portfolio-builder"
-            className="pl-hero2-btn pl-hero2-btn-primary"
-          >
-            Build Your Portfolio
-            <i className="ti ti-arrow-down" aria-hidden="true" />
-          </a>
-
-          <a
-            href="#portfolio-templates"
-            className="pl-hero2-btn pl-hero2-btn-ghost"
-          >
-            Explore Portfolio Examples
-          </a>
-        </div>
 
         <p className="pl-hero2-tagline">
           Build a Portfolio. Understand the Risk. Plan for the Future.

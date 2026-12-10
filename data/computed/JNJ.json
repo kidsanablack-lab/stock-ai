@@ -1,0 +1,36 @@
+{
+ "ticker": "JNJ",
+ "fetchedAt": "2026-12-09T06:34:04.909Z",
+ "computed": {
+  "roic": 17.73,
+  "cashConversion": 82.49,
+  "marginRange": 2.55,
+  "marketCap": 644.77,
+  "revenueTtm": 99.34,
+  "operatingMargin": 25.17,
+  "netMargin": 16.2,
+  "fcfMargin": 20.73,
+  "growthTtm": 7.8,
+  "growthForecast": 7.33,
+  "growthCagr": 4.58,
+  "topProductShare": null,
+  "netDebtEbitda": 0.68,
+  "worstGrowth": 1.59,
+  "peVsAvg": 1.99,
+  "evEbitdaVsAvg": 1.56,
+  "fcfYield": 3.19
+ },
+ "extra": {
+  "price": 267.84,
+  "pe": 40.607659419630664,
+  "peAvg": 20.43008230941632,
+  "evEbitda": 25.100625900529614,
+  "evAvg": 16.1363825177486,
+  "epsTtm": 6.5958000000000006,
+  "fiscalYearEnd": "2025-12-28",
+  "latestQuarter": "2026-09-27",
+  "targetConsensus": 285.31,
+  "targetHigh": 320,
+  "targetLow": 260
+ }
+}

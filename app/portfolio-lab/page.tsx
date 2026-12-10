@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { Fraunces } from "next/font/google";
+import Link from "next/link";
 import Disclaimer from "@/components/portfolio-lab/Disclaimer";
-import GettingStarted from "@/components/portfolio-lab/GettingStarted";
 import HeroSection from "@/components/portfolio-lab/HeroSection";
 import PortfolioLab from "@/components/portfolio-lab/PortfolioLab";
 import "./portfolio-lab.css";
-import LearnSection from "@/components/portfolio-lab/LearnSection";
+import "@/components/portfolio-lab/portfolio-lab-learn-page.css";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -27,12 +27,17 @@ export const metadata: Metadata = {
 
 export default function PortfolioLabPage() {
   return (
-      <main className={`pl-page ${fraunces.variable}`}>
+    <main className={`pl-page ${fraunces.variable}`}>
       <HeroSection />
-      <GettingStarted />
       <PortfolioLab />
+
+      <p className="pl-learn-cta">
+        <i className="ti ti-books" aria-hidden="true" />
+        <span>New to these ideas?</span>
+        <Link href="/portfolio-lab/learn">Read the guides and example paths</Link>
+      </p>
+
       <Disclaimer />
-      <LearnSection />
-      </main>
+    </main>
   );
 }

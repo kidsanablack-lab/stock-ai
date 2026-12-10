@@ -1,0 +1,517 @@
+/* =====================================================================
+   Example portfolios: questions, results, cards, comparison, tooltips.
+   New classes only (.pl-tp3-*, .pl-term*). The card shell still uses the
+   existing .pl-tpl2-* classes.
+   ===================================================================== */
+
+.pl-tp3-h3 {
+  font-family: var(--pl-serif, var(--font-serif, Georgia, serif));
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+  margin: 0 0 8px;
+}
+
+.pl-tp3-note {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+  margin: 0 0 20px;
+  max-width: 680px;
+}
+
+/* ---------- Questions ---------- */
+
+.pl-tp3-quiz {
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  padding: 28px;
+  margin: 0 0 28px;
+}
+
+.pl-tp3-quiz-lead {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+  margin: 0 0 16px;
+  max-width: 640px;
+}
+
+.pl-tp3-progress {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-primary-ink);
+  margin: 0 0 20px;
+}
+
+.pl-tp3-q {
+  border: 0;
+  padding: 0;
+  margin: 0 0 24px;
+  min-width: 0;
+}
+
+.pl-tp3-q legend {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 0;
+  margin-bottom: 8px;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-ink);
+}
+
+.pl-tp3-qnum {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--color-primary-soft);
+  font-size: 12.5px;
+  color: var(--color-primary-ink);
+}
+
+.pl-tp3-hint {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+  margin: 0 0 10px 34px;
+}
+
+.pl-tp3-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 8px;
+  margin-left: 34px;
+}
+
+.pl-tp3-opt {
+  position: relative;
+  cursor: pointer;
+}
+
+.pl-tp3-opt input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.pl-tp3-opt span {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-chart-compare);
+  border-radius: 12px;
+  background: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-ink);
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.pl-tp3-opt input:checked + span {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.pl-tp3-opt input:focus-visible + span {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.pl-tp3-quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ---------- Results and "how it works" ---------- */
+
+.pl-tp3-results {
+  margin: 0 0 40px;
+}
+
+.pl-tp3-how {
+  margin-top: 16px;
+  border-top: 1px solid var(--color-border);
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--color-ink);
+}
+
+.pl-tp3-how summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  list-style: none;
+  font-weight: 600;
+  color: var(--color-primary-ink);
+  cursor: pointer;
+}
+
+.pl-tp3-how summary::-webkit-details-marker {
+  display: none;
+}
+
+.pl-tp3-how ol {
+  margin: 0 0 8px;
+  padding-left: 20px;
+  max-width: 720px;
+}
+
+.pl-tp3-how li {
+  margin-bottom: 6px;
+}
+
+/* ---------- Cards ---------- */
+
+.pl-tp3-grid-head {
+  margin: 0 0 16px;
+}
+
+.pl-tp3-visual {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.pl-tp3-donut {
+  flex-shrink: 0;
+  width: 96px;
+  height: 96px;
+  transform: rotate(0deg);
+}
+
+.pl-tp3-legend {
+  flex: 1;
+  min-width: 0;
+  margin: 0 !important;
+}
+
+.pl-tp3-key {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: var(--color-ink-muted);
+}
+
+.pl-tp3-key strong {
+  font-family: var(--pl-serif, var(--font-serif, Georgia, serif));
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+.pl-tp3-risk {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--color-primary-soft) 40%, #ffffff);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--color-ink);
+}
+
+.pl-tp3-risk span {
+  display: block;
+  margin-bottom: 2px;
+  font-weight: 600;
+  color: var(--color-primary-ink);
+}
+
+.pl-tp3-match {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.pl-tp3-sub {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-primary-ink);
+}
+
+.pl-tp3-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.pl-tp3-points li {
+  display: flex;
+  gap: 10px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--color-ink);
+}
+
+.pl-tp3-points i {
+  flex-shrink: 0;
+  margin-top: 2px;
+  font-size: 17px;
+  color: var(--color-primary-ink);
+}
+
+.pl-tp3-points.is-caution i {
+  color: var(--color-warning);
+}
+
+.pl-tp3-level {
+  margin: 0;
+  padding-left: 12px;
+  border-left: 3px solid var(--color-chart-5);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+}
+
+.pl-tp3-actions {
+  margin-top: auto;
+  display: grid;
+  gap: 10px;
+}
+
+.pl-tp3-actions .pl-tpl2-use {
+  margin-top: 0;
+}
+
+.pl-tp3-compare-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.pl-tp3-compare-check input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--color-primary);
+}
+
+.pl-tp3-compare-check input:disabled {
+  cursor: not-allowed;
+}
+
+.pl-tp3-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.pl-tp3-more .pl-tpl2-btn {
+  padding: 0 24px;
+}
+
+.pl-tp3-extra {
+  margin-top: 16px;
+}
+
+/* ---------- Past results (placeholder) ---------- */
+
+.pl-tp3-past {
+  margin: 16px 0 4px;
+}
+
+.pl-tp3-past h4 {
+  margin: 0 0 8px;
+}
+
+.pl-tp3-past-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pl-tp3-past-box {
+  padding: 12px;
+  border: 1.5px dashed var(--color-chart-compare);
+  border-radius: 12px;
+  min-width: 0;
+}
+
+.pl-tp3-past-box > span {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+
+.pl-tp3-past-box p {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+
+.pl-tp3-past-chart {
+  grid-column: 1 / -1;
+  min-height: 88px;
+}
+
+.pl-tp3-past-note {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+}
+
+/* ---------- Comparison ---------- */
+
+.pl-tp3-compare {
+  margin-top: 40px;
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+}
+
+.pl-tp3-compare-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+
+.pl-tp3-status {
+  margin: 12px 0 0;
+  font-size: 13.5px;
+  color: var(--color-ink-muted);
+}
+
+.pl-tp3-status a {
+  font-weight: 600;
+  color: var(--color-primary-ink);
+}
+
+.pl-tp3-table-wrap {
+  overflow-x: auto;
+}
+
+.pl-tp3-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 14px;
+  color: var(--color-ink);
+}
+
+.pl-tp3-table th,
+.pl-tp3-table td {
+  padding: 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.pl-tp3-table thead th {
+  font-family: var(--pl-serif, var(--font-serif, Georgia, serif));
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.pl-tp3-table tbody th {
+  width: 28%;
+  font-weight: 600;
+}
+
+.pl-tp3-table tbody th small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--color-ink-muted);
+}
+
+.pl-tp3-table td {
+  font-variant-numeric: tabular-nums;
+}
+
+.pl-tp3-table td.is-empty {
+  color: var(--color-ink-muted);
+}
+
+/* ---------- Tooltip ---------- */
+
+.pl-term {
+  position: relative;
+  display: inline;
+}
+
+.pl-term-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+.pl-term-tip {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);
+  z-index: 40;
+  width: max-content;
+  max-width: min(260px, 70vw);
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--color-navy);
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #ffffff;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 640px) {
+  .pl-tp3-quiz,
+  .pl-tp3-compare {
+    padding: 20px 18px;
+  }
+
+  .pl-tp3-options,
+  .pl-tp3-hint {
+    margin-left: 0;
+  }
+
+  .pl-tp3-donut {
+    width: 80px;
+    height: 80px;
+  }
+}

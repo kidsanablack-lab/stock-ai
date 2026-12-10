@@ -1,0 +1,36 @@
+{
+ "ticker": "KO",
+ "fetchedAt": "2026-12-09T00:46:47.389Z",
+ "computed": {
+  "roic": 15.37,
+  "cashConversion": 75.47,
+  "marginRange": 7.47,
+  "marketCap": 417.5,
+  "revenueTtm": 51.05,
+  "operatingMargin": 30.04,
+  "netMargin": 28.65,
+  "fcfMargin": 27.97,
+  "growthTtm": 7.11,
+  "growthForecast": 2.39,
+  "growthCagr": 5.53,
+  "topProductShare": null,
+  "netDebtEbitda": 1.69,
+  "worstGrowth": 1.87,
+  "peVsAvg": 1.12,
+  "evEbitdaVsAvg": 1.15,
+  "fcfYield": 3.42
+ },
+ "extra": {
+  "price": 97.05,
+  "pe": 28.54411764705882,
+  "peAvg": 25.400527478056212,
+  "evEbitda": 22.24502528816878,
+  "evAvg": 19.330995440925218,
+  "epsTtm": 3.4000000000000004,
+  "fiscalYearEnd": "2025-12-31",
+  "latestQuarter": "2026-10-02",
+  "targetConsensus": 98.63,
+  "targetHigh": 112,
+  "targetLow": 86
+ }
+}

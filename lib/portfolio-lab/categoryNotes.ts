@@ -72,7 +72,7 @@ export const NOT_AVAILABLE: { title: string; reason: string }[] = [
   {
     title: "Currency exposure",
     reason:
-      "It depends on the currency each holding is priced and earns in. The display currency setting only changes how amounts are shown.",
+      "It depends on the currency each holding is priced and earns in.",
   },
   {
     title: "ETF overlap",
